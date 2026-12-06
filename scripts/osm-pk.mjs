@@ -43,6 +43,10 @@ const pos = (e) => [e.lat ?? e.center?.lat, e.lon ?? e.center?.lon];
 const catOf = (t) => { for (const [c, keys] of Object.entries(CATS)) for (const kv of keys) { const [k, v] = kv.split('='); if (t[k] === v) return c; } return ''; };
 fs.mkdirSync(new URL('services/', ROOT), { recursive: true });
 let AREAS = {}; try { AREAS = JSON.parse(fs.readFileSync(new URL('areas.json', ROOT), 'utf8')).ems || {}; } catch {}
+// Local shops whose map entry lists a website or social page (kiryana, marts, bakeries, pharmacies) → scripts/local-shops.json
+let LOCAL = []; try { LOCAL = JSON.parse(fs.readFileSync(new URL('scripts/local-shops.json', ROOT), 'utf8')); } catch {}
+const LOCAL_CATS = new Set(['grocery', 'bakery', 'chemist']);
+const clean = (u) => String(u || '').split(';')[0].trim();
 let ok = 0;
 for (const [city, [iso, [s, w, n, e]]] of Object.entries(CITIES)) {
   const bb = `(${s},${w},${n},${e})`;
@@ -53,10 +57,13 @@ for (const [city, [iso, [s, w, n, e]]] of Object.entries(CITIES)) {
   ok++;
   const count = {}, rows = [];
   if (j.elements) {
+  LOCAL = LOCAL.filter((x) => x.city !== city);
   for (const el of j.elements || []) {
     const t = el.tags || {}, c = catOf(t), p = pos(el); if (!c || p[0] == null) continue;
     if ((count[c] = (count[c] || 0) + 1) > CAP) continue;
     const name = (t['name:en'] || t.name || '').trim().slice(0, 70); if (!name) continue;
+    const web = clean(t.website || t['contact:website']), fb = clean(t['contact:facebook'] || t.facebook), ig = clean(t['contact:instagram'] || t.instagram);
+    if (LOCAL_CATS.has(c) && (web || fb || ig)) LOCAL.push({ name, city, cat: c, lat: Math.round(p[0] * 1e5) / 1e5, lng: Math.round(p[1] * 1e5) / 1e5, area: t['addr:suburb'] || t['addr:street'] || '', osm: `${el.type}/${el.id}`, website: web, fb, ig, phone: clean(t.phone || t['contact:phone']), hours: t.opening_hours || '' });
     rows.push([name, c, Math.round(p[0] * 1e5) / 1e5, Math.round(p[1] * 1e5) / 1e5, (t['addr:suburb'] || t['addr:district'] || t['addr:neighbourhood'] || t['addr:street'] || '').slice(0, 50), el.type[0] + el.id]);
   }
   fs.writeFileSync(new URL(`services/services-${iso}.json`, ROOT), JSON.stringify({ at: new Date().toISOString(), emirate: city, rows }));
@@ -69,5 +76,7 @@ for (const [city, [iso, [s, w, n, e]]] of Object.entries(CITIES)) {
   console.log(`✓ ${city}: ${rows.length} places (${Object.entries(count).map(([k, v]) => `${k} ${Math.min(v, CAP)}`).join(', ')}), ${(AREAS[city] || []).length} areas`);
   await sleep(8000);
 }
+fs.writeFileSync(new URL('scripts/local-shops.json', ROOT), JSON.stringify(LOCAL, null, 0));
+console.log(`${LOCAL.length} local shops list a website or social page.`);
 fs.writeFileSync(new URL('areas.json', ROOT), JSON.stringify({ at: new Date().toISOString(), ems: AREAS }));
 console.log(`${ok} of ${Object.keys(CITIES).length} cities read.`);

@@ -280,8 +280,20 @@ function parseHabibMetro(txt) {
   if (cur && cur.tiers.length) out.push(cur);
   return out;
 }
-const PARSERS = { mafpk: { fmt: 'markdown', fn: parseMafPk }, yateem: { fmt: 'markdown', fn: parseYateem }, shopify: { fmt: 'text', fn: parseShopify }, listing: { fmt: 'markdown', fn: parseListing }, sdg: { fmt: 'text', fn: parseSdgText }, danube: { fmt: 'markdown', fn: parseDanube }, life: { fmt: 'markdown', fn: parseLife }, jumbo: { fmt: 'markdown', fn: parseJumbo }, tmn: { fmt: 'markdown', fn: parseTmn }, crfbulk: { fmt: 'markdown', fn: parseCrfBulk }, tradeling: { fmt: 'markdown', fn: parseTradeling }, virgin: { fmt: 'markdown', fn: parseVirgin }, scs: { fmt: 'markdown', fn: parseScs }, magrabi: { fmt: 'markdown', fn: parseMagrabi }, eyewa: { fmt: 'markdown', fn: parseEyewa }, choithrams: { fmt: 'markdown', fn: parseChoithrams } };
-const parserFor = (url) => (/carrefour\.pk\//i.test(url) ? 'mafpk' : /\/products\.json/i.test(url) ? 'shopify' : /sharafdg\.com/i.test(url) ? 'sdg' : /danubehome\.com/i.test(url) ? 'danube' : /lifepharmacy\.com/i.test(url) ? 'life' : /jumbo\.ae/i.test(url) ? 'jumbo' : /sharjahcoop\.ae/i.test(url) ? 'scs' : /virginmegastore\.ae/i.test(url) ? 'virgin' : /tradeling\.com/i.test(url) ? 'tradeling' : /throwmenot\.ae/i.test(url) ? 'tmn' : /carrefouruae\.com\/.*\/c\/bulk-buys/i.test(url) ? 'crfbulk' : 'listing');
+// WooCommerce Store API (…/wp-json/wc/store/v1/products?on_sale=true&per_page=100): prices are strings in minor units.
+function parseWoo(txt) {
+  let j; try { j = JSON.parse(String(txt).replace(/^[^[{]*/, '')); } catch { return []; }
+  const out = [];
+  for (const p of Array.isArray(j) ? j : []) {
+    const pr = p.prices || {}, k = 10 ** (Number(pr.currency_minor_unit) || 0);
+    const now = Number(pr.sale_price || pr.price) / k, reg = Number(pr.regular_price) / k; if (!now) continue;
+    const name = String(p.name || '').replace(/&amp;/g, '&').replace(/&#8211;/g, '–').replace(/&#82(17|16);/g, "'").replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    out.push({ title: name, now, was: reg > now ? reg : null, url: p.permalink || '', img: (p.images || [])[0]?.src || '' });
+  }
+  return out;
+}
+const PARSERS = { woo: { fmt: 'text', fn: parseWoo }, mafpk: { fmt: 'markdown', fn: parseMafPk }, yateem: { fmt: 'markdown', fn: parseYateem }, shopify: { fmt: 'text', fn: parseShopify }, listing: { fmt: 'markdown', fn: parseListing }, sdg: { fmt: 'text', fn: parseSdgText }, danube: { fmt: 'markdown', fn: parseDanube }, life: { fmt: 'markdown', fn: parseLife }, jumbo: { fmt: 'markdown', fn: parseJumbo }, tmn: { fmt: 'markdown', fn: parseTmn }, crfbulk: { fmt: 'markdown', fn: parseCrfBulk }, tradeling: { fmt: 'markdown', fn: parseTradeling }, virgin: { fmt: 'markdown', fn: parseVirgin }, scs: { fmt: 'markdown', fn: parseScs }, magrabi: { fmt: 'markdown', fn: parseMagrabi }, eyewa: { fmt: 'markdown', fn: parseEyewa }, choithrams: { fmt: 'markdown', fn: parseChoithrams } };
+const parserFor = (url) => (/\/wp-json\/wc\/store\//i.test(url) ? 'woo' : /carrefour\.pk\//i.test(url) ? 'mafpk' : /\/products\.json/i.test(url) ? 'shopify' : /sharafdg\.com/i.test(url) ? 'sdg' : /danubehome\.com/i.test(url) ? 'danube' : /lifepharmacy\.com/i.test(url) ? 'life' : /jumbo\.ae/i.test(url) ? 'jumbo' : /sharjahcoop\.ae/i.test(url) ? 'scs' : /virginmegastore\.ae/i.test(url) ? 'virgin' : /tradeling\.com/i.test(url) ? 'tradeling' : /throwmenot\.ae/i.test(url) ? 'tmn' : /carrefouruae\.com\/.*\/c\/bulk-buys/i.test(url) ? 'crfbulk' : 'listing');
 
 // ---------- categories ----------
 function catFor(title, def) {
@@ -316,4 +328,4 @@ const brandOf = (t0) => { const w = String(t0).split(/\s+/); return (['Al', 'Pur
 function hashId(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return 'a' + (h >>> 0).toString(36); }
 
 
-export { parseMafPk, parseHabibMetro, parseYateem, parseShopify, robotsRules, robotsAllows, parseListing, parseSdgText, parseDanube, parseLife, parseJumbo, parseTmn, parseCrfBulk, parseTradeling, parseVirgin, parseScs, PARSERS, parserFor, catFor, unitOf, brandOf, hashId };
+export { parseWoo, parseMafPk, parseHabibMetro, parseYateem, parseShopify, robotsRules, robotsAllows, parseListing, parseSdgText, parseDanube, parseLife, parseJumbo, parseTmn, parseCrfBulk, parseTradeling, parseVirgin, parseScs, PARSERS, parserFor, catFor, unitOf, brandOf, hashId };
