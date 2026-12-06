@@ -29,6 +29,7 @@ function verdict(p) {
 }
 const origin = (u) => { try { const x = new URL(u); return x.protocol + '//' + x.host; } catch { return ''; } };
 const bare = (h) => h.replace(/^www\./, '');
+const base = (h) => h.split('.').slice(-3).join('.').replace(/^[a-z0-9-]+\.(?=[a-z0-9-]+\.(com|net|org|edu)\.pk$)/, '').replace(/^(www|int|us|usa|uk|ae|ca|au|global|intl|en)\./, '');
 
 const jobs = Object.entries(D.stores).filter(([, s]) => s.online || s.deadOnline);
 const tally = { ok: 0, moved: 0, bad: 0, removed: 0, back: 0, skipped: 0 }, dead = [];
@@ -47,8 +48,8 @@ async function worker() {
     if (v === 'ok') {
       const was = new URL(url).host, now = p.url ? new URL(p.url).host : was;
       if (s.deadOnline) { s.online = s.deadOnline; delete s.deadOnline; tally.back++; }
-      if (bare(now) !== bare(was) && !/login|accounts\.|facebook|instagram|linktr/i.test(now)) { s.online = origin(p.url); s.linkMoved = was; tally.moved++; }
-      else if (now !== was) s.online = origin(p.url);
+      if (base(now) !== base(was) && bare(now) !== bare(was) && !/login|accounts\.|sso\.|passport|facebook|instagram|linktr/i.test(now)) { s.online = origin(p.url); s.linkMoved = was; tally.moved++; }
+      else if (now !== was && bare(now) === bare(was)) s.online = origin(p.url);  // www / no www only; a country-site redirect (US servers) is not a move
       delete s.linkBad; s.linkOk = today; tally.ok++;
     } else {
       dead.push(`${id}  ${url}  (${p.status || p.err})`);

@@ -48,7 +48,7 @@ const SUBCATS = [
 ];
 const SEGMENTS = ['online store Pakistan', 'best price Pakistan sale', 'wholesale Pakistan', 'handmade Pakistan online'];
 const CITY_SHOPS = ['online shopping', 'clothing store', 'electronics store', 'kitchenware store', 'home decor shop', 'cosmetics shop', 'toy shop', 'furniture store', 'mobile shop', 'general store online'];
-const SKIP = /(^|\.)(daraz|shopify|wix|facebook\.com\/marketplace|instagram\.com\/explore|mashion|tribune|express|nation|urdupoint|hamariweb|mangobaaz|dailypakistan|brandsynario|parhlo|startuppakistan|techjuice|pakistanpoint|foodpanda|olx|zameen|google|youtube|wikipedia|tripadvisor|yelp|linkedin|twitter|x\.com|pinterest|tiktok|dawn|tribune|propakistani|brecorder|thenews|geo\.tv|arynews|samaa|bolnews|gov\.pk|yellowpages|pakbiz|hamariweb|justdial|cybo|waze|apple|play\.google|wikimapia|mapcarta|grabon|talabat|careem|bykea|indeed|rozee|glassdoor|quora|reddit|medium|amazon|alibaba|aliexpress|wordpress\.com|blogspot|graana|priceoye|whatmobile|pakwheels|wa\.me|linktr)\b/i;
+const SKIP = /(^|\.)(daraz|shopify|wix|facebook\.com\/marketplace|instagram\.com\/explore|mashion|tribune|express|nation|urdupoint|hamariweb|mangobaaz|dailypakistan|brandsynario|parhlo|startuppakistan|techjuice|pakistanpoint|foodpanda|olx|zameen|google|youtube|wikipedia|tripadvisor|yelp|linkedin|twitter|x\.com|pinterest|tiktok|dawn|tribune|propakistani|brecorder|thenews|geo\.tv|arynews|samaa|bolnews|gov\.pk|yellowpages|pakbiz|hamariweb|justdial|cybo|waze|apple|play\.google|wikimapia|mapcarta|grabon|talabat|careem|bykea|indeed|rozee|glassdoor|quora|reddit|medium|amazon|alibaba|aliexpress|wordpress\.com|blogspot|graana|priceoye|whatmobile|pakwheels|wa\.me|linktr|yandex|bing|infoisinfo|karobarlist|mustakbil|cbinsights|craft\.co|ebay|etsy|businesslist|pakbizinfo|findglocal|cylex|brownbook|hotfrog|pk\.kompass)\b/i;
 const KEYWORDS = /grocer|kiryana|karyana|mart|super ?market|store|pharma|chemist|medic|bak(e|ery)|sweet|mithai|meat|butcher|dry ?fruit|organic|cash ?& ?carry|bazaar|bazar|shop/i;
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 const nameOf = (title, host) => { const n = String(title || '').split(/\s[|\-–—:]\s|\s·\s/)[0].replace(/\b(home|official( site| page)?|online shopping|welcome to)\b/gi, '').replace(/\s+/g, ' ').trim(); return n.length >= 3 && n.length <= 50 ? n : host.replace(/^www\./, '').split('.')[0]; };
@@ -103,7 +103,7 @@ for (const it of items) {
     let u; try { u = new URL(o.url); } catch { continue; }
     const host = u.host.replace(/^www\.|^m\./, ''), text = `${o.title || ''} ${o.description || ''}`;
     if (qq.city !== 'All' && !KEYWORDS.test(text)) continue;
-    if (/^(facebook|instagram)\.com$/.test(host)) {
+    if (/(^|\.)(facebook|instagram)\.com$/.test(host)) {
       const handle = u.pathname.split('/').filter(Boolean)[0] || ''; if (!handle || /^(groups|pages|events|watch|reel|p|explore|marketplace|people|profile\.php|share|hashtag|stories|search)$/i.test(handle)) continue;
       const k = host.startsWith('facebook') ? 'fb' : 'ig', key = k + ':' + handle.toLowerCase(); if (knownSoc.has(handle.toLowerCase()) || found.has(key)) continue;
       found.set(key, { key, name: nameOf(o.title, handle), city: qq.city, cat: qq.cat, type: qq.type, social: { [k]: handle }, at: new Date().toISOString().slice(0, 10) }); soc++;
