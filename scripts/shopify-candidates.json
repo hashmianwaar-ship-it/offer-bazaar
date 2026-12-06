@@ -1,0 +1,326 @@
+{
+ "sapphire": {
+  "host": "pk.sapphireonline.pk",
+  "name": "Sapphire",
+  "type": "fashion",
+  "cat": "fash"
+ },
+ "limelight": {
+  "host": "www.limelight.pk",
+  "name": "Limelight",
+  "type": "fashion",
+  "cat": "fash"
+ },
+ "beechtree": {
+  "host": "beechtree.pk",
+  "name": "Beechtree",
+  "type": "fashion",
+  "cat": "fash"
+ },
+ "outfitters": {
+  "host": "outfitters.com.pk",
+  "name": "Outfitters",
+  "type": "fashion",
+  "cat": "fash"
+ },
+ "breakout": {
+  "host": "breakout.com.pk",
+  "name": "Breakout",
+  "type": "fashion",
+  "cat": "fash"
+ },
+ "bonanza": {
+  "host": "bonanzasatrangi.com",
+  "name": "Bonanza Satrangi",
+  "type": "fashion",
+  "cat": "fash"
+ },
+ "mariab": {
+  "host": "www.mariab.pk",
+  "name": "Maria.B",
+  "type": "fashion",
+  "cat": "fash"
+ },
+ "ethnc": {
+  "host": "pk.ethnc.com",
+  "name": "Ethnic",
+  "type": "fashion",
+  "cat": "fash"
+ },
+ "charcoal": {
+  "host": "charcoal.com.pk",
+  "name": "Charcoal",
+  "type": "fashion",
+  "cat": "fash"
+ },
+ "engine": {
+  "host": "engine.com.pk",
+  "name": "Engine",
+  "type": "fashion",
+  "cat": "fash"
+ },
+ "diners": {
+  "host": "diners.com.pk",
+  "name": "Diners",
+  "type": "fashion",
+  "cat": "fash"
+ },
+ "jdot": {
+  "host": "www.junaidjamshed.com",
+  "name": "J.",
+  "type": "fashion",
+  "cat": "fash"
+ },
+ "alkaram": {
+  "host": "www.alkaramstudio.com",
+  "name": "Alkaram Studio",
+  "type": "fashion",
+  "cat": "fash"
+ },
+ "nishat": {
+  "host": "nishatlinen.com",
+  "name": "Nishat Linen",
+  "type": "fashion",
+  "cat": "fash"
+ },
+ "zeen": {
+  "host": "zeenwoman.com",
+  "name": "Zeen",
+  "type": "fashion",
+  "cat": "fash"
+ },
+ "cougar": {
+  "host": "cougar.com.pk",
+  "name": "Cougar",
+  "type": "fashion",
+  "cat": "fash"
+ },
+ "edenrobe": {
+  "host": "edenrobe.com",
+  "name": "Edenrobe",
+  "type": "fashion",
+  "cat": "fash"
+ },
+ "bareeze": {
+  "host": "bareeze.com",
+  "name": "Bareeze",
+  "type": "fashion",
+  "cat": "fash"
+ },
+ "crossstitch": {
+  "host": "www.crossstitch.pk",
+  "name": "Cross Stitch",
+  "type": "fashion",
+  "cat": "fash"
+ },
+ "hopscotch": {
+  "host": "hopscotch.pk",
+  "name": "Hopscotch",
+  "type": "fashion",
+  "cat": "kids"
+ },
+ "minnieminors": {
+  "host": "minnieminors.com",
+  "name": "Minnie Minors",
+  "type": "fashion",
+  "cat": "kids"
+ },
+ "ndure": {
+  "host": "www.ndure.com",
+  "name": "Ndure",
+  "type": "fashion",
+  "cat": "fash"
+ },
+ "stylo": {
+  "host": "www.stylo.pk",
+  "name": "Stylo",
+  "type": "fashion",
+  "cat": "fash"
+ },
+ "servis": {
+  "host": "www.servis.pk",
+  "name": "Servis Shoes",
+  "type": "fashion",
+  "cat": "fash"
+ },
+ "borjan": {
+  "host": "www.borjan.com.pk",
+  "name": "Borjan",
+  "type": "fashion",
+  "cat": "fash"
+ },
+ "bata": {
+  "host": "www.bata.com.pk",
+  "name": "Bata",
+  "type": "fashion",
+  "cat": "fash"
+ },
+ "hushpuppies": {
+  "host": "www.hushpuppies.com.pk",
+  "name": "Hush Puppies",
+  "type": "fashion",
+  "cat": "fash"
+ },
+ "metroshoes": {
+  "host": "www.metroshoes.com.pk",
+  "name": "Metro Shoes",
+  "type": "fashion",
+  "cat": "fash"
+ },
+ "westpoint": {
+  "host": "westpoint.pk",
+  "name": "Westpoint",
+  "type": "home",
+  "cat": "appl"
+ },
+ "kenwoodpk": {
+  "host": "kenwood.com.pk",
+  "name": "Kenwood Pakistan",
+  "type": "elec",
+  "cat": "appl"
+ },
+ "anex": {
+  "host": "anex.com.pk",
+  "name": "Anex",
+  "type": "home",
+  "cat": "appl"
+ },
+ "xcessorieshub": {
+  "host": "www.xcessorieshub.com",
+  "name": "Xcessories Hub",
+  "type": "elec",
+  "cat": "mobile"
+ },
+ "audionic": {
+  "host": "audionic.co",
+  "name": "Audionic",
+  "type": "elec",
+  "cat": "elec"
+ },
+ "ronin": {
+  "host": "ronin.pk",
+  "name": "Ronin",
+  "type": "elec",
+  "cat": "elec"
+ },
+ "dany": {
+  "host": "danytech.com.pk",
+  "name": "Dany Tech",
+  "type": "elec",
+  "cat": "elec"
+ },
+ "zero": {
+  "host": "zerolifestyle.co",
+  "name": "Zero Lifestyle",
+  "type": "elec",
+  "cat": "elec"
+ },
+ "conatural": {
+  "host": "conatural.com",
+  "name": "Conatural",
+  "type": "pharmacy",
+  "cat": "beau"
+ },
+ "saeedghani": {
+  "host": "saeedghani.pk",
+  "name": "Saeed Ghani",
+  "type": "pharmacy",
+  "cat": "beau"
+ },
+ "dvago": {
+  "host": "www.dvago.pk",
+  "name": "DVAGO",
+  "type": "pharmacy",
+  "cat": "health"
+ },
+ "sehat": {
+  "host": "www.sehat.com.pk",
+  "name": "Sehat",
+  "type": "pharmacy",
+  "cat": "health"
+ },
+ "makeupcity": {
+  "host": "makeupcityshop.com",
+  "name": "Makeup City",
+  "type": "pharmacy",
+  "cat": "beau"
+ },
+ "beautyblush": {
+  "host": "www.beautyblush.pk",
+  "name": "Beauty Blush",
+  "type": "pharmacy",
+  "cat": "beau"
+ },
+ "babyplanet": {
+  "host": "babyplanet.pk",
+  "name": "Baby Planet",
+  "type": "super",
+  "cat": "baby"
+ },
+ "mothercarepk": {
+  "host": "www.mothercare.pk",
+  "name": "Mothercare Pakistan",
+  "type": "super",
+  "cat": "baby"
+ },
+ "toystore": {
+  "host": "toycity.pk",
+  "name": "Toy City",
+  "type": "super",
+  "cat": "kids"
+ },
+ "habitt": {
+  "host": "habitt.com",
+  "name": "Habitt",
+  "type": "home",
+  "cat": "home"
+ },
+ "interwood": {
+  "host": "interwood.pk",
+  "name": "Interwood",
+  "type": "home",
+  "cat": "home"
+ },
+ "chenone": {
+  "host": "chenone.com",
+  "name": "ChenOne",
+  "type": "home",
+  "cat": "home"
+ },
+ "springs": {
+  "host": "springs.com.pk",
+  "name": "Springs",
+  "type": "super",
+  "cat": "groc"
+ },
+ "chaseup": {
+  "host": "chaseupgrocery.com",
+  "name": "Chase Up",
+  "type": "hyper",
+  "cat": "groc"
+ },
+ "naheedshop": {
+  "host": "www.naheed.pk",
+  "name": "Naheed",
+  "type": "super",
+  "cat": "groc"
+ },
+ "gourmet": {
+  "host": "gourmetpakistan.com",
+  "name": "Gourmet",
+  "type": "super",
+  "cat": "groc"
+ },
+ "hummart": {
+  "host": "hummart.com",
+  "name": "HumMart",
+  "type": "super",
+  "cat": "groc"
+ },
+ "kravemart": {
+  "host": "kravemart.com",
+  "name": "Krave Mart",
+  "type": "super",
+  "cat": "groc"
+ }
+}
