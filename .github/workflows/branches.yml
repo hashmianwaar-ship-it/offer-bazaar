@@ -24,7 +24,7 @@ jobs:
       - name: Local businesses and areas from OpenStreetMap
         if: ${{ inputs.skip_osm == '' }}
         continue-on-error: true
-        timeout-minutes: 40
+        timeout-minutes: 60
         env:
           AREAS_ONLY: ${{ inputs.areas_only }}
         run: node scripts/osm-pk.mjs

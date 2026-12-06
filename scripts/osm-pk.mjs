@@ -80,6 +80,9 @@ for (const [city, [iso, [s, w, n, e]]] of Object.entries(CITIES)) {
     LOCAL.push({ name: nm.slice(0, 70), city, cat: 'shop', shop: t.shop || t.craft || '', lat: Math.round(p2[0] * 1e5) / 1e5, lng: Math.round(p2[1] * 1e5) / 1e5, area: t['addr:suburb'] || t['addr:street'] || '', osm: `${el.type}/${el.id}`, website: web, fb: clean(t['contact:facebook'] || t.facebook), ig: clean(t['contact:instagram'] || t.instagram), phone: clean(t.phone || t['contact:phone']), hours: t.opening_hours || '' });
   }
   console.log(`✓ ${city}: ${rows.length} places (${Object.entries(count).map(([k, v]) => `${k} ${Math.min(v, CAP)}`).join(', ')}), ${(AREAS[city] || []).length} areas`);
+  // save after every city, so a timeout never loses finished cities
+  fs.writeFileSync(new URL('scripts/local-shops.json', ROOT), JSON.stringify(LOCAL, null, 0));
+  fs.writeFileSync(new URL('areas.json', ROOT), JSON.stringify({ at: new Date().toISOString(), ems: AREAS }));
   await sleep(8000);
 }
 fs.writeFileSync(new URL('scripts/local-shops.json', ROOT), JSON.stringify(LOCAL, null, 0));
