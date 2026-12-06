@@ -12966,6 +12966,1003 @@
    "channels": [],
    "branches": [],
    "siteChecked": "2026-12-06"
+  },
+  "local-master-cakes": {
+   "name": "Master Cakes",
+   "cat": "groc",
+   "type": "super",
+   "emirates": [
+    "Karachi"
+   ],
+   "perm": "not-asked",
+   "online": "https://www.mastercakes.com",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-4741534724",
+     "name": "Master Cakes",
+     "emirate": "Karachi",
+     "address": "North Nazimabad Town",
+     "hours": "",
+     "phone": "",
+     "lat": 24.93898,
+     "lng": 67.05226,
+     "osm": "node/4741534724"
+    }
+   ],
+   "local": true,
+   "social": {},
+   "siteChecked": "2026-12-06"
+  },
+  "local-pie-in-sky": {
+   "name": "Pie in the Sky",
+   "cat": "groc",
+   "type": "super",
+   "emirates": [
+    "Karachi"
+   ],
+   "perm": "not-asked",
+   "online": "https://pieinthesky.com.pk",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-4772708976",
+     "name": "Pie in the Sky",
+     "emirate": "Karachi",
+     "address": "Professor Ghafoor Ahmed Road",
+     "hours": "Mo-Su 08:30-00:00",
+     "phone": "+922134198017",
+     "lat": 24.90903,
+     "lng": 67.12171,
+     "osm": "node/4772708976"
+    }
+   ],
+   "local": true,
+   "social": {},
+   "siteChecked": "2026-12-06"
+  },
+  "local-k-n-s-chicken": {
+   "name": "K&N's Chicken Store",
+   "cat": "groc",
+   "type": "super",
+   "emirates": [
+    "Karachi"
+   ],
+   "perm": "not-asked",
+   "online": "https://kandns.pk",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-4772708977",
+     "name": "K&N's Chicken Store",
+     "emirate": "Karachi",
+     "address": "Professor Ghafoor Ahmed Road",
+     "hours": "Mo-Su 09:00-20:00",
+     "phone": "+9280011156",
+     "lat": 24.90878,
+     "lng": 67.12121,
+     "osm": "node/4772708977"
+    }
+   ],
+   "local": true,
+   "social": {},
+   "siteChecked": "2026-12-06"
+  },
+  "local-new-bombay": {
+   "name": "New Bombay Store",
+   "cat": "groc",
+   "type": "super",
+   "emirates": [
+    "Karachi"
+   ],
+   "perm": "not-asked",
+   "online": "",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-4790207750",
+     "name": "New Bombay Store",
+     "emirate": "Karachi",
+     "address": "Stadium Lane 3",
+     "hours": "Mo-Su 09:00-22:00",
+     "phone": "(021) 35851927",
+     "lat": 24.81347,
+     "lng": 67.04857,
+     "osm": "node/4790207750"
+    }
+   ],
+   "local": true,
+   "social": {}
+  },
+  "local-olive-grocery": {
+   "name": "Olive grocery store",
+   "cat": "groc",
+   "type": "super",
+   "emirates": [
+    "Karachi"
+   ],
+   "perm": "not-asked",
+   "online": "http://www.olivergrocery.com.pk",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-6833571888",
+     "name": "Olive grocery store",
+     "emirate": "Karachi",
+     "address": "Khayaban e Bahria",
+     "hours": "Mo-Su 10:00-02:00",
+     "phone": "",
+     "lat": 24.81908,
+     "lng": 67.06601,
+     "osm": "node/6833571888"
+    }
+   ],
+   "local": true,
+   "social": {},
+   "siteChecked": "2026-12-06"
+  },
+  "local-tabiyat-pk": {
+   "name": "Tabiyat.pk",
+   "cat": "groc",
+   "type": "super",
+   "emirates": [
+    "Karachi"
+   ],
+   "perm": "not-asked",
+   "online": "https://tabiyat.pk",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-11004266143",
+     "name": "Tabiyat.pk",
+     "emirate": "Karachi",
+     "address": "Allama Shabbir Ahmed Usmani Road",
+     "hours": "",
+     "phone": "",
+     "lat": 24.93148,
+     "lng": 67.10015,
+     "osm": "node/11004266143"
+    }
+   ],
+   "local": true,
+   "social": {},
+   "siteChecked": "2026-12-06"
+  },
+  "local-delizia-gulistan-e-johar": {
+   "name": "Delizia Bakery Gulistan e Johar",
+   "cat": "groc",
+   "type": "super",
+   "emirates": [
+    "Karachi"
+   ],
+   "perm": "not-asked",
+   "online": "https://www.delizia.pk",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-11942090084",
+     "name": "Delizia Bakery Gulistan e Johar",
+     "emirate": "Karachi",
+     "address": "Service Lane",
+     "hours": "Mo-Su 09:00-00:00",
+     "phone": "+9221111359111",
+     "lat": 24.90885,
+     "lng": 67.12132,
+     "osm": "node/11942090084"
+    }
+   ],
+   "local": true,
+   "social": {},
+   "siteChecked": "2026-12-06"
+  },
+  "local-dvago-wellness-experts": {
+   "name": "DVAGO Pharmacy & Wellness Experts",
+   "cat": "health",
+   "type": "pharmacy",
+   "emirates": [
+    "Karachi"
+   ],
+   "perm": "not-asked",
+   "online": "https://dvago.pk",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-12002464736",
+     "name": "DVAGO Pharmacy & Wellness Experts",
+     "emirate": "Karachi",
+     "address": "Mehmoodabad Main Road",
+     "hours": "Mo-Su 10:00-02:00",
+     "phone": "+9221111138246",
+     "lat": 24.85599,
+     "lng": 67.07959,
+     "osm": "node/12002464736"
+    }
+   ],
+   "local": true,
+   "social": {},
+   "siteChecked": "2026-12-06"
+  },
+  "local-wish-health-sciences": {
+   "name": "wish health sciences",
+   "cat": "health",
+   "type": "pharmacy",
+   "emirates": [
+    "Karachi"
+   ],
+   "perm": "not-asked",
+   "online": "https://www.wishhealthsciences.com",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-12141769282",
+     "name": "wish health sciences",
+     "emirate": "Karachi",
+     "address": "Block 13 A Gulshan-e-Iqbal, Karachi",
+     "hours": "",
+     "phone": "",
+     "lat": 24.90273,
+     "lng": 67.07407,
+     "osm": "node/12141769282"
+    }
+   ],
+   "local": true,
+   "social": {},
+   "siteChecked": "2026-12-06"
+  },
+  "local-pharmigo": {
+   "name": "PHARMIGO (Pvt) Ltd",
+   "cat": "health",
+   "type": "pharmacy",
+   "emirates": [
+    "Karachi"
+   ],
+   "perm": "not-asked",
+   "online": "https://pharmigo.com.pk",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-12142714632",
+     "name": "PHARMIGO (Pvt) Ltd",
+     "emirate": "Karachi",
+     "address": "A1-38, Block No.13-B, PRCHS, opposite Younus Masjid, Gulshan 13-B Block 13 B Gulshan-e-Iqbal, Karachi,",
+     "hours": "",
+     "phone": "",
+     "lat": 24.90755,
+     "lng": 67.07665,
+     "osm": "node/12142714632"
+    }
+   ],
+   "local": true,
+   "social": {},
+   "siteChecked": "2026-12-06"
+  },
+  "local-muhammadi": {
+   "name": "Muhammadi Sweets",
+   "cat": "groc",
+   "type": "super",
+   "emirates": [
+    "Karachi"
+   ],
+   "perm": "not-asked",
+   "online": "https://www.muhammadisweets.com",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-12147487892",
+     "name": "Muhammadi Sweets",
+     "emirate": "Karachi",
+     "address": "5 number, Karachi, Pakistan",
+     "hours": "",
+     "phone": "03111222867",
+     "lat": 24.8997,
+     "lng": 67.05435,
+     "osm": "node/12147487892"
+    }
+   ],
+   "local": true,
+   "social": {},
+   "siteChecked": "2026-12-06"
+  },
+  "local-nirala-and-nimco": {
+   "name": "Nirala Sweets, Bakers and Nimco",
+   "cat": "groc",
+   "type": "super",
+   "emirates": [
+    "Karachi"
+   ],
+   "perm": "not-asked",
+   "online": "https://www.nfoodz.pk",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-12148314924",
+     "name": "Nirala Sweets, Bakers and Nimco",
+     "emirate": "Karachi",
+     "address": "Plot # 1/2, C Area Liaquatabad Town, Karachi",
+     "hours": "",
+     "phone": "03166636639",
+     "lat": 24.89976,
+     "lng": 67.04432,
+     "osm": "node/12148314924"
+    }
+   ],
+   "local": true,
+   "social": {},
+   "siteChecked": "2026-12-06"
+  },
+  "local-delhi-rabbri-house": {
+   "name": "Delhi Rabbri House",
+   "cat": "groc",
+   "type": "super",
+   "emirates": [
+    "Karachi"
+   ],
+   "perm": "not-asked",
+   "online": "https://delhirabbrihouse.com",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-12151746748",
+     "name": "Delhi Rabbri House",
+     "emirate": "Karachi",
+     "address": "43rd St, C 1 Area,Liquatabad Town",
+     "hours": "",
+     "phone": "03003451888",
+     "lat": 24.89603,
+     "lng": 67.04371,
+     "osm": "node/12151746748"
+    }
+   ],
+   "local": true,
+   "social": {},
+   "siteChecked": "2026-12-06"
+  },
+  "local-m-kamil-trader": {
+   "name": "M Kamil Trader",
+   "cat": "groc",
+   "type": "super",
+   "emirates": [
+    "Karachi"
+   ],
+   "perm": "not-asked",
+   "online": "",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-12162799291",
+     "name": "M Kamil Trader",
+     "emirate": "Karachi",
+     "address": "Plot K 10/3, M Kamil Trader, Nazimabad Number 2 Block 2 Nazimabad, Karachi, Karachi City, Sindh 74600, Pakistan",
+     "hours": "",
+     "phone": "03128465508",
+     "lat": 24.90189,
+     "lng": 67.03472,
+     "osm": "node/12162799291"
+    }
+   ],
+   "local": true,
+   "social": {
+    "fb": "asim.kamil.71"
+   }
+  },
+  "local-asr-e-sheereen": {
+   "name": "Asr E Sheereen عصر شیریں",
+   "cat": "groc",
+   "type": "super",
+   "emirates": [
+    "Karachi"
+   ],
+   "perm": "not-asked",
+   "online": "http://www.asresheereen.com",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-12168629422",
+     "name": "Asr E Sheereen عصر شیریں",
+     "emirate": "Karachi",
+     "address": "Shop 1 and 2 Plot C2 Rizvia Society, Golimar Chowrangi, Karachi, Karachi City, Sindh 74600, Pakistan",
+     "hours": "",
+     "phone": "http://www.asresheereen.com/",
+     "lat": 24.89875,
+     "lng": 67.03033,
+     "osm": "node/12168629422"
+    }
+   ],
+   "local": true,
+   "social": {},
+   "siteChecked": "2026-12-06"
+  },
+  "local-pfizer-pakistan": {
+   "name": "Pfizer Pakistan",
+   "cat": "health",
+   "type": "pharmacy",
+   "emirates": [
+    "Karachi"
+   ],
+   "perm": "not-asked",
+   "online": "https://www.pfizer.com.pk",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-12211156996",
+     "name": "Pfizer Pakistan",
+     "emirate": "Karachi",
+     "address": "St 2, Metroville Sindh Industrial Trading Estate, Karachi, Karachi City, Sindh, Pakistan",
+     "hours": "",
+     "phone": "03214000005",
+     "lat": 24.90055,
+     "lng": 66.99523,
+     "osm": "node/12211156996"
+    }
+   ],
+   "local": true,
+   "social": {
+    "fb": "PfizerPakistan",
+    "ig": "Pfizer"
+   },
+   "siteChecked": "2026-12-06"
+  },
+  "local-martin-dow-marker": {
+   "name": "Martin Dow Marker",
+   "cat": "health",
+   "type": "pharmacy",
+   "emirates": [
+    "Karachi"
+   ],
+   "perm": "not-asked",
+   "online": "https://www.martindowmarker.com",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-12218146049",
+     "name": "Martin Dow Marker",
+     "emirate": "Karachi",
+     "address": "F-126, Sindh Industrial Trading Estate, Karachi, Pakistan",
+     "hours": "",
+     "phone": "02132570761",
+     "lat": 24.90343,
+     "lng": 66.97629,
+     "osm": "node/12218146049"
+    }
+   ],
+   "local": true,
+   "social": {},
+   "siteChecked": "2026-12-06"
+  },
+  "local-elate-pharma": {
+   "name": "Elate Pharma",
+   "cat": "health",
+   "type": "pharmacy",
+   "emirates": [
+    "Karachi"
+   ],
+   "perm": "not-asked",
+   "online": "https://elatepharma.com",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-12246255187",
+     "name": "Elate Pharma",
+     "emirate": "Karachi",
+     "address": "Plot No. H، 165 a M-9، Phase II Sindh Industrial Trading Estate, Karachi, Karachi City, Sindh, Pakistan",
+     "hours": "",
+     "phone": "03003633123",
+     "lat": 24.88827,
+     "lng": 66.98447,
+     "osm": "node/12246255187"
+    }
+   ],
+   "local": true,
+   "social": {},
+   "siteChecked": "2026-12-06"
+  },
+  "local-rehmat-e-shereen": {
+   "name": "Rehmat e Shereen",
+   "cat": "groc",
+   "type": "super",
+   "emirates": [
+    "Karachi"
+   ],
+   "perm": "not-asked",
+   "online": "https://www.rehmateshereen.com",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-12260861313",
+     "name": "Rehmat e Shereen",
+     "emirate": "Karachi",
+     "address": "Plot# 134 24 Market Rd, near Saeedabad training center, Sector 5 Baldia, Karachi, Karachi City, Sindh 75760, Pakistan",
+     "hours": "",
+     "phone": "021111734628",
+     "lat": 24.91742,
+     "lng": 66.96205,
+     "osm": "node/12260861313"
+    },
+    {
+     "id": "osm-way-1423810214",
+     "name": "Rehmat e Shereen",
+     "emirate": "Karachi",
+     "address": "",
+     "hours": "",
+     "phone": "+9221111734628",
+     "lat": 24.98543,
+     "lng": 67.21468,
+     "osm": "way/1423810214"
+    }
+   ],
+   "local": true,
+   "social": {},
+   "siteChecked": "2026-12-06"
+  },
+  "local-hassaan-medical-and": {
+   "name": "Hassaan medical and general store",
+   "cat": "health",
+   "type": "pharmacy",
+   "emirates": [
+    "Karachi"
+   ],
+   "perm": "not-asked",
+   "online": "https://usamapharmacy.toko.pk",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-12260876960",
+     "name": "Hassaan medical and general store",
+     "emirate": "Karachi",
+     "address": "House number 100/11 shop, Town, Street No. 1, sector 5G Saeedabad Sector 5 Baldia, Karachi, Karachi City, Sindh 75760, Pakistan",
+     "hours": "",
+     "phone": "03058831149",
+     "lat": 24.9175,
+     "lng": 66.96064,
+     "osm": "node/12260876960"
+    }
+   ],
+   "local": true,
+   "social": {},
+   "siteChecked": "2026-12-06"
+  },
+  "local-nova-tea-company": {
+   "name": "NOVA TEA COMPANY",
+   "cat": "health",
+   "type": "pharmacy",
+   "emirates": [
+    "Karachi"
+   ],
+   "perm": "not-asked",
+   "online": "https://www.novateacompany.com",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-12287578469",
+     "name": "NOVA TEA COMPANY",
+     "emirate": "Karachi",
+     "address": "Sector 5 Gulshan e Habib, Karachi, Karachi City, Sindh, Pakistan",
+     "hours": "",
+     "phone": "03142580000",
+     "lat": 24.9156,
+     "lng": 66.96067,
+     "osm": "node/12287578469"
+    }
+   ],
+   "local": true,
+   "social": {},
+   "siteChecked": "2026-12-06"
+  },
+  "local-swat-customer-service": {
+   "name": "Swat Customer service",
+   "cat": "groc",
+   "type": "super",
+   "emirates": [
+    "Karachi"
+   ],
+   "perm": "not-asked",
+   "online": "",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-12289909398",
+     "name": "Swat Customer service",
+     "emirate": "Karachi",
+     "address": "House No 1725/1889, near RB Communication SaeedAbad, Sector 5A/1 Baldia, Karachi, 71500, Pakistan",
+     "hours": "",
+     "phone": "03360339636",
+     "lat": 24.91292,
+     "lng": 66.95684,
+     "osm": "node/12289909398"
+    }
+   ],
+   "local": true,
+   "social": {}
+  },
+  "local-fresh-basket": {
+   "name": "Fresh Basket",
+   "cat": "groc",
+   "type": "super",
+   "emirates": [
+    "Karachi"
+   ],
+   "perm": "not-asked",
+   "online": "https://freshbasket.com.pk",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-12497085616",
+     "name": "Fresh Basket",
+     "emirate": "Karachi",
+     "address": "",
+     "hours": "",
+     "phone": "",
+     "lat": 24.82803,
+     "lng": 67.03569,
+     "osm": "node/12497085616"
+    }
+   ],
+   "local": true,
+   "social": {},
+   "siteChecked": "2026-12-06",
+   "platform": "shopify"
+  },
+  "local-pie-in-sky-shell-askari-iv": {
+   "name": "Pie in the Sky - Shell Askari IV",
+   "cat": "groc",
+   "type": "super",
+   "emirates": [
+    "Karachi"
+   ],
+   "perm": "not-asked",
+   "online": "https://www.pieinthesky.com.pk",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-13355412278",
+     "name": "Pie in the Sky - Shell Askari IV",
+     "emirate": "Karachi",
+     "address": "راشد منہاس روڈ",
+     "hours": "Mo-Su 10:30-23:00",
+     "phone": "",
+     "lat": 24.90051,
+     "lng": 67.11687,
+     "osm": "node/13355412278"
+    }
+   ],
+   "local": true,
+   "social": {},
+   "siteChecked": "2026-12-06"
+  },
+  "local-askari-v-market": {
+   "name": "Askari-V Market",
+   "cat": "groc",
+   "type": "super",
+   "emirates": [
+    "Karachi"
+   ],
+   "perm": "not-asked",
+   "online": "http://www.thebpohouse.com",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-way-272537852",
+     "name": "Askari-V Market",
+     "emirate": "Karachi",
+     "address": "",
+     "hours": "Mo-Fr 09:00-18:00",
+     "phone": "+923324011600",
+     "lat": 24.94422,
+     "lng": 67.1818,
+     "osm": "way/272537852"
+    }
+   ],
+   "local": true,
+   "social": {},
+   "siteChecked": "2026-12-06"
+  },
+  "local-tahzeeb": {
+   "name": "Tahzeeb bakers",
+   "cat": "groc",
+   "type": "super",
+   "emirates": [
+    "Islamabad"
+   ],
+   "perm": "not-asked",
+   "online": "https://www.tehzeeb.com",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-4774743821",
+     "name": "Tahzeeb bakers",
+     "emirate": "Islamabad",
+     "address": "5th Road",
+     "hours": "Mo-Su 08:00-00:00",
+     "phone": "92514417585",
+     "lat": 33.63926,
+     "lng": 73.06743,
+     "osm": "node/4774743821"
+    }
+   ],
+   "local": true,
+   "social": {},
+   "siteChecked": "2026-12-06"
+  },
+  "local-health-wellness": {
+   "name": "Health & Wellness",
+   "cat": "health",
+   "type": "pharmacy",
+   "emirates": [
+    "Islamabad"
+   ],
+   "perm": "not-asked",
+   "online": "",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-6431224745",
+     "name": "Health & Wellness",
+     "emirate": "Islamabad",
+     "address": "",
+     "hours": "",
+     "phone": "",
+     "lat": 33.63644,
+     "lng": 73.06262,
+     "osm": "node/6431224745"
+    }
+   ],
+   "local": true,
+   "social": {
+    "fb": "Health-Wellness-Pharmcy-Saidpur-Road-rawalpindi-1852956941619460"
+   }
+  },
+  "local-csd": {
+   "name": "CSD",
+   "cat": "groc",
+   "type": "super",
+   "emirates": [
+    "Islamabad"
+   ],
+   "perm": "not-asked",
+   "online": "https://www.csd.gov.pk",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-8247995489",
+     "name": "CSD",
+     "emirate": "Islamabad",
+     "address": "",
+     "hours": "",
+     "phone": "",
+     "lat": 33.73779,
+     "lng": 73.17505,
+     "osm": "node/8247995489"
+    }
+   ],
+   "local": true,
+   "social": {
+    "ig": "csdpakistan.official"
+   },
+   "siteChecked": "2026-12-06"
+  },
+  "local-shery-s-gluten-free": {
+   "name": "Shery's Gluten Free",
+   "cat": "groc",
+   "type": "super",
+   "emirates": [
+    "Islamabad"
+   ],
+   "perm": "not-asked",
+   "online": "https://www.sherysglutenfree.com",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-8408647827",
+     "name": "Shery's Gluten Free",
+     "emirate": "Islamabad",
+     "address": "beverly centre, Jinnah Avenue, F6/1, Blue Area",
+     "hours": "24/7",
+     "phone": "+92518892000",
+     "lat": 33.71991,
+     "lng": 73.07389,
+     "osm": "node/8408647827"
+    }
+   ],
+   "local": true,
+   "social": {},
+   "siteChecked": "2026-12-06"
+  },
+  "local-family-cash-n-carry": {
+   "name": "Family Cash n Carry",
+   "cat": "groc",
+   "type": "super",
+   "emirates": [
+    "Islamabad"
+   ],
+   "perm": "not-asked",
+   "online": "https://familycashandcarry.com",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-9080282414",
+     "name": "Family Cash n Carry",
+     "emirate": "Islamabad",
+     "address": "Golra Road",
+     "hours": "Mo-Su 08:00-21:00",
+     "phone": "+92 344 0556946",
+     "lat": 33.62455,
+     "lng": 72.96987,
+     "osm": "node/9080282414"
+    }
+   ],
+   "local": true,
+   "social": {},
+   "siteChecked": "2026-12-06"
+  },
+  "local-madina-cash-carry": {
+   "name": "Madina Cash & Carry",
+   "cat": "groc",
+   "type": "super",
+   "emirates": [
+    "Islamabad"
+   ],
+   "perm": "not-asked",
+   "online": "https://mcc.com.pk",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-12754310602",
+     "name": "Madina Cash & Carry",
+     "emirate": "Islamabad",
+     "address": "Service Road East",
+     "hours": "Mo-Su 10:00-23:00",
+     "phone": "(051) 2614042",
+     "lat": 33.63056,
+     "lng": 73.11472,
+     "osm": "node/12754310602"
+    }
+   ],
+   "local": true,
+   "social": {},
+   "siteChecked": "2026-12-06"
+  },
+  "local-japan-electronics": {
+   "name": "Japan Electronics",
+   "cat": "groc",
+   "type": "super",
+   "emirates": [
+    "Islamabad"
+   ],
+   "perm": "not-asked",
+   "online": "https://japanelectronics.com.pk",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-13383138851",
+     "name": "Japan Electronics",
+     "emirate": "Islamabad",
+     "address": "Near Naz Cinema, Murree Rd",
+     "hours": "Mo-Su 10:00-22:00",
+     "phone": "+92 309 0040002",
+     "lat": 33.62495,
+     "lng": 73.06865,
+     "osm": "node/13383138851"
+    }
+   ],
+   "local": true,
+   "social": {},
+   "siteChecked": "2026-12-06",
+   "platform": "shopify"
+  },
+  "local-hayat-furnishers": {
+   "name": "HAYAT FURNISHERS",
+   "cat": "groc",
+   "type": "super",
+   "emirates": [
+    "Rawalpindi"
+   ],
+   "perm": "not-asked",
+   "online": "",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-7516946552",
+     "name": "HAYAT FURNISHERS",
+     "emirate": "Rawalpindi",
+     "address": "Murree Road",
+     "hours": "Mo-Sa 10:00-20:00",
+     "phone": "+92515564193",
+     "lat": 33.59362,
+     "lng": 73.05622,
+     "osm": "node/7516946552"
+    }
+   ],
+   "local": true,
+   "social": {}
+  },
+  "local-chaudhry-dawakhana": {
+   "name": "Chaudhry Dawakhana",
+   "cat": "health",
+   "type": "pharmacy",
+   "emirates": [
+    "Sialkot"
+   ],
+   "perm": "not-asked",
+   "online": "https://cdk.onuniverse.com",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-5532110421",
+     "name": "Chaudhry Dawakhana",
+     "emirate": "Sialkot",
+     "address": "Circular Road",
+     "hours": "Mo-Su 11:00-00:00",
+     "phone": "+923227441415",
+     "lat": 32.49332,
+     "lng": 74.54871,
+     "osm": "node/5532110421"
+    }
+   ],
+   "local": true,
+   "social": {},
+   "siteChecked": "2026-12-06"
+  },
+  "local-waliya-khurasan-industry-jewelry-making-": {
+   "name": "Waliya Khurasan Industry | Jewelry Making Tools & Supplies",
+   "cat": "groc",
+   "type": "super",
+   "emirates": [
+    "Sialkot"
+   ],
+   "perm": "not-asked",
+   "online": "https://www.waliyakhurasan.com",
+   "notes": "Local store found on OpenStreetMap.",
+   "channels": [],
+   "branches": [
+    {
+     "id": "osm-node-11365894823",
+     "name": "Waliya Khurasan Industry | Jewelry Making Tools & Supplies",
+     "emirate": "Sialkot",
+     "address": "Islampura",
+     "hours": "",
+     "phone": "+923137869262",
+     "lat": 32.4804,
+     "lng": 74.45265,
+     "osm": "node/11365894823"
+    }
+   ],
+   "local": true,
+   "social": {},
+   "siteChecked": "2026-12-06"
   }
  },
  "flyers": {
@@ -238057,6 +239054,20 @@
    "title": "Clinix online",
    "url": "https://clinix.pk/wp-json/wc/store/v1/products?on_sale=true&per_page=100",
    "cat": "health",
+   "auto": true
+  },
+  "site-local-fresh-basket": {
+   "storeId": "local-fresh-basket",
+   "title": "Fresh Basket online",
+   "url": "https://freshbasket.com.pk/products.json?limit=250",
+   "cat": "mixed",
+   "auto": true
+  },
+  "site-local-japan-electronics": {
+   "storeId": "local-japan-electronics",
+   "title": "Japan Electronics online",
+   "url": "https://japanelectronics.com.pk/products.json?limit=250",
+   "cat": "mixed",
    "auto": true
   }
  },
