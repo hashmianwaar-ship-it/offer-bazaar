@@ -56,15 +56,17 @@ for (const x of CANDIDATES) {
 }
 
 // 2 + 3. website checks
-const get = async (url, format) => { try { return { ok: true, text: await fetchPage(url, format) }; } catch { return { ok: false, text: '' }; } };
+// website checks are free: direct requests only, 15 s each; sites that block them are skipped
+const get = async (url, format) => { try { return { ok: true, text: await fetchPage(url, format, null, { directOnly: true, ms: 15000 }) }; } catch { return { ok: false, text: '' }; } };
+const DEADLINE = Date.now() + Number(process.env.SITES_MINUTES || 25) * 60e3;
 const hasSource = new Set(Object.values(D.sources).map((s) => s.storeId));
 const todo = Object.entries(D.stores).filter(([id, s]) => s.online && !s.hidden && s.cat !== 'fuel' && daysSince(s.siteChecked) > 28).slice(0, MAX);
 const log = { shopify: [], woo: [], social: 0, none: 0, fail: 0 };
 await Promise.all(Array.from({ length: 6 }, async () => {
-  while (todo.length) {
+  while (todo.length && Date.now() < DEADLINE) {
     const [id, s] = todo.shift(); const origin = siteOf(s.online); s.siteChecked = T; if (!origin) continue;
     try {
-      const rules = robotsRules(await fetchRobots(origin));
+      const rules = robotsRules(await fetchRobots(origin, true));
       if (!hasSource.has(id)) {
         if (robotsAllows(rules, '/products.json')) {
           const r = await get(origin + '/products.json?limit=250', 'text');

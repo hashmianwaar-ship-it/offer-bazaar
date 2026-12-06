@@ -15,8 +15,8 @@ export function htmlLinks(h, base) {
   const out = new Set(); for (const m of String(h).matchAll(/href=["']([^"'#]+)["']/gi)) { try { out.add(new URL(m[1].replace(/&amp;/g, '&'), base).href); } catch {} }
   return [...out].join('\n');
 }
-async function direct(url) {
-  const r = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json,text/html;q=0.9,*/*;q=0.8' }, redirect: 'follow', signal: AbortSignal.timeout(45000) });
+async function direct(url, ms = 45000) {
+  const r = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json,text/html;q=0.9,*/*;q=0.8' }, redirect: 'follow', signal: AbortSignal.timeout(ms) });
   const t = await r.text();
   return { ok: r.ok && !BLOCKED.test(t.slice(0, 4000)), status: r.status, text: t, type: r.headers.get('content-type') || '' };
 }
@@ -31,9 +31,10 @@ async function apify(url, format, wait) {
   }
 }
 // format: 'text' (JSON, plain text, or HTML turned into text), 'html', 'links', 'markdown' (always Apify), 'pdf' (always Apify, as markdown)
-export async function fetchPage(url, format = 'text', wait) {
+// opts.directOnly: never use Apify (free checks); opts.ms: timeout for the direct request
+export async function fetchPage(url, format = 'text', wait, opts = {}) {
   if (format === 'markdown' || format === 'pdf' || wait) return apify(url, format === 'pdf' ? 'markdown' : format, wait);
-  let d = null; try { d = await direct(url); } catch {}
+  let d = null; try { d = await direct(url, opts.ms); } catch {}
   if (d && d.ok) {
     stats.direct++;
     const isHtml = /html/i.test(d.type) || /^\s*<!doctype html|^\s*<html/i.test(d.text);
@@ -42,9 +43,11 @@ export async function fetchPage(url, format = 'text', wait) {
     return d.text;
   }
   if (d && (d.status === 404 || d.status === 410)) throw new Error('HTTP ' + d.status);
+  if (opts.directOnly) throw new Error(d ? 'HTTP ' + d.status : 'no answer');
   return apify(url, format === 'text' ? 'text' : format, wait);
 }
-export async function fetchRobots(origin) {
-  try { const d = await direct(origin + '/robots.txt'); if (d.ok && !/<html/i.test(d.text.slice(0, 500))) return d.text; if (d.status === 404) return ''; } catch {}
+export async function fetchRobots(origin, directOnly) {
+  try { const d = await direct(origin + '/robots.txt', directOnly ? 15000 : 45000); if (d.ok && !/<html/i.test(d.text.slice(0, 500))) return d.text; if (d.status === 404) return ''; } catch {}
+  if (directOnly) return '';
   try { return await apify(origin + '/robots.txt', 'text'); } catch { return ''; }
 }
