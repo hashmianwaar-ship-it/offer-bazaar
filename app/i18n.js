@@ -564,7 +564,10 @@ const STR = {
   "fu_hsd": "High-speed diesel",
   "fu_bike": "A 10-litre motorbike tank costs about Rs {p}.",
   "fs_cng": "CNG",
-  "static_note": "Prices are read every morning from each store's own website (last update {d}). Check in store before you buy. Your lists are kept in this browser."
+  "static_note": "Prices are read every morning from each store's own website (last update {d}). Check in store before you buy. Your lists are kept in this browser.",
+  "svc_grocery": "Grocery & kiryana shops",
+  "svc_bakery": "Bakeries & mithai",
+  "svc_chemist": "Pharmacies"
  },
  "ur": {
   "bk_title": "میرے قریب بہترین ٹوکری",
@@ -1128,7 +1131,10 @@ const STR = {
   "price_drop": "قیمت میں کمی",
   "n_drop": "قیمت میں کمی: {item} اب {now} روپے (پہلے {prev} روپے)",
   "n_drop_watch": "“{w}”: {item} کم ہو کر {now} روپے",
-  "static_note": "قیمتیں ہر صبح ہر اسٹور کی اپنی ویب سائٹ سے پڑھی جاتی ہیں (آخری اپ ڈیٹ {d})۔ خریدنے سے پہلے اسٹور میں تصدیق کریں۔ آپ کی فہرستیں اسی براؤزر میں محفوظ رہتی ہیں۔"
+  "static_note": "قیمتیں ہر صبح ہر اسٹور کی اپنی ویب سائٹ سے پڑھی جاتی ہیں (آخری اپ ڈیٹ {d})۔ خریدنے سے پہلے اسٹور میں تصدیق کریں۔ آپ کی فہرستیں اسی براؤزر میں محفوظ رہتی ہیں۔",
+  "svc_grocery": "کریانہ اور گروسری",
+  "svc_bakery": "بیکری اور مٹھائی",
+  "svc_chemist": "فارمیسیاں"
  }
 };
 const CAT_NAMES = {

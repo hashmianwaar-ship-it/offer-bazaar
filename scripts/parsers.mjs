@@ -286,6 +286,7 @@ const parserFor = (url) => (/carrefour\.pk\//i.test(url) ? 'mafpk' : /\/products
 // ---------- categories ----------
 function catFor(title, def) {
   if (def === 'eye') return 'eye'; // eyewear shops: everything is eyewear
+  if (['fash', 'kids', 'sports', 'pets', 'stat', 'baby'].includes(def)) return def; // single-category shops and collections (a 'tea pink kurta' is fashion, not tea)
   const t0 = String(title).toLowerCase();
   const R = [
     ['elec', /\b(tv|television|oled|qled|soundbar|speaker|earbud|earphone|headphone|laptop|notebook|monitor|camera|smartwatch|watch gt|game console|gaming console|playstation|xbox|printer|router|power ?bank)\b/],

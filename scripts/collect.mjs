@@ -85,7 +85,7 @@ async function doSource(id, src) {
   results.push(row);
 }
 const queue = Object.entries(D.sources || {}).filter(([id, src]) => src.on !== false && (!ONLY.length || ONLY.some((p) => id.startsWith(p))));
-await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) { const [id, src] = queue.shift(); await doSource(id, src); } }));
+await Promise.all(Array.from({ length: 6 }, async () => { while (queue.length) { const [id, src] = queue.shift(); await doSource(id, src); } }));
 // Drop offers that ended more than 30 days ago to keep the file small.
 for (const [k, o] of Object.entries(D.offers)) if (o.end && o.end < addDays(T, -30)) delete D.offers[k];
 const ok = results.filter((r) => r.ok).length;

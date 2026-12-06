@@ -40,4 +40,5 @@ EN = {
  'covers': '{store} has {n} of {m} items on offer for Rs {t}',
  'amount': 'Amount (Rs)',
  'static_note': "Prices are read every morning from each store's own website (last update {d}). Check in store before you buy. Your lists are kept in this browser.",
+ 'svc_grocery': 'Grocery & kiryana shops', 'svc_bakery': 'Bakeries & mithai', 'svc_chemist': 'Pharmacies',
 }
