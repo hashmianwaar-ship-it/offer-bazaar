@@ -45,8 +45,11 @@ console.log(`${groups.size} local stores from OpenStreetMap (${addedLocal} new).
 // other shops: a temporary store record each, removed again below unless an online shop is found
 const SHOPTYPE = (t) => /clothes|fashion|boutique|shoes|bag|jewel|watch|tailor|fabric/.test(t) ? ['fashion', 'fash'] : /electronics|mobile|computer|hifi|appliance/.test(t) ? ['elec', 'elec'] : /furniture|interior|houseware|kitchen|bed|carpet|lighting/.test(t) ? ['home', 'home'] : /cosmetics|beauty|perfume|chemist/.test(t) ? ['pharmacy', 'beau'] : /toys|baby|kids/.test(t) ? ['other', 'kids'] : /sports|bicycle|outdoor/.test(t) ? ['other', 'sports'] : /books|stationery/.test(t) ? ['other', 'stat'] : ['other', 'groc'];
 const tempIds = new Set(); D.meta = D.meta || {}; const CHK = (D.meta.checkedSites = D.meta.checkedSites || {}); // origin → date checked, for shops without an online shop
+const knownHosts = new Set(Object.values(D.stores).map((s) => { try { return new URL(s.online).host.replace(/^www\./, ''); } catch { return ''; } }).filter(Boolean));
 for (const x of CANDIDATES) {
+  if (/^(car|motorcycle|car_parts|car_repair|tyres|fuel|estate_agent|funeral|money_lender|pawnbroker|weapons|tobacco|e-cigarette|lottery|travel_agency)$/.test(x.shop)) continue; // not shop offers we list
   const origin = siteOf(x.website); if (!origin) continue;
+  if (knownHosts.has(new URL(origin).host.replace(/^www\./, '')) && !D.stores['shop-' + slug(new URL(origin).host.replace(/^www\./, ''))]) continue; // a store we already read
   const id = 'shop-' + slug(new URL(origin).host.replace(/^www\./, ''));
   if (D.stores[id]) { if (!D.stores[id].emirates.includes(x.city)) D.stores[id].emirates.push(x.city); continue; }
   if (daysSince(CHK[origin]) < 90) continue; // checked recently: no online shop
