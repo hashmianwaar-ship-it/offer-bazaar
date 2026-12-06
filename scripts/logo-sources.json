@@ -5,5 +5,15 @@
   "naheed": "https://media.naheed.pk/logo/stores/1/websitelogo_comp.png",
   "carrefour-pk": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Carrefour_logo.svg/320px-Carrefour_logo.svg.png"
  },
- "skip": []
+ "skip": [],
+ "reject": {
+  "b-khaadi-com": "https://www.khaadi.com/on/demandware.static/-/Library-Sites-KhaadiSharedLibrary/default/dwd6a8a82f/images/splash/splash-img-desktop.jpg",
+  "web-chiltanpure-com": "https://chiltanpure.com/cdn/shop/products/pinkish-lips-amp-cheek-tint-organic-liquid-stain-for-lips-nourish-lips-amp-hydrate-lips-all-day-most-favourite-tint-in-pak-524724_165x.jpg?v=1686415709",
+  "web-evendo-com": "https://media.evendo.com/assets/promo_panel/promo-phones.png",
+  "web-hpharmacy-pk": "https://hpharmacy.pk/wp-content/uploads/2026/10/skincare-bundle.png",
+  "web-khodgi-com": "OG:http://khodgi.com/cdn/shop/files/WEB_1512x_7d550e13-62c6-4fc1-88c4-58f991289cc8_grande.jpg?v=1639575380",
+  "web-mrgadgetofficial-pk": "https://mrgadgetofficial.pk/cdn/shop/files/watch-11-4821596_165x.jpg?v=1777977252",
+  "web-truequetta-com": "OG:https://truequetta.com/og-image.png",
+  "web-xtreme-pk": "https://xtreme.pk/cdn/shop/files/image.jpg?v=1719574883&amp;width=3840"
+ }
 }

@@ -20,7 +20,7 @@ def allowed(u):
         except Exception: rp.parse([])
         _rp[b] = rp
     return _rp[b].can_fetch('*', u)
-BAD = re.compile(r'footer|payment|visa|mastercard|partner|app-?store|google-?play|whatsapp|banner|slide|hero|loader|placeholder|icon-?(cart|search|user)', re.I)
+BAD = re.compile(r'promo|product|watch-|collection|winter|summer|sale|model|footer|payment|visa|mastercard|partner|app-?store|google-?play|whatsapp|banner|slide|hero|loader|placeholder|icon-?(cart|search|user)', re.I)
 def candidates(html, base, name=''):
     out = []
     for m in re.finditer(r'"logo"\s*:\s*(?:\{[^}]*?"url"\s*:\s*)?"([^"]+)"', html):
@@ -42,6 +42,8 @@ def candidates(html, base, name=''):
     ogs = ['OG:' + urllib.parse.urljoin(base, og.group(1))] if og else []
     return out + [u for _, u in sorted(icons, reverse=True)] + ogs
 TOKEN = os.environ.get('APIFY_TOKEN', '')
+_P = json.load(open('scripts/logo-sources.json')) if os.path.exists('scripts/logo-sources.json') else {}
+REJECT = {v.replace('OG:', '') for v in _P.get('reject', {}).values() if v}
 def via_apify(url):
     q = urllib.parse.urlencode({'url': url, 'formats': 'html', 'unwrap': 'true'})
     req = urllib.request.Request('https://apify--web-fetch.apify.actor/?' + q, headers={'Authorization': 'Bearer ' + TOKEN})
@@ -70,7 +72,8 @@ def save(sid, url, favicon=False, pinned=False):
     if im.width < (64 if favicon else 24) or im.height < (64 if favicon else 12): raise Exception('image too small')
     if og:  # a sharing picture is a logo only if it is small-ish, not photo-like, and not a 1200x630 banner
         colours = len(set(im.convert('RGB').resize((64, 64)).getdata()))
-        if im.width >= 1000 or not (0.7 <= im.width / im.height <= 4) or colours > 900: raise Exception('looks like a banner')
+        transparent = any(a < 200 for *_, a in im.resize((64, 64)).getdata())
+        if im.width >= 1000 or not (0.7 <= im.width / im.height <= 4) or (colours > 250 and not transparent): raise Exception('looks like a banner')
     bb = im.getbbox();  im = im.crop(bb) if bb else im
     im.thumbnail((320, 160)); dst = f'logos/{sid}.png'; im.save(dst, optimize=True); return dst, is_light(im)
 APIFY_LEFT = [int(os.environ.get('LOGO_APIFY_MAX', '80'))]
@@ -89,6 +92,7 @@ def one(sid, site, pin, name='', paid=False):
                 try: html = via_apify(site); urls = candidates(html, site, name)
                 except Exception: pass
         for u in urls[:4]:
+            if u.replace('OG:', '') in REJECT: continue
             try:
                 if not pin and not allowed(u): continue
                 f, light = save(sid, u, pinned=bool(pin))
