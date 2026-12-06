@@ -1197,7 +1197,10 @@ const STR = {
   "fu_hsd": "High-speed diesel",
   "fu_bike": "A 10-litre motorbike tank costs about Rs {p}.",
   "fs_cng": "CNG",
-  "static_note": "Prices are read every morning from each store's own website (last update {d}). Check in store before you buy. Your lists are kept in this browser."
+  "static_note": "Prices are read every morning from each store's own website (last update {d}). Check in store before you buy. Your lists are kept in this browser.",
+  "svc_grocery": "Grocery & kiryana shops",
+  "svc_bakery": "Bakeries & mithai",
+  "svc_chemist": "Pharmacies"
  },
  "ur": {
   "bk_title": "میرے قریب بہترین ٹوکری",
@@ -1761,7 +1764,10 @@ const STR = {
   "price_drop": "قیمت میں کمی",
   "n_drop": "قیمت میں کمی: {item} اب {now} روپے (پہلے {prev} روپے)",
   "n_drop_watch": "“{w}”: {item} کم ہو کر {now} روپے",
-  "static_note": "قیمتیں ہر صبح ہر اسٹور کی اپنی ویب سائٹ سے پڑھی جاتی ہیں (آخری اپ ڈیٹ {d})۔ خریدنے سے پہلے اسٹور میں تصدیق کریں۔ آپ کی فہرستیں اسی براؤزر میں محفوظ رہتی ہیں۔"
+  "static_note": "قیمتیں ہر صبح ہر اسٹور کی اپنی ویب سائٹ سے پڑھی جاتی ہیں (آخری اپ ڈیٹ {d})۔ خریدنے سے پہلے اسٹور میں تصدیق کریں۔ آپ کی فہرستیں اسی براؤزر میں محفوظ رہتی ہیں۔",
+  "svc_grocery": "کریانہ اور گروسری",
+  "svc_bakery": "بیکری اور مٹھائی",
+  "svc_chemist": "فارمیسیاں"
  }
 };
 const CAT_NAMES = {
@@ -1917,7 +1923,7 @@ const CATKEYS = CATS.map((c) => c[0]);
 const CATCOLOR = Object.fromEntries(CATS);
 const STYPES = { fuel: 'Petrol station', ent: 'Entertainment & cinemas', optical: 'Eyewear & optical', aesthetic: 'Aesthetics & skin clinic', hyper: 'Hypermarket', super: 'Supermarket', elec: 'Electronics', fashion: 'Fashion', pharmacy: 'Pharmacy', home: 'Home & furniture', wholesale: 'Wholesale', salon: 'Salon & spa', laundry: 'Laundry & dry cleaning', carwash: 'Car wash', food: 'Restaurant & café', gym: 'Gym & fitness', clinic: 'Clinic & dental', tailor: 'Tailoring', repair: 'Phone & device repair', vet: 'Pet clinic & grooming', aesthetic: 'Aesthetics & skin clinic', fun: 'Cinema & fun', play: 'Entertainment & play', travel: 'Travel & tourism', refurb: 'Refurbished electronics', other: 'Other' };
 // Service businesses (offers posted by the business through the portal; nearby listings from OpenStreetMap)
-const SVC = [['salon', '✂️', '#d6457a'], ['laundry', '🧺', '#3b82f6'], ['carwash', '🚗', '#0891b2'], ['food', '🍽️', '#ea580c'], ['gym', '🏋️', '#16a34a'], ['clinic', '🩺', '#dc2626'], ['tailor', '🧵', '#7c3aed'], ['repair', '🔧', '#475569'], ['vet', '🐾', '#a16207'], ['aesthetic', '💉', '#be185d'], ['fun', '🎬', '#9333ea'], ['play', '🎠', '#e8590c'], ['travel', '✈️', '#0284c7']];
+const SVC = [['grocery', '🛒', '#0f8a4a'], ['bakery', '🥐', '#b45309'], ['chemist', '💊', '#c62828'], ['food', '🍽️', '#ea580c'], ['salon', '✂️', '#d6457a'], ['laundry', '🧺', '#3b82f6'], ['carwash', '🚗', '#0891b2'], ['gym', '🏋️', '#16a34a'], ['clinic', '🩺', '#dc2626'], ['tailor', '🧵', '#7c3aed'], ['repair', '🔧', '#475569'], ['vet', '🐾', '#a16207'], ['aesthetic', '💉', '#be185d'], ['fun', '🎬', '#9333ea'], ['play', '🎠', '#e8590c'], ['travel', '✈️', '#0284c7']];
 const SVC_KEYS = SVC.map((x) => x[0]);
 // Refurbished, renewed, open-box and pre-owned items: from refurbished stores, or marked so by the store's own listing
 const REFURB_RE = /\b(refurbished|renewed|open[ -]?box|pre-?owned|certified used|like new)\b/i;
