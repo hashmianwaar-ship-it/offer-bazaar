@@ -1,0 +1,23 @@
+name: Sample pages
+on:
+  workflow_dispatch:
+    inputs:
+      urls: { description: 'Comma-separated URLs', required: true }
+      wait: { description: 'Render wait in ms (empty = no browser)', required: false, default: '' }
+permissions:
+  contents: read
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          URLS: ${{ inputs.urls }}
+          WAIT: ${{ inputs.wait }}
+        run: node scripts/sample-pages.mjs
+      - uses: actions/upload-artifact@v4
+        with: { name: samples, path: out/samples, retention-days: 3 }
