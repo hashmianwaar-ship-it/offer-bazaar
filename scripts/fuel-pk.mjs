@@ -25,7 +25,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const F = JSON.parse(fs.readFileSync(FILE, 'utf8'));
   const links = [...new Set((await get(LIST, 'links')).split('\n').map((x) => x.trim()).filter((x) => /ogra\.org\.pk\/download\/\d+\?lang=en$/.test(x)))].slice(0, 3);
   let best = null, url = '';
-  for (const l of links) { try { const r = parseRelease(await get(l, 'markdown')); if (r && (!best || r.date > best.date)) { best = r; url = l; } } catch {} }
+  for (const l of links) { try { const r = parseRelease(await get(l, 'markdown')); if (r) { best = r; url = l; break; } } catch {} } // newest first: stop at the first fuel release
   if (!best) { console.log('✗ no fuel price release found in the newest OGRA press releases; fuel.json unchanged'); process.exit(0); }
   if (best.date < (F.date || '')) { console.log(`… newest release is for ${best.date}, older than ${F.date}; unchanged`); process.exit(0); }
   Object.assign(F, best, { sources: [{ name: `OGRA press release for ${best.date}`, url }, { name: 'All OGRA press releases', url: LIST }] });

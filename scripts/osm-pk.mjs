@@ -52,6 +52,7 @@ for (const [city, [iso, [s, w, n, e]]] of Object.entries(CITIES)) {
   const bb = `(${s},${w},${n},${e})`;
   const sel = Object.values(CATS).flat().map((kv) => { const [k, v] = kv.split('='); return `nwr["${k}"="${v}"]["name"]${bb};`; }).join('');
   const j = process.env.AREAS_ONLY ? { elements: null } : await overpass(`[out:json][timeout:180];(${sel});out center tags;`);
+  const wj = process.env.AREAS_ONLY ? null : await overpass(`[out:json][timeout:120];(nwr["shop"]["website"]${bb};nwr["shop"]["contact:website"]${bb};nwr["craft"]["website"]${bb};);out center tags;`);
   const pj = await overpass(`[out:json][timeout:90];(nwr["place"~"^(suburb|neighbourhood|quarter)$"]["name"]${bb};);out center tags;`);
   if (!j) { console.log(`✗ ${city}: Overpass busy; last week's file kept`); continue; }
   ok++;
@@ -72,6 +73,11 @@ for (const [city, [iso, [s, w, n, e]]] of Object.entries(CITIES)) {
     const seen = new Set(); AREAS[city] = [];
     for (const el of pj.elements || []) { const t = el.tags || {}, nm = (t['name:en'] || t.name || '').trim(), p = pos(el); if (!nm || seen.has(nm.toLowerCase()) || p[0] == null) continue; seen.add(nm.toLowerCase()); AREAS[city].push([nm, t['name:ur'] || '', Math.round(p[0] * 1e4) / 1e4, Math.round(p[1] * 1e4) / 1e4, t.place]); }
     AREAS[city].sort((a, b) => a[0].localeCompare(b[0]));
+  }
+  for (const el of (wj && wj.elements) || []) {
+    const t = el.tags || {}, p2 = pos(el), web = clean(t.website || t['contact:website']); if (!web || p2[0] == null || catOf(t)) continue; // grocery/bakery/pharmacy rows are already listed
+    const nm = (t['name:en'] || t.name || t.brand || '').trim(); if (!nm) continue;
+    LOCAL.push({ name: nm.slice(0, 70), city, cat: 'shop', shop: t.shop || t.craft || '', lat: Math.round(p2[0] * 1e5) / 1e5, lng: Math.round(p2[1] * 1e5) / 1e5, area: t['addr:suburb'] || t['addr:street'] || '', osm: `${el.type}/${el.id}`, website: web, fb: clean(t['contact:facebook'] || t.facebook), ig: clean(t['contact:instagram'] || t.instagram), phone: clean(t.phone || t['contact:phone']), hours: t.opening_hours || '' });
   }
   console.log(`✓ ${city}: ${rows.length} places (${Object.entries(count).map(([k, v]) => `${k} ${Math.min(v, CAP)}`).join(', ')}), ${(AREAS[city] || []).length} areas`);
   await sleep(8000);

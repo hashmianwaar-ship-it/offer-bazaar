@@ -25,7 +25,8 @@ const BAD_SOC = /^(sharer|share|tr|plugins|dialog|login|groups\/?$|pages\/?$|p|e
 // 1. local shops → store pages
 let L = []; try { L = JSON.parse(fs.readFileSync(new URL('local-shops.json', import.meta.url), 'utf8')); } catch {}
 const groups = new Map();
-for (const x of L) { const k = norm(x.name) || slug(x.name); if (!k) continue; (groups.get(k) || groups.set(k, []).get(k)).push(x); }
+const CANDIDATES = []; // other shops with a website: checked below, kept only if they sell online
+for (const x of L) { if (x.cat === 'shop') { CANDIDATES.push(x); continue; } const k = norm(x.name) || slug(x.name); if (!k) continue; (groups.get(k) || groups.set(k, []).get(k)).push(x); }
 let addedLocal = 0;
 for (const [k, xs] of groups) {
   const name = xs.map((x) => x.name).sort((a, b) => xs.filter((y) => y.name === b).length - xs.filter((y) => y.name === a).length)[0];
@@ -40,6 +41,19 @@ for (const [k, xs] of groups) {
   st.emirates = [...new Set(xs.map((x) => x.city))];
 }
 console.log(`${groups.size} local stores from OpenStreetMap (${addedLocal} new).`);
+
+// other shops: a temporary store record each, removed again below unless an online shop is found
+const SHOPTYPE = (t) => /clothes|fashion|boutique|shoes|bag|jewel|watch|tailor|fabric/.test(t) ? ['fashion', 'fash'] : /electronics|mobile|computer|hifi|appliance/.test(t) ? ['elec', 'elec'] : /furniture|interior|houseware|kitchen|bed|carpet|lighting/.test(t) ? ['home', 'home'] : /cosmetics|beauty|perfume|chemist/.test(t) ? ['pharmacy', 'beau'] : /toys|baby|kids/.test(t) ? ['other', 'kids'] : /sports|bicycle|outdoor/.test(t) ? ['other', 'sports'] : /books|stationery/.test(t) ? ['other', 'stat'] : ['other', 'groc'];
+const tempIds = new Set(); D.meta = D.meta || {}; const CHK = (D.meta.checkedSites = D.meta.checkedSites || {}); // origin → date checked, for shops without an online shop
+for (const x of CANDIDATES) {
+  const origin = siteOf(x.website); if (!origin) continue;
+  const id = 'shop-' + slug(new URL(origin).host.replace(/^www\./, ''));
+  if (D.stores[id]) { if (!D.stores[id].emirates.includes(x.city)) D.stores[id].emirates.push(x.city); continue; }
+  if (daysSince(CHK[origin]) < 90) continue; // checked recently: no online shop
+  const [type, cat] = SHOPTYPE(x.shop);
+  D.stores[id] = { name: x.name, cat, type, emirates: [x.city], perm: 'not-asked', online: origin, notes: 'Shop found on OpenStreetMap.', channels: [], local: true, social: {}, branches: [{ id: 'osm-' + x.osm.replace('/', '-'), name: x.name, emirate: x.city, address: x.area || '', hours: x.hours || '', phone: x.phone || '', lat: x.lat, lng: x.lng, osm: x.osm }] };
+  tempIds.add(id);
+}
 
 // 2 + 3. website checks
 const get = async (url, format) => { try { return { ok: true, text: await fetchPage(url, format) }; } catch { return { ok: false, text: '' }; } };
@@ -81,5 +95,7 @@ await Promise.all(Array.from({ length: 6 }, async () => {
     } catch { log.fail++; }
   }
 }));
+let kept = 0; for (const id of tempIds) { const st = D.stores[id]; if (st.platform) { kept++; continue; } if (st.siteChecked) CHK[st.online] = T; delete D.stores[id]; }
+console.log(`${CANDIDATES.length} other shops with a website on OpenStreetMap; ${kept} sell online and were kept.`);
 fs.writeFileSync(FILE, JSON.stringify(D, null, 1));
 console.log(`Shopify stores added: ${log.shopify.length}\n  ${log.shopify.join('\n  ')}\nWooCommerce stores added: ${log.woo.length}\n  ${log.woo.join('\n  ')}\nSocial links found: ${log.social}; no online shop: ${log.none}; unreachable: ${log.fail}; pages read directly ${stats.direct}, through Apify ${stats.apify}`);

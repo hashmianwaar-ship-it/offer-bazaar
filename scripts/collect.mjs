@@ -75,7 +75,9 @@ async function doSource(id, src) {
   console.log(row.ok ? `✓ ${row.title}: ${row.found} offers, ${row.added} new, ${row.changed} changed, ${row.drops} drops, ${row.gone} ended` : `✗ ${row.title}: ${row.err}`);
   results.push(row);
 }
-const queue = Object.entries(D.sources || {}).filter(([id, src]) => src.on !== false && (!ONLY.length || ONLY.some((p) => id.startsWith(p))));
+// Sources with "every": N are read every N days only (pages that need paid Apify fetches); their offers stay live in between.
+const dayNo = Math.floor(Date.parse(T) / 864e5);
+const queue = Object.entries(D.sources || {}).filter(([id, src]) => src.on !== false && (!ONLY.length || ONLY.some((p) => id.startsWith(p))) && (ONLY.length || !(src.every > 1) || (dayNo + id.length) % src.every === 0));
 await Promise.all(Array.from({ length: 6 }, async () => { while (queue.length) { const [id, src] = queue.shift(); await doSource(id, src); } }));
 // Drop offers that ended more than 30 days ago to keep the file small.
 for (const [k, o] of Object.entries(D.offers)) if (o.end && o.end < addDays(T, -30)) delete D.offers[k];

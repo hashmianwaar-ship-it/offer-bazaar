@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 const ROOT = new URL('../', import.meta.url), FILE = new URL('data.json', ROOT), OUT = new URL('discovered.json', import.meta.url);
 const TOKEN = process.env.APIFY_TOKEN;
-if (!TOKEN) { console.log('APIFY_TOKEN not set; discovery skipped'); process.exit(0); }
+if (!TOKEN || !/^(1|yes|true)$/i.test(process.env.DISCOVER || '')) { console.log('Search discovery is off (set the repository variable DISCOVER to yes to switch it on; about USD 0.5 a run).'); process.exit(0); }
 const D = JSON.parse(fs.readFileSync(FILE, 'utf8'));
 const CITIES = ['Karachi', 'Lahore', 'Islamabad', 'Rawalpindi', 'Faisalabad', 'Multan', 'Peshawar', 'Quetta', 'Hyderabad', 'Sialkot', 'Gujranwala'];
 const KINDS = [

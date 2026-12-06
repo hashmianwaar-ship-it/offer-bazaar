@@ -251613,13 +251613,15 @@
    "storeId": "carrefour-pk",
    "title": "Carrefour Fresh Sixer",
    "url": "https://www.carrefour.pk/mafpak/en/c/promo-Fresh-Sixer",
-   "cat": "fresh"
+   "cat": "fresh",
+   "every": 3
   },
   "crfpk-lhh": {
    "storeId": "carrefour-pk",
    "title": "Carrefour offers",
    "url": "https://www.carrefour.pk/mafpak/en/c/promo-LHH-Offers",
-   "cat": "mixed"
+   "cat": "mixed",
+   "every": 3
   },
   "af-pink-friday": {
    "storeId": "alfatah",
@@ -252334,85 +252336,99 @@
    "storeId": "carrefour-pk",
    "title": "Carrefour FPAK1670000",
    "url": "https://www.carrefour.pk/mafpak/en/c/FPAK1670000",
-   "cat": "groc"
+   "cat": "groc",
+   "every": 3
   },
   "crfpk-fpak1660000": {
    "storeId": "carrefour-pk",
    "title": "Carrefour FPAK1660000",
    "url": "https://www.carrefour.pk/mafpak/en/c/FPAK1660000",
-   "cat": "groc"
+   "cat": "groc",
+   "every": 3
   },
   "crfpk-fpak6000000": {
    "storeId": "carrefour-pk",
    "title": "Carrefour FPAK6000000",
    "url": "https://www.carrefour.pk/mafpak/en/c/FPAK6000000",
-   "cat": "fresh"
+   "cat": "fresh",
+   "every": 3
   },
   "crfpk-fpak1610000": {
    "storeId": "carrefour-pk",
    "title": "Carrefour FPAK1610000",
    "url": "https://www.carrefour.pk/mafpak/en/c/FPAK1610000",
-   "cat": "groc"
+   "cat": "groc",
+   "every": 3
   },
   "crfpk-nfpak1200000": {
    "storeId": "carrefour-pk",
    "title": "Carrefour NFPAK1200000",
    "url": "https://www.carrefour.pk/mafpak/en/c/NFPAK1200000",
-   "cat": "mixed"
+   "cat": "mixed",
+   "every": 3
   },
   "crfpk-nfpak4080000": {
    "storeId": "carrefour-pk",
    "title": "Carrefour NFPAK4080000",
    "url": "https://www.carrefour.pk/mafpak/en/c/NFPAK4080000",
-   "cat": "elec"
+   "cat": "elec",
+   "every": 3
   },
   "crfpk-nfpak4000000": {
    "storeId": "carrefour-pk",
    "title": "Carrefour NFPAK4000000",
    "url": "https://www.carrefour.pk/mafpak/en/c/NFPAK4000000",
-   "cat": "elec"
+   "cat": "elec",
+   "every": 3
   },
   "crfpk-nfpak8090000": {
    "storeId": "carrefour-pk",
    "title": "Carrefour NFPAK8090000",
    "url": "https://www.carrefour.pk/mafpak/en/c/NFPAK8090000",
-   "cat": "mixed"
+   "cat": "mixed",
+   "every": 3
   },
   "crfpk-nfpak8090100": {
    "storeId": "carrefour-pk",
    "title": "Carrefour NFPAK8090100",
    "url": "https://www.carrefour.pk/mafpak/en/c/NFPAK8090100",
-   "cat": "mixed"
+   "cat": "mixed",
+   "every": 3
   },
   "crfpk-nfpak8050000": {
    "storeId": "carrefour-pk",
    "title": "Carrefour NFPAK8050000",
    "url": "https://www.carrefour.pk/mafpak/en/c/NFPAK8050000",
-   "cat": "mixed"
+   "cat": "mixed",
+   "every": 3
   },
   "crfpk-nfpak8070000": {
    "storeId": "carrefour-pk",
    "title": "Carrefour NFPAK8070000",
    "url": "https://www.carrefour.pk/mafpak/en/c/NFPAK8070000",
-   "cat": "mixed"
+   "cat": "mixed",
+   "every": 3
   },
   "crfpk-nfpak7000000": {
    "storeId": "carrefour-pk",
    "title": "Carrefour NFPAK7000000",
    "url": "https://www.carrefour.pk/mafpak/en/c/NFPAK7000000",
-   "cat": "mixed"
+   "cat": "mixed",
+   "every": 3
   },
   "crfpk-nfpak8100000": {
    "storeId": "carrefour-pk",
    "title": "Carrefour NFPAK8100000",
    "url": "https://www.carrefour.pk/mafpak/en/c/NFPAK8100000",
-   "cat": "mixed"
+   "cat": "mixed",
+   "every": 3
   },
   "crfpk-nfpak2000000": {
    "storeId": "carrefour-pk",
    "title": "Carrefour NFPAK2000000",
    "url": "https://www.carrefour.pk/mafpak/en/c/NFPAK2000000",
-   "cat": "mixed"
+   "cat": "mixed",
+   "every": 3
   },
   "site-greenvalley": {
    "storeId": "greenvalley",
@@ -252453,49 +252469,57 @@
    "storeId": "naheed",
    "title": "Naheed special offers",
    "url": "https://www.naheed.pk/special-offers",
-   "cat": "mixed"
+   "cat": "mixed",
+   "every": 2
   },
   "nh-special-p2": {
    "storeId": "naheed",
    "title": "Naheed special offers (page 2)",
    "url": "https://www.naheed.pk/special-offers?p=2",
-   "cat": "mixed"
+   "cat": "mixed",
+   "every": 3
   },
   "nh-special-p3": {
    "storeId": "naheed",
    "title": "Naheed special offers (page 3)",
    "url": "https://www.naheed.pk/special-offers?p=3",
-   "cat": "mixed"
+   "cat": "mixed",
+   "every": 3
   },
   "nh-special-p4": {
    "storeId": "naheed",
    "title": "Naheed special offers (page 4)",
    "url": "https://www.naheed.pk/special-offers?p=4",
-   "cat": "mixed"
+   "cat": "mixed",
+   "every": 3
   },
   "nh-special-p5": {
    "storeId": "naheed",
    "title": "Naheed special offers (page 5)",
    "url": "https://www.naheed.pk/special-offers?p=5",
-   "cat": "mixed"
+   "cat": "mixed",
+   "every": 3
   },
   "nh-dotd": {
    "storeId": "naheed",
    "title": "Naheed deals of the day",
    "url": "https://www.naheed.pk/deals-of-the-day",
-   "cat": "mixed"
+   "cat": "mixed",
+   "every": 2
   },
   "nh-fresh-products": {
    "storeId": "naheed",
    "title": "Naheed fresh products",
    "url": "https://www.naheed.pk/groceries-pets/fresh-products",
-   "cat": "fresh"
+   "cat": "fresh",
+   "every": 3
   },
   "nh-health-beauty": {
    "storeId": "naheed",
    "title": "Naheed health & beauty",
    "url": "https://www.naheed.pk/health-beauty",
-   "cat": "beau"
+   "cat": "beau",
+   "every": 3
   },
   "dv-sale": {
    "storeId": "dvago",
