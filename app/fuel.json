@@ -1,10 +1,22 @@
 {
- "date": "2026-12-04",
- "prices": { "petrol": 311, "hsd": 342 },
- "prev": { "petrol": 312, "hsd": 340 },
+ "date": "2026-12-05",
+ "prices": {
+  "petrol": 313,
+  "hsd": 341
+ },
+ "prev": {
+  "petrol": 311,
+  "hsd": 342
+ },
  "sources": [
-  { "name": "OGRA press releases", "url": "https://www.ogra.org.pk/press-releases-2" },
-  { "name": "PK Revenue, 3 Dec 2026", "url": "https://pkrevenue.com/pakistan-petrol-diesel-prices-december-4-2026/" }
+  {
+   "name": "OGRA press release for 2026-12-05",
+   "url": "https://www.ogra.org.pk/download/18910?lang=en"
+  },
+  {
+   "name": "All OGRA press releases",
+   "url": "https://www.ogra.org.pk/press-releases-2"
+  }
  ],
  "note": "OGRA notifies petrol and high-speed diesel prices daily. scripts/fuel-pk.mjs refreshes this file every morning."
 }

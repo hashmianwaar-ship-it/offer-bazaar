@@ -11,11 +11,61 @@
   }
  },
  "stores": {
+  "card-nadia-marriott": {
+   "name": "Nadia (Marriott)",
+   "type": "food",
+   "cat": "food",
+   "emirates": [
+    "Karachi"
+   ],
+   "branches": [],
+   "online": "",
+   "perm": "not-asked",
+   "cardOffer": "HabibMetro"
+  },
+  "card-suzie-wong-marriott": {
+   "name": "Suzie Wong (Marriott)",
+   "type": "food",
+   "cat": "food",
+   "emirates": [
+    "Karachi"
+   ],
+   "branches": [],
+   "online": "",
+   "perm": "not-asked",
+   "cardOffer": "HabibMetro"
+  },
+  "card-la-patisserie-marriott": {
+   "name": "La Patisserie (Marriott)",
+   "type": "food",
+   "cat": "food",
+   "emirates": [
+    "Karachi"
+   ],
+   "branches": [],
+   "online": "",
+   "perm": "not-asked",
+   "cardOffer": "HabibMetro"
+  },
+  "card-la-artisan-marriott": {
+   "name": "La’Artisan (Marriott)",
+   "type": "food",
+   "cat": "food",
+   "emirates": [
+    "Karachi"
+   ],
+   "branches": [],
+   "online": "",
+   "perm": "not-asked",
+   "cardOffer": "HabibMetro"
+  },
   "card-taipan-pearl-continental": {
    "name": "Taipan (Pearl Continental)",
    "type": "food",
    "cat": "food",
    "emirates": [
+    "Karachi",
+    "Lahore",
     "Islamabad",
     "Rawalpindi"
    ],
@@ -29,8 +79,22 @@
    "type": "food",
    "cat": "food",
    "emirates": [
+    "Karachi",
+    "Lahore",
     "Islamabad",
     "Rawalpindi"
+   ],
+   "branches": [],
+   "online": "",
+   "perm": "not-asked",
+   "cardOffer": "HabibMetro"
+  },
+  "card-chandni-pearl-continental": {
+   "name": "Chandni (Pearl Continental)",
+   "type": "food",
+   "cat": "food",
+   "emirates": [
+    "Karachi"
    ],
    "branches": [],
    "online": "",
@@ -42,8 +106,21 @@
    "type": "food",
    "cat": "food",
    "emirates": [
+    "Karachi",
     "Islamabad",
     "Rawalpindi"
+   ],
+   "branches": [],
+   "online": "",
+   "perm": "not-asked",
+   "cardOffer": "HabibMetro"
+  },
+  "card-grapevine-pearl-continental": {
+   "name": "Grapevine (Pearl Continental)",
+   "type": "food",
+   "cat": "food",
+   "emirates": [
+    "Karachi"
    ],
    "branches": [],
    "online": "",
@@ -55,8 +132,22 @@
    "type": "food",
    "cat": "food",
    "emirates": [
+    "Karachi",
+    "Lahore",
     "Islamabad",
     "Rawalpindi"
+   ],
+   "branches": [],
+   "online": "",
+   "perm": "not-asked",
+   "cardOffer": "HabibMetro"
+  },
+  "card-dumpukht-pearl-continental": {
+   "name": "Dumpukht (Pearl Continental)",
+   "type": "food",
+   "cat": "food",
+   "emirates": [
+    "Lahore"
    ],
    "branches": [],
    "online": "",
@@ -68,6 +159,7 @@
    "type": "food",
    "cat": "food",
    "emirates": [
+    "Lahore",
     "Islamabad",
     "Rawalpindi"
    ],
@@ -76,13 +168,12 @@
    "perm": "not-asked",
    "cardOffer": "HabibMetro"
   },
-  "card-frontpage-pearl-continental": {
-   "name": "Frontpage (Pearl Continental)",
+  "card-covo-pearl-continental": {
+   "name": "Covo (Pearl Continental)",
    "type": "food",
    "cat": "food",
    "emirates": [
-    "Islamabad",
-    "Rawalpindi"
+    "Lahore"
    ],
    "branches": [],
    "online": "",
@@ -91,6 +182,56 @@
   },
   "card-bar-b-q-tonight": {
    "name": "Bar B Q Tonight",
+   "type": "food",
+   "cat": "food",
+   "emirates": [
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi"
+   ],
+   "branches": [],
+   "online": "",
+   "perm": "not-asked",
+   "cardOffer": "HabibMetro"
+  },
+  "card-california-pizza": {
+   "name": "California Pizza",
+   "type": "food",
+   "cat": "food",
+   "emirates": [
+    "Lahore"
+   ],
+   "branches": [],
+   "online": "",
+   "perm": "not-asked",
+   "cardOffer": "HabibMetro"
+  },
+  "card-fuchsia": {
+   "name": "Fuchsia",
+   "type": "food",
+   "cat": "food",
+   "emirates": [
+    "Lahore"
+   ],
+   "branches": [],
+   "online": "",
+   "perm": "not-asked",
+   "cardOffer": "HabibMetro"
+  },
+  "card-p-f-chang-s": {
+   "name": "P.F Chang’s",
+   "type": "food",
+   "cat": "food",
+   "emirates": [
+    "Lahore"
+   ],
+   "branches": [],
+   "online": "",
+   "perm": "not-asked",
+   "cardOffer": "HabibMetro"
+  },
+  "card-frontpage-pearl-continental": {
+   "name": "Frontpage (Pearl Continental)",
    "type": "food",
    "cat": "food",
    "emirates": [
@@ -150,7 +291,7 @@
     "Gujranwala"
    ],
    "pages": [],
-   "count": 7,
+   "count": 27,
    "card": true
   },
   "card-bahl": {
@@ -180,6 +321,406 @@
   }
  },
  "offers": {
+  "card-habibmetro-nadia-marriott-karachi": {
+   "flyerId": "card-habibmetro",
+   "storeId": "card-nadia-marriott",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Karachi"
+   ],
+   "card": "HabibMetro",
+   "bank": "habibmetro",
+   "auto": true,
+   "svc": "food",
+   "title": "40% off with HabibMetro Platinum cards",
+   "promo": "40% OFF · HabibMetro card",
+   "unit": "Platinum cards: 40% off or Rs.8000, whichever is lower; Gold & Premium cards: 30% off or Rs.4500, whichever is lower (Min Spend of Rs.2000)",
+   "end": "2026-12-13",
+   "url": "https://www.habibmetro.com/offer-city/karachi/"
+  },
+  "card-habibmetro-suzie-wong-marriott-karachi": {
+   "flyerId": "card-habibmetro",
+   "storeId": "card-suzie-wong-marriott",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Karachi"
+   ],
+   "card": "HabibMetro",
+   "bank": "habibmetro",
+   "auto": true,
+   "svc": "food",
+   "title": "40% off with HabibMetro Platinum cards",
+   "promo": "40% OFF · HabibMetro card",
+   "unit": "Platinum cards: 40% off or Rs.8000, whichever is lower; Gold & Premium cards: 30% off or Rs.4500, whichever is lower (Min Spend of Rs.2000)",
+   "end": "2026-12-13",
+   "url": "https://www.habibmetro.com/offer-city/karachi/"
+  },
+  "card-habibmetro-la-patisserie-marriott-karachi": {
+   "flyerId": "card-habibmetro",
+   "storeId": "card-la-patisserie-marriott",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Karachi"
+   ],
+   "card": "HabibMetro",
+   "bank": "habibmetro",
+   "auto": true,
+   "svc": "food",
+   "title": "40% off with HabibMetro Platinum cards",
+   "promo": "40% OFF · HabibMetro card",
+   "unit": "Platinum cards: 40% off or Rs.8000, whichever is lower; Gold & Premium cards: 30% off or Rs.4500, whichever is lower (Min Spend of Rs.2000)",
+   "end": "2026-12-13",
+   "url": "https://www.habibmetro.com/offer-city/karachi/"
+  },
+  "card-habibmetro-la-artisan-marriott-karachi": {
+   "flyerId": "card-habibmetro",
+   "storeId": "card-la-artisan-marriott",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Karachi"
+   ],
+   "card": "HabibMetro",
+   "bank": "habibmetro",
+   "auto": true,
+   "svc": "food",
+   "title": "40% off with HabibMetro Platinum cards",
+   "promo": "40% OFF · HabibMetro card",
+   "unit": "Platinum cards: 40% off or Rs.8000, whichever is lower; Gold & Premium cards: 30% off or Rs.4500, whichever is lower (Min Spend of Rs.2000)",
+   "end": "2026-12-13",
+   "url": "https://www.habibmetro.com/offer-city/karachi/"
+  },
+  "card-habibmetro-taipan-pearl-continental-karachi": {
+   "flyerId": "card-habibmetro",
+   "storeId": "card-taipan-pearl-continental",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Karachi"
+   ],
+   "card": "HabibMetro",
+   "bank": "habibmetro",
+   "auto": true,
+   "svc": "food",
+   "title": "40% off with HabibMetro Platinum cards",
+   "promo": "40% OFF · HabibMetro card",
+   "unit": "Platinum cards: 40% off or Rs.8000, whichever is lower; Gold & Premium cards: 30% off or Rs.4500, whichever is lower (Min Spend of Rs.2000)",
+   "end": "2026-12-13",
+   "url": "https://www.habibmetro.com/offer-city/karachi/"
+  },
+  "card-habibmetro-marcopolo-pearl-continental-karachi": {
+   "flyerId": "card-habibmetro",
+   "storeId": "card-marcopolo-pearl-continental",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Karachi"
+   ],
+   "card": "HabibMetro",
+   "bank": "habibmetro",
+   "auto": true,
+   "svc": "food",
+   "title": "40% off with HabibMetro Platinum cards",
+   "promo": "40% OFF · HabibMetro card",
+   "unit": "Platinum cards: 40% off or Rs.8000, whichever is lower; Gold & Premium cards: 30% off or Rs.4500, whichever is lower (Min Spend of Rs.2000)",
+   "end": "2026-12-13",
+   "url": "https://www.habibmetro.com/offer-city/karachi/"
+  },
+  "card-habibmetro-chandni-pearl-continental-karachi": {
+   "flyerId": "card-habibmetro",
+   "storeId": "card-chandni-pearl-continental",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Karachi"
+   ],
+   "card": "HabibMetro",
+   "bank": "habibmetro",
+   "auto": true,
+   "svc": "food",
+   "title": "40% off with HabibMetro Platinum cards",
+   "promo": "40% OFF · HabibMetro card",
+   "unit": "Platinum cards: 40% off or Rs.8000, whichever is lower; Gold & Premium cards: 30% off or Rs.4500, whichever is lower (Min Spend of Rs.2000)",
+   "end": "2026-12-13",
+   "url": "https://www.habibmetro.com/offer-city/karachi/"
+  },
+  "card-habibmetro-jason-steak-house-pearl-continental-karachi": {
+   "flyerId": "card-habibmetro",
+   "storeId": "card-jason-steak-house-pearl-continental",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Karachi"
+   ],
+   "card": "HabibMetro",
+   "bank": "habibmetro",
+   "auto": true,
+   "svc": "food",
+   "title": "40% off with HabibMetro Platinum cards",
+   "promo": "40% OFF · HabibMetro card",
+   "unit": "Platinum cards: 40% off or Rs.8000, whichever is lower; Gold & Premium cards: 30% off or Rs.4500, whichever is lower (Min Spend of Rs.2000)",
+   "end": "2026-12-13",
+   "url": "https://www.habibmetro.com/offer-city/karachi/"
+  },
+  "card-habibmetro-grapevine-pearl-continental-karachi": {
+   "flyerId": "card-habibmetro",
+   "storeId": "card-grapevine-pearl-continental",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Karachi"
+   ],
+   "card": "HabibMetro",
+   "bank": "habibmetro",
+   "auto": true,
+   "svc": "food",
+   "title": "40% off with HabibMetro Platinum cards",
+   "promo": "40% OFF · HabibMetro card",
+   "unit": "Platinum cards: 40% off or Rs.8000, whichever is lower; Gold & Premium cards: 30% off or Rs.4500, whichever is lower (Min Spend of Rs.2000)",
+   "end": "2026-12-13",
+   "url": "https://www.habibmetro.com/offer-city/karachi/"
+  },
+  "card-habibmetro-bakers-boutique-pearl-continental-karachi": {
+   "flyerId": "card-habibmetro",
+   "storeId": "card-bakers-boutique-pearl-continental",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Karachi"
+   ],
+   "card": "HabibMetro",
+   "bank": "habibmetro",
+   "auto": true,
+   "svc": "food",
+   "title": "40% off with HabibMetro Platinum cards",
+   "promo": "40% OFF · HabibMetro card",
+   "unit": "Platinum cards: 40% off or Rs.8000, whichever is lower; Gold & Premium cards: 30% off or Rs.4500, whichever is lower (Min Spend of Rs.2000)",
+   "end": "2026-12-13",
+   "url": "https://www.habibmetro.com/offer-city/karachi/"
+  },
+  "card-habibmetro-taipan-pearl-continental-lahore": {
+   "flyerId": "card-habibmetro",
+   "storeId": "card-taipan-pearl-continental",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Lahore"
+   ],
+   "card": "HabibMetro",
+   "bank": "habibmetro",
+   "auto": true,
+   "svc": "food",
+   "title": "40% off with HabibMetro Platinum cards",
+   "promo": "40% OFF · HabibMetro card",
+   "unit": "Platinum cards: 40% off or Rs.8000, whichever is lower; Gold & Premium cards: 30% off or Rs.4500, whichever is lower (Min Spend of Rs.2000)",
+   "end": "2026-12-13",
+   "url": "https://www.habibmetro.com/offer-city/lahore/"
+  },
+  "card-habibmetro-marcopolo-pearl-continental-lahore": {
+   "flyerId": "card-habibmetro",
+   "storeId": "card-marcopolo-pearl-continental",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Lahore"
+   ],
+   "card": "HabibMetro",
+   "bank": "habibmetro",
+   "auto": true,
+   "svc": "food",
+   "title": "40% off with HabibMetro Platinum cards",
+   "promo": "40% OFF · HabibMetro card",
+   "unit": "Platinum cards: 40% off or Rs.8000, whichever is lower; Gold & Premium cards: 30% off or Rs.4500, whichever is lower (Min Spend of Rs.2000)",
+   "end": "2026-12-13",
+   "url": "https://www.habibmetro.com/offer-city/lahore/"
+  },
+  "card-habibmetro-bakers-boutique-pearl-continental-lahore": {
+   "flyerId": "card-habibmetro",
+   "storeId": "card-bakers-boutique-pearl-continental",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Lahore"
+   ],
+   "card": "HabibMetro",
+   "bank": "habibmetro",
+   "auto": true,
+   "svc": "food",
+   "title": "40% off with HabibMetro Platinum cards",
+   "promo": "40% OFF · HabibMetro card",
+   "unit": "Platinum cards: 40% off or Rs.8000, whichever is lower; Gold & Premium cards: 30% off or Rs.4500, whichever is lower (Min Spend of Rs.2000)",
+   "end": "2026-12-13",
+   "url": "https://www.habibmetro.com/offer-city/lahore/"
+  },
+  "card-habibmetro-dumpukht-pearl-continental-lahore": {
+   "flyerId": "card-habibmetro",
+   "storeId": "card-dumpukht-pearl-continental",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Lahore"
+   ],
+   "card": "HabibMetro",
+   "bank": "habibmetro",
+   "auto": true,
+   "svc": "food",
+   "title": "40% off with HabibMetro Platinum cards",
+   "promo": "40% OFF · HabibMetro card",
+   "unit": "Platinum cards: 40% off or Rs.8000, whichever is lower; Gold & Premium cards: 30% off or Rs.4500, whichever is lower (Min Spend of Rs.2000)",
+   "end": "2026-12-13",
+   "url": "https://www.habibmetro.com/offer-city/lahore/"
+  },
+  "card-habibmetro-bukhara-pearl-continental-lahore": {
+   "flyerId": "card-habibmetro",
+   "storeId": "card-bukhara-pearl-continental",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Lahore"
+   ],
+   "card": "HabibMetro",
+   "bank": "habibmetro",
+   "auto": true,
+   "svc": "food",
+   "title": "40% off with HabibMetro Platinum cards",
+   "promo": "40% OFF · HabibMetro card",
+   "unit": "Platinum cards: 40% off or Rs.8000, whichever is lower; Gold & Premium cards: 30% off or Rs.4500, whichever is lower (Min Spend of Rs.2000)",
+   "end": "2026-12-13",
+   "url": "https://www.habibmetro.com/offer-city/lahore/"
+  },
+  "card-habibmetro-covo-pearl-continental-lahore": {
+   "flyerId": "card-habibmetro",
+   "storeId": "card-covo-pearl-continental",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Lahore"
+   ],
+   "card": "HabibMetro",
+   "bank": "habibmetro",
+   "auto": true,
+   "svc": "food",
+   "title": "40% off with HabibMetro Platinum cards",
+   "promo": "40% OFF · HabibMetro card",
+   "unit": "Platinum cards: 40% off or Rs.8000, whichever is lower; Gold & Premium cards: 30% off or Rs.4500, whichever is lower (Min Spend of Rs.2000)",
+   "end": "2026-12-13",
+   "url": "https://www.habibmetro.com/offer-city/lahore/"
+  },
+  "card-habibmetro-bar-b-q-tonight-lahore": {
+   "flyerId": "card-habibmetro",
+   "storeId": "card-bar-b-q-tonight",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Lahore"
+   ],
+   "card": "HabibMetro",
+   "bank": "habibmetro",
+   "auto": true,
+   "svc": "food",
+   "title": "35% off with HabibMetro Platinum cards",
+   "promo": "35% OFF · HabibMetro card",
+   "unit": "Platinum cards: 35% off or Rs.3000, whichever is lower (Fridays & Saturdays); Gold cards: 25% off or Rs.2000, whichever is lower (Fridays & Saturdays)",
+   "end": "2026-12-13",
+   "url": "https://www.habibmetro.com/offer-city/lahore/"
+  },
+  "card-habibmetro-california-pizza-lahore": {
+   "flyerId": "card-habibmetro",
+   "storeId": "card-california-pizza",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Lahore"
+   ],
+   "card": "HabibMetro",
+   "bank": "habibmetro",
+   "auto": true,
+   "svc": "food",
+   "title": "40% off with HabibMetro Platinum cards",
+   "promo": "40% OFF · HabibMetro card",
+   "unit": "Platinum cards: 40% off or Rs.3000, whichever is lower; Gold cards: 30% off or Rs.2000 whichever is lower; Premium cards: 25% off or Rs.1500, whichever is lower",
+   "end": "2026-12-13",
+   "url": "https://www.habibmetro.com/offer-city/lahore/"
+  },
+  "card-habibmetro-fuchsia-lahore": {
+   "flyerId": "card-habibmetro",
+   "storeId": "card-fuchsia",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Lahore"
+   ],
+   "card": "HabibMetro",
+   "bank": "habibmetro",
+   "auto": true,
+   "svc": "food",
+   "title": "25% off with HabibMetro Platinum cards",
+   "promo": "25% OFF · HabibMetro card",
+   "unit": "Platinum cards: 25% off or Rs.2500, whichever is lower; Gold cards: 20% off or Rs.1800, whichever is lower",
+   "end": "2026-12-13",
+   "url": "https://www.habibmetro.com/offer-city/lahore/"
+  },
+  "card-habibmetro-p-f-chang-s-lahore": {
+   "flyerId": "card-habibmetro",
+   "storeId": "card-p-f-chang-s",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Lahore"
+   ],
+   "card": "HabibMetro",
+   "bank": "habibmetro",
+   "auto": true,
+   "svc": "food",
+   "title": "30% off with HabibMetro Platinum cards",
+   "promo": "30% OFF · HabibMetro card",
+   "unit": "Platinum cards: 30% off or Rs.3000, whichever is lower; Gold cards: 25% off or Rs.2000, whichever is lower",
+   "end": "2026-12-13",
+   "url": "https://www.habibmetro.com/offer-city/lahore/"
+  },
   "card-habibmetro-taipan-pearl-continental-islamabad-rawalpindi": {
    "flyerId": "card-habibmetro",
    "storeId": "card-taipan-pearl-continental",
