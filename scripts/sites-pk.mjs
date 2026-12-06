@@ -58,6 +58,25 @@ for (const x of CANDIDATES) {
   tempIds.add(id);
 }
 
+// brands list (scripts/brands-pk.json, from the "Top stores in Pakistan by category" sheet): one store each, merged by website
+let BR = []; try { BR = JSON.parse(fs.readFileSync(new URL('brands-pk.json', import.meta.url), 'utf8')); } catch {}
+const CITIES_ALL = ['Karachi', 'Lahore', 'Islamabad', 'Rawalpindi', 'Faisalabad', 'Multan', 'Peshawar', 'Quetta', 'Hyderabad', 'Sialkot', 'Gujranwala'];
+const byHost = new Map(Object.entries(D.stores).map(([id, s]) => { try { return [new URL(s.online).host.replace(/^www\.|^pk\./, ''), id]; } catch { return ['', id]; } }));
+let brNew = 0, brMerged = 0;
+for (const b of BR) {
+  const origin = siteOf(b.website); if (!origin) continue;
+  const host = new URL(origin).host.replace(/^www\.|^pk\./, '');
+  let id = byHost.get(host);
+  if (!id) { id = 'b-' + slug(host); brNew += D.stores[id] ? 0 : 1; D.stores[id] = D.stores[id] || { name: b.name, cat: b.cat, type: b.type, emirates: CITIES_ALL.slice(), perm: 'not-asked', online: origin, notes: b.segment || '', channels: [], branches: [] }; byHost.set(host, id); }
+  else brMerged++;
+  const st = D.stores[id];
+  const soc = {}; for (const k of ['fb', 'ig', 'tt']) { const v = socialOf(b[k], k); if (v && !BAD_SOC.test(v.split('/')[0])) soc[k] = v; }
+  st.social = Object.assign({}, soc, st.social || {});
+  st.contact = Object.assign({}, st.contact || {}, Object.fromEntries(['phone', 'whatsapp', 'email', 'address'].filter((k) => b[k]).map((k) => [k, b[k]])));
+  if (b.city && CITIES_ALL.includes(b.city) && !st.emirates.includes(b.city)) st.emirates.push(b.city);
+}
+console.log(`Brands list: ${BR.length} stores (${brNew} new, ${brMerged} already listed).`);
+
 // 2 + 3. website checks
 // website checks are free: direct requests only, 15 s each; sites that block them are skipped
 const get = async (url, format) => { try { return { ok: true, text: await fetchPage(url, format, null, { directOnly: true, ms: 15000 }) }; } catch { return { ok: false, text: '' }; } };

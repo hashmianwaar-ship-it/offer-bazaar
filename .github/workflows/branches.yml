@@ -6,6 +6,7 @@ on:
     inputs:
       areas_only: { description: 'Only refresh area names (yes/empty)', required: false, default: '' }
       skip_osm: { description: 'Skip the OpenStreetMap steps (yes/empty)', required: false, default: '' }
+      skip_discover: { description: 'Skip the paid search discovery (yes/empty)', required: false, default: '' }
 permissions:
   contents: write
 concurrency: branches
@@ -29,7 +30,7 @@ jobs:
           AREAS_ONLY: ${{ inputs.areas_only }}
         run: node scripts/osm-pk.mjs
       - name: Find local shops' websites and social pages in search results
-        if: ${{ inputs.areas_only == '' }}
+        if: ${{ inputs.areas_only == '' && inputs.skip_discover == '' }}
         continue-on-error: true
         timeout-minutes: 30
         env:
