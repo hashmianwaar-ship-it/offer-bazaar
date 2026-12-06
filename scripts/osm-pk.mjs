@@ -41,6 +41,7 @@ async function overpass(q) {
 }
 const pos = (e) => [e.lat ?? e.center?.lat, e.lon ?? e.center?.lon];
 const catOf = (t) => { for (const [c, keys] of Object.entries(CATS)) for (const kv of keys) { const [k, v] = kv.split('='); if (t[k] === v) return c; } return ''; };
+fs.mkdirSync(new URL('services/', ROOT), { recursive: true });
 let AREAS = {}; try { AREAS = JSON.parse(fs.readFileSync(new URL('areas.json', ROOT), 'utf8')).ems || {}; } catch {}
 let ok = 0;
 for (const [city, [iso, [s, w, n, e]]] of Object.entries(CITIES)) {
