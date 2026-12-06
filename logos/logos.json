@@ -5044,5 +5044,13 @@
  "web-alfalahelectronics-com": {
   "file": "logos/web-alfalahelectronics-com.png",
   "from": "site icon"
+ },
+ "alfatah": {
+  "file": "logos/alfatah.png",
+  "from": "https://alfatah.pk/cdn/shop/t/39/assets/logo.png"
+ },
+ "web-tazaonline-com": {
+  "file": "logos/web-tazaonline-com.png",
+  "from": "site icon"
  }
 }
