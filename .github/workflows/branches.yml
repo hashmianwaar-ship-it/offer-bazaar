@@ -3,6 +3,8 @@ on:
   schedule:
     - cron: '41 22 * * 0'  # Mondays 03:41 Pakistan time
   workflow_dispatch:
+    inputs:
+      areas_only: { description: 'Only refresh area names (yes/empty)', required: false, default: '' }
 permissions:
   contents: write
 concurrency: branches
@@ -16,10 +18,13 @@ jobs:
         with:
           node-version: 20
       - name: Read branches from OpenStreetMap
+        if: ${{ inputs.areas_only == '' }}
         run: node scripts/branches-pk.mjs
       - name: Local businesses and areas from OpenStreetMap
         continue-on-error: true
         timeout-minutes: 40
+        env:
+          AREAS_ONLY: ${{ inputs.areas_only }}
         run: node scripts/osm-pk.mjs
       - name: Save
         run: |

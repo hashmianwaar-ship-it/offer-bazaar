@@ -47,11 +47,12 @@ let ok = 0;
 for (const [city, [iso, [s, w, n, e]]] of Object.entries(CITIES)) {
   const bb = `(${s},${w},${n},${e})`;
   const sel = Object.values(CATS).flat().map((kv) => { const [k, v] = kv.split('='); return `nwr["${k}"="${v}"]["name"]${bb};`; }).join('');
-  const j = await overpass(`[out:json][timeout:180];(${sel});out center tags;`);
-  const pj = await overpass(`[out:json][timeout:90];(node["place"~"^(suburb|neighbourhood|quarter)$"]["name"]${bb};);out tags;`);
+  const j = process.env.AREAS_ONLY ? { elements: null } : await overpass(`[out:json][timeout:180];(${sel});out center tags;`);
+  const pj = await overpass(`[out:json][timeout:90];(nwr["place"~"^(suburb|neighbourhood|quarter)$"]["name"]${bb};);out center tags;`);
   if (!j) { console.log(`✗ ${city}: Overpass busy; last week's file kept`); continue; }
   ok++;
   const count = {}, rows = [];
+  if (j.elements) {
   for (const el of j.elements || []) {
     const t = el.tags || {}, c = catOf(t), p = pos(el); if (!c || p[0] == null) continue;
     if ((count[c] = (count[c] || 0) + 1) > CAP) continue;
@@ -59,9 +60,10 @@ for (const [city, [iso, [s, w, n, e]]] of Object.entries(CITIES)) {
     rows.push([name, c, Math.round(p[0] * 1e5) / 1e5, Math.round(p[1] * 1e5) / 1e5, (t['addr:suburb'] || t['addr:district'] || t['addr:neighbourhood'] || t['addr:street'] || '').slice(0, 50), el.type[0] + el.id]);
   }
   fs.writeFileSync(new URL(`services/services-${iso}.json`, ROOT), JSON.stringify({ at: new Date().toISOString(), emirate: city, rows }));
+  }
   if (pj) {
     const seen = new Set(); AREAS[city] = [];
-    for (const el of pj.elements || []) { const t = el.tags || {}, nm = (t['name:en'] || t.name || '').trim(); if (!nm || seen.has(nm.toLowerCase()) || el.lat == null) continue; seen.add(nm.toLowerCase()); AREAS[city].push([nm, t['name:ur'] || '', Math.round(el.lat * 1e4) / 1e4, Math.round(el.lon * 1e4) / 1e4, t.place]); }
+    for (const el of pj.elements || []) { const t = el.tags || {}, nm = (t['name:en'] || t.name || '').trim(), p = pos(el); if (!nm || seen.has(nm.toLowerCase()) || p[0] == null) continue; seen.add(nm.toLowerCase()); AREAS[city].push([nm, t['name:ur'] || '', Math.round(p[0] * 1e4) / 1e4, Math.round(p[1] * 1e4) / 1e4, t.place]); }
     AREAS[city].sort((a, b) => a[0].localeCompare(b[0]));
   }
   console.log(`✓ ${city}: ${rows.length} places (${Object.entries(count).map(([k, v]) => `${k} ${Math.min(v, CAP)}`).join(', ')}), ${(AREAS[city] || []).length} areas`);
