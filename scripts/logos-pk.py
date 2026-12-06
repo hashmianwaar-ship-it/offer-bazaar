@@ -48,8 +48,15 @@ def is_light(im):  # a light logo on a transparent background (invisible on a wh
     if len(px) < 20 or len(px) > 0.85 * len(allpx): return False
     lum = sum((0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 for r, g, b, a in px) / len(px)
     return lum > 0.86
-def save(sid, url, favicon=False):
-    data, ct, _ = get(url)
+def get_raw_apify(url):
+    q = urllib.parse.urlencode({'url': url, 'formats': 'raw', 'unwrap': 'true'})
+    req = urllib.request.Request('https://apify--web-fetch.apify.actor/?' + q, headers={'Authorization': 'Bearer ' + TOKEN})
+    with urllib.request.urlopen(req, timeout=120) as r: return r.read(), r.headers.get('Content-Type', ''), url
+def save(sid, url, favicon=False, pinned=False):
+    try: data, ct, _ = get(url)
+    except Exception:
+        if not (pinned and TOKEN): raise
+        data, ct, _ = get_raw_apify(url)  # pinned logo on a site that blocks direct downloads
     if len(data) < 200: raise Exception('image too small')
     if 'svg' in ct or url.lower().split('?')[0].endswith('.svg'):
         if b'<svg' not in data[:2000].lower(): raise Exception('not an svg')
@@ -71,7 +78,7 @@ def one(sid, site, pin):
         for u in urls[:4]:
             try:
                 if not pin and not allowed(u): continue
-                f, light = save(sid, u)
+                f, light = save(sid, u, pinned=bool(pin))
                 return sid, {'file': f, 'from': u, **({'light': True} if light else {})}, 'ok'
             except Exception: continue
         host = urllib.parse.urlparse(site).netloc
