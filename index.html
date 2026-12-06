@@ -581,6 +581,7 @@ img, svg, .tile, .vwsc { -webkit-user-drag: none; user-select: none; -webkit-use
 .fdisc { margin-top: 6px; font-size: 11.5px; line-height: 1.5; opacity: .8; }
 .cmpdisc { margin-top: 8px; font-size: 12px; }
 .terms { max-width: 760px; } .terms h2 { font-size: 15px; font-weight: 600; margin: 18px 0 6px; } .terms h2:first-child { margin-top: 0; } .terms p { margin: 0 0 8px; font-size: 14px; line-height: 1.6; }
+.bbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0}.bbar .bname{font-weight:600;text-decoration:none;color:inherit}.bhost{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bnote{margin:0 0 6px}.bframe{width:100%;height:calc(100vh - 190px);min-height:520px;border:1px solid var(--line,#ddd);border-radius:12px;background:#fff}
 </style>
 </head>
 <body>
@@ -1200,7 +1201,15 @@ const STR = {
   "static_note": "Prices are read every morning from each store's own website (last update {d}). Check in store before you buy. Your lists are kept in this browser.",
   "svc_grocery": "Grocery & kiryana shops",
   "svc_bakery": "Bakeries & mithai",
-  "svc_chemist": "Pharmacies"
+  "svc_chemist": "Pharmacies",
+  "view_in_store": "View at {s}",
+  "br_view": "Browse store",
+  "br_open_tab": "Open in new tab",
+  "br_note": "You're browsing {s}'s own website inside Offer Bazaar. Prices, stock and checkout are the store's.",
+  "br_blocked_t": "This store's site opens separately",
+  "br_blocked": "{s}'s website doesn't allow being shown inside other sites. Open it in a new tab to shop.",
+  "call": "Call",
+  "back": "Back"
  },
  "ur": {
   "bk_title": "میرے قریب بہترین ٹوکری",
@@ -1767,7 +1776,15 @@ const STR = {
   "static_note": "قیمتیں ہر صبح ہر اسٹور کی اپنی ویب سائٹ سے پڑھی جاتی ہیں (آخری اپ ڈیٹ {d})۔ خریدنے سے پہلے اسٹور میں تصدیق کریں۔ آپ کی فہرستیں اسی براؤزر میں محفوظ رہتی ہیں۔",
   "svc_grocery": "کریانہ اور گروسری",
   "svc_bakery": "بیکری اور مٹھائی",
-  "svc_chemist": "فارمیسیاں"
+  "svc_chemist": "فارمیسیاں",
+  "view_in_store": "{s} پر دیکھیں",
+  "br_view": "اسٹور دیکھیں",
+  "br_open_tab": "نئے ٹیب میں کھولیں",
+  "br_note": "آپ آفر بازار کے اندر {s} کی اپنی ویب سائٹ دیکھ رہے ہیں۔ قیمتیں، اسٹاک اور چیک آؤٹ اسٹور کے ہیں۔",
+  "br_blocked_t": "اس اسٹور کی سائٹ الگ کھلتی ہے",
+  "br_blocked": "{s} کی ویب سائٹ دوسری سائٹس کے اندر دکھانے کی اجازت نہیں دیتی۔ خریداری کے لیے اسے نئے ٹیب میں کھولیں۔",
+  "call": "کال کریں",
+  "back": "واپس"
  }
 };
 const CAT_NAMES = {
@@ -2204,7 +2221,7 @@ const SHOP_ROUTES = ['home', 'refurb', 'cards', 'services', 'near', 'more', 'cre
 const CON_ROUTES = ['c-today', 'c-flyers', 'c-stores', 'c-reports', 'c-coupons', 'c-events', 'c-sources', 'c-subs'];
 function parseHash() {
   const h = decodeURIComponent(location.hash.slice(1));
-  const m = /^(store|emirate|category|offer|fly|campaign|svc|c-flyer|c-store)-(.+)$/.exec(h);
+  const m = /^(store|browse|emirate|category|offer|fly|campaign|svc|c-flyer|c-store)-(.+)$/.exec(h);
   if (m && (['emirate', 'category', 'campaign'].includes(m[1]) || (m[1] === 'svc' && SVC_KEYS.includes(m[2])) || okId(m[2]))) return { name: m[1], id: m[2] };
   if (SHOP_ROUTES.includes(h) || CON_ROUTES.includes(h)) return { name: h };
   if (h === 'console') return { name: 'c-today' };
@@ -2649,7 +2666,7 @@ function render(force) {
   $('#foottext').innerHTML = window.__STATIC ? `${esc(t('static_note', { d: window.__UPDATED ? fmtD(window.__UPDATED) : '…' }))} · <a href="#credits">${esc(t('credits'))}</a> · <a href="#terms">${esc(t('terms'))}</a> · <a href="#report">${esc(t('rp_link'))}</a><div class="fdisc">${esc(t('disc_short'))} © 2026 Offer Bazaar. ${esc(t('rights'))}</div>` : `${esc(t('footer'))} <a href="#partner">${esc(t('p_footer'))}</a>`;
   if (con && S.ready && !team()) { $('#view').innerHTML = `<div class="pagehead"><h1>The console is for the content team</h1><p class="sub">Ask the owner for Contributor or Editor access.</p><p><a class="btn" href="#home">Back to offers</a></p></div>`; return; }
   const V = {
-    home: vHome, refurb: vRefurb, cards: vCards, services: vServices, svc: vSvc, near: vNear, more: vMore, credits: vCredits, terms: vTerms, report: vReport, fuel: vFuel, compare: vCompare, deals: vDeals, bulk: vBulk, expiry: vExpiry, trending: vTrending, new: vNew, flyers: vFlyers, fly: vFly, stores: vStores, store: vStore, emirate: vEmirate, category: vCategory, campaign: vCampaign, offer: vOffer,
+    home: vHome, browse: vBrowse, refurb: vRefurb, cards: vCards, services: vServices, svc: vSvc, near: vNear, more: vMore, credits: vCredits, terms: vTerms, report: vReport, fuel: vFuel, compare: vCompare, deals: vDeals, bulk: vBulk, expiry: vExpiry, trending: vTrending, new: vNew, flyers: vFlyers, fly: vFly, stores: vStores, store: vStore, emirate: vEmirate, category: vCategory, campaign: vCampaign, offer: vOffer,
     coupons: vCoupons, events: vEvents, list: vList, wallet: vHome, inbox: vInbox, partner: vPartner,
     'c-today': cToday, 'c-flyers': cFlyers, 'c-flyer': cFlyer, 'c-stores': cStores, 'c-store': cEditStore, 'c-reports': cReports, 'c-coupons': cCoupons, 'c-events': cEvents, 'c-sources': cSources, 'c-subs': cSubs,
   }[cur] || vHome;
@@ -2690,7 +2707,7 @@ const photo = (o, st) => {
 function interleave(list) { const by = new Map(); for (const o of list) { if (!by.has(o.storeId)) by.set(o.storeId, []); by.get(o.storeId).push(o); } const qs = [...by.values()], out = []; while (qs.some((q) => q.length)) for (const q of qs) if (q.length) out.push(q.shift()); return out; }
 function photoCredit(o, st) {
   const p = photoOf(o, st); if (!p) return '';
-  if (p.kind === 'store') return `<p class="note pcred">${esc(t('photo_store', { s: st?.name || '' }))}${safeUrl(o.url) ? ` <a href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener nofollow">${esc(t('view_product'))} ↗</a>` : ''}</p>`;
+  if (p.kind === 'store') return `<p class="note pcred">${esc(t('photo_store', { s: st?.name || '' }))}${safeUrl(o.url) ? ` <a href="#browse-${esc(o.id)}">${esc(t('view_product'))}</a>` : ''}</p>`;
   if (p.kind === 'off') return `<p class="note pcred">${esc(t('photo_off'))} <a href="https://world.openfoodfacts.org/product/${encodeURIComponent(o.ofi.code || '')}" target="_blank" rel="noopener">Open Food Facts</a> · CC BY-SA 3.0</p>`;
   return `<p class="note pcred">${esc(t('photo_gen'))} <a href="${esc(safeUrl(p.c.p) || '#')}" target="_blank" rel="noopener">${esc(p.c.t)}</a> · ${esc(p.c.a)} · ${esc(p.c.l)} · <a href="#credits">${esc(t('credits'))}</a></p>`;
 }
@@ -3079,14 +3096,33 @@ const SOC = { ig: ['Instagram', 'https://www.instagram.com/'], fb: ['Facebook', 
 function socLinks(s, cls) {
   const o = s.social || {}; return Object.keys(SOC).filter((k) => o[k]).map((k) => { const v = String(o[k]).trim(), u = safeUrl(/^https?:/i.test(v) ? v : SOC[k][1] + v.replace(/^@/, '')); return u ? `<a class="btn${cls ? ' ' + cls : ''}" href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(SOC[k][0])} ↗</a>` : ''; }).join('');
 }
+// Call / WhatsApp / email buttons from the store's published contact details
+function contactLinks(s) {
+  const c = s.contact || {}, out = [];
+  const tel = String(c.phone || '').split(/[;,/]/)[0].replace(/[^\d+]/g, ''); if (tel.length >= 7) out.push(`<a class="btn" href="tel:${esc(tel)}">${esc(t('call'))} ${esc(String(c.phone).split(/[;,/]/)[0].trim())}</a>`);
+  const wa = String(c.whatsapp || '').replace(/[^\d]/g, '').replace(/^0(?=3)/, '92'); if (wa.length >= 10) out.push(`<a class="btn" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">${esc(t('whatsapp'))}</a>`);
+  if (/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(c.email || '')) out.push(`<a class="btn" href="mailto:${esc(c.email)}">${esc(c.email)}</a>`);
+  return out.join('');
+}
+// The store's own website (or one product page) inside Offer Bazaar, under our header. Sites that refuse to be framed
+// (X-Frame-Options / CSP frame-ancestors, checked weekly: store.embed === false) get a clear open-in-new-tab panel instead.
+function vBrowse() {
+  const o = offerOf(S.route.id), st = storeOf(o ? o.storeId : S.route.id);
+  const url = safeUrl((o && o.url) || (st && st.online));
+  if (!st || st.hidden || !url) return S.ready ? notFound() : '';
+  const back = o ? `#offer-${o.id}` : `#store-${st.id}`;
+  const bar = `<div class="bbar"><a class="btn small" href="${esc(back)}">← ${esc(t('back'))}</a><a class="bname" href="#store-${esc(st.id)}">${lname(st)}</a><span class="grow note bhost">${esc(new URL(url).hostname)}</span><a class="btn small" href="${esc(url)}" target="_blank" rel="noopener">${esc(t('br_open_tab'))} ↗</a></div>`;
+  if (st.embed === false) return `${bar}<section class="panel" style="margin-top:12px"><b>${esc(t('br_blocked_t'))}</b><p class="note">${esc(t('br_blocked', { s: st.name }))}</p><div class="actions" style="margin-top:10px"><a class="btn pri" href="${esc(url)}" target="_blank" rel="noopener">${esc(t('br_open_tab'))} ↗</a></div></section>`;
+  return `${bar}<p class="note bnote">${esc(t('br_note', { s: st.name }))}</p><iframe class="bframe" src="${esc(url)}" title="${esc(st.name)}" loading="eager" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"></iframe>`;
+}
 function vStore() {
   const s = storeOf(S.route.id);
   if (!s || s.hidden) return S.ready ? notFound() : '';
   const fl = liveFlyers().filter((f) => f.storeId === s.id), on = safeUrl(s.online);
   return `${storeStrip(s.id)}<div class="pagehead"><div class="crumbs"><a href="#stores">${esc(t('stores'))}</a></div>
-    <div class="actions" style="justify-content:space-between"><h1 class="sth">${window.STORE_LOGOS[s.id] ? `<img class="hlogo" src="${esc(window.STORE_LOGOS[s.id])}" alt="" onerror="this.remove()">` : ''}${esc(s.name)}</h1><div class="actions">${socLinks(s)}${safeUrl(s.flyerUrl) ? `<a class="btn" href="${esc(safeUrl(s.flyerUrl))}" target="_blank" rel="noopener nofollow">${esc(t('orig_flyer'))} ↗</a>` : ''}${on ? `<a class="btn" href="${esc(on)}" target="_blank" rel="noopener">${esc(t('shop_online'))} ↗</a>` : ''}<button class="${isFav(s.id) ? 'on' : 'pri'}" data-act="fav" data-s="${esc(s.id)}" aria-pressed="${isFav(s.id)}">${esc(isFav(s.id) ? t('following') : t('follow'))}</button></div></div>
+    <div class="actions" style="justify-content:space-between"><h1 class="sth">${window.STORE_LOGOS[s.id] ? `<img class="hlogo" src="${esc(window.STORE_LOGOS[s.id])}" alt="" onerror="this.remove()">` : ''}${esc(s.name)}</h1><div class="actions">${socLinks(s)}${safeUrl(s.flyerUrl) ? `<a class="btn" href="${esc(safeUrl(s.flyerUrl))}" target="_blank" rel="noopener nofollow">${esc(t('orig_flyer'))} ↗</a>` : ''}${on ? `<a class="btn pri" href="#browse-${esc(s.id)}">${esc(t('br_view'))}</a>` : ''}${contactLinks(s)}<button class="${isFav(s.id) ? 'on' : 'pri'}" data-act="fav" data-s="${esc(s.id)}" aria-pressed="${isFav(s.id)}">${esc(isFav(s.id) ? t('following') : t('follow'))}</button></div></div>
     <p class="sub">${esc(STYPES[s.type] || '')}${s.type ? ' · ' : ''}${(s.emirates || []).length === EM.length ? esc(t('all_emirates')) : esc((s.emirates || []).join(', '))}</p></div>
-    ${s.local && !liveOffers().some((o) => o.storeId === s.id) ? `<section class="panel" style="margin:10px 0"><b>${esc(t('local_none_t'))}</b><p class="note">${esc(t('local_none'))}</p><div class="actions" style="margin-top:8px">${on ? `<a class="btn small" href="${esc(on)}" target="_blank" rel="noopener nofollow">${esc(t('local_site'))} ↗</a>` : ''}${socLinks(s, 'small')}${window.__STATIC ? '' : `<a class="btn small" href="#partner">${esc(t('local_owner'))}</a>`}</div></section>` : ''}
+    ${s.local && !liveOffers().some((o) => o.storeId === s.id) ? `<section class="panel" style="margin:10px 0"><b>${esc(t('local_none_t'))}</b><p class="note">${esc(t('local_none'))}</p><div class="actions" style="margin-top:8px">${on ? `<a class="btn small" href="#browse-${esc(s.id)}">${esc(t('local_site'))}</a>` : ''}${socLinks(s, 'small')}${window.__STATIC ? '' : `<a class="btn small" href="#partner">${esc(t('local_owner'))}</a>`}</div></section>` : ''}
     ${branchesBox(s)}
     ${fl.length ? `<section class="sec"><div class="sech"><h2>${esc(t('flyers'))}</h2></div><div class="hrow">${fl.map(flyerCard).join('')}</div></section>` : ''}
     ${s.local && !liveOffers().some((o) => o.storeId === s.id) ? '' : filters() + results({ store: s.id })}`;
@@ -3107,7 +3143,8 @@ function vOffer() {
   <div><h1>${esc(o.title)}</h1>
   <div class="price" style="padding-top:12px">${o.now != null ? `<b style="font-size:34px"><small>Rs </small>${esc(money(o.now))}</b>` : ''}${p ? `<s style="font-size:18px">Rs ${esc(money(o.was))}</s>` : ''}${o.unit ? `<span class="note">${esc(o.unit)}</span>` : ''}</div>
   <div class="actions" style="margin:8px 0">${lw ? `<span class="badge ok">★ ${esc(t('lowest', { w: lw }))}</span>` : ''}${gd ? `<span class="badge">👍 ${gd}</span>` : ''}</div>
-  <div class="actions" style="margin:12px 0"><button class="${sv ? 'on' : 'pri'}" data-act="save" data-o="${esc(o.id)}" aria-pressed="${sv}">${sv ? '♥ ' + esc(t('saved')) : '♡ ' + esc(t('save'))}</button>
+  ${src && !o.card ? `<div class="actions" style="margin:12px 0 0"><a class="btn pri" href="#browse-${esc(o.id)}">${esc(t('view_in_store', { s: st.name }))}</a></div>` : ''}
+  <div class="actions" style="margin:12px 0"><button class="${sv ? 'on' : ''}" data-act="save" data-o="${esc(o.id)}" aria-pressed="${sv}">${sv ? '♥ ' + esc(t('saved')) : '♡ ' + esc(t('save'))}</button>
     ${Number.isInteger(o.page) ? `<button data-act="inflyer" data-f="${esc(f.id)}" data-i="${o.page}">${esc(t('view_flyer'))}</button>` : (f.pages || []).length ? `<button data-act="inflyer" data-f="${esc(f.id)}" data-i="0">${esc(t('view_flyer'))}</button>` : ''}
     <button data-act="up" data-o="${esc(o.id)}" aria-pressed="${up}" class="${up ? 'on' : ''}">👍 ${esc(t('good_deal'))}</button>
     <button data-act="copy" data-v="${esc(shareLink('offer-' + o.id))}">${esc(t('copy_link'))}</button><a class="btn" href="${esc(waLink(shareText))}" target="_blank" rel="noopener">${esc(t('whatsapp'))}</a></div>
@@ -3119,8 +3156,8 @@ function vOffer() {
     <tr><th>${esc(t('valid'))}</th><td>${esc(fmtD(o.start))} – ${esc(fmtD(o.end))} · <span class="${d <= 1 ? 'hot' : ''}">${esc(endsTxt(o.end))}</span></td></tr>
     <tr><th>${esc(t('where'))}</th><td>${o.card ? esc(t('card_note', { b: o.card, e: (o.emirates || []).join(', ') })) : o.auto ? esc(t('online_note')) : (o.emirates || []).length === EM.length ? esc(t('all_emirates')) : esc((o.emirates || []).join(', '))}</td></tr>
     ${isSvcStore(st) ? `<tr><th>${esc(t('category'))}</th><td><a href="#svc-${esc(st.type)}">${esc(svcName(st.type))}</a></td></tr>` : `<tr><th>${esc(t('category'))}</th><td><a href="#category-${esc(catKey(o.cat))}">${esc(catName(o.cat))}</a></td></tr>`}
-    ${src ? `<tr><th>${esc(o.card ? t('card_src', { b: o.card }) : t('source'))}</th><td><a href="${esc(src)}" target="_blank" rel="noopener nofollow">${esc(t('open'))} ↗</a></td></tr>` : ''}
-    ${on ? `<tr><th>${esc(t('shop_online'))}</th><td><a href="${esc(on)}" target="_blank" rel="noopener">${esc(st.name)} ↗</a></td></tr>` : ''}
+    ${src ? `<tr><th>${esc(o.card ? t('card_src', { b: o.card }) : t('source'))}</th><td><a href="#browse-${esc(o.id)}">${esc(t('open'))}</a></td></tr>` : ''}
+    ${on ? `<tr><th>${esc(t('shop_online'))}</th><td><a href="#browse-${esc(st.id)}">${esc(st.name)}</a></td></tr>` : ''}
   </tbody></table>${rep}</div></div>
   ${elsewhere.length ? `<section class="sec"><h2>${esc(t('compare'))}</h2><div class="tbl"><table class="t"><tbody>${elsewhere.map((x) => `<tr><td><a href="#offer-${esc(x.id)}"><b>${esc(x.title)}</b></a><div class="note">${lname(storeOf(x.storeId))} · ${esc(endsTxt(x.end))}</div></td><td class="r"><b>Rs ${esc(money(x.now))}</b>${o.now != null ? `<div class="note ${x.now < o.now ? 'okc' : ''}">${x.now < o.now ? '−' : x.now > o.now ? '+' : ''}${esc(money(Math.abs(x.now - o.now)))}</div>` : ''}</td></tr>`).join('')}</tbody></table></div><p class="note cmpdisc">${esc(t('cmp_disc'))} <a href="#terms">${esc(t('terms'))}</a></p></section>` : ''}
   ${hist.length > 1 ? `<section class="sec"><h2>${esc(t('history'))}</h2><div class="hist">${hist.map((x) => { const max = Math.max(...hist.map((h) => h.now)); return `<div class="hrowb"><span>${esc(fmtD(x.start))}</span><span class="bar"><i style="width:${Math.round((x.now / max) * 100)}%;${x.id === o.id ? 'background:var(--red)' : ''}"></i></span><b>Rs ${esc(money(x.now))}</b></div>`; }).join('')}</div></section>` : ''}

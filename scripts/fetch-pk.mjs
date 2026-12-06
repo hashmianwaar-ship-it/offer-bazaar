@@ -51,3 +51,16 @@ export async function fetchRobots(origin, directOnly) {
   if (directOnly) return '';
   try { return await apify(origin + '/robots.txt', 'text'); } catch { return ''; }
 }
+
+// A direct request with its response headers (for checking whether a site may be shown in a frame). Never uses Apify.
+export async function directPage(url, ms = 15000) {
+  try { const r = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'text/html,*/*' }, redirect: 'follow', signal: AbortSignal.timeout(ms) }); const text = await r.text(); return { ok: r.ok && !BLOCKED.test(text.slice(0, 4000)), status: r.status, headers: r.headers, text, url: r.url }; }
+  catch { return { ok: false, status: 0, headers: new Headers(), text: '', url }; }
+}
+// May this page be shown inside another site's frame? (X-Frame-Options and CSP frame-ancestors)
+export function framable(headers) {
+  const xfo = (headers.get('x-frame-options') || '').toLowerCase(); if (/deny|sameorigin/.test(xfo)) return false;
+  const csp = (headers.get('content-security-policy') || '').toLowerCase(); const fa = /frame-ancestors([^;]*)/.exec(csp);
+  if (fa && !/\*|github\.io/.test(fa[1])) return false;
+  return true;
+}

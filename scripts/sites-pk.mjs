@@ -7,8 +7,8 @@
 //  3. The website's home page is read for the store's Facebook, Instagram and TikTok links, shown on its store page.
 // Social sites themselves are never fetched: their terms do not allow automated collection. Needs APIFY_TOKEN.
 import fs from 'node:fs';
-import { robotsRules, robotsAllows } from './parsers.mjs';
-import { fetchPage, fetchRobots, stats } from './fetch-pk.mjs';
+import { robotsRules, robotsAllows, shopCategory, TYPE_OF_CAT } from './parsers.mjs';
+import { fetchPage, fetchRobots, stats, directPage, framable } from './fetch-pk.mjs';
 const ROOT = new URL('../', import.meta.url), FILE = new URL('data.json', ROOT);
 const D = JSON.parse(fs.readFileSync(FILE, 'utf8'));
 const TOKEN = process.env.APIFY_TOKEN, ENDPOINT = process.env.APIFY_FETCH_URL || 'https://apify--web-fetch.apify.actor/';
@@ -82,8 +82,9 @@ console.log(`Brands list: ${BR.length} stores (${brNew} new, ${brMerged} already
 const get = async (url, format) => { try { return { ok: true, text: await fetchPage(url, format, null, { directOnly: true, ms: 15000 }) }; } catch { return { ok: false, text: '' }; } };
 const DEADLINE = Date.now() + Number(process.env.SITES_MINUTES || 25) * 60e3;
 const hasSource = new Set(Object.values(D.sources).map((s) => s.storeId));
-const todo = Object.entries(D.stores).filter(([id, s]) => s.online && !s.hidden && s.cat !== 'fuel' && daysSince(s.siteChecked) > 28).slice(0, MAX);
-const log = { shopify: [], woo: [], social: 0, none: 0, fail: 0 };
+const RECHECK = /^(1|yes|true)$/i.test(process.env.RECHECK || ''); // re-check every store once for frame permission, category and links
+const todo = Object.entries(D.stores).filter(([id, s]) => s.online && !s.hidden && s.cat !== 'fuel' && (daysSince(s.siteChecked) > 28 || (RECHECK && s.checkV !== 2))).sort((a, b) => (b[1].platform ? 1 : 0) - (a[1].platform ? 1 : 0)).slice(0, MAX);
+const log = { shopify: [], woo: [], social: 0, none: 0, fail: 0, recat: 0, frame: { yes: 0, no: 0 } };
 await Promise.all(Array.from({ length: 6 }, async () => {
   while (todo.length && Date.now() < DEADLINE) {
     const [id, s] = todo.shift(); const origin = siteOf(s.online); s.siteChecked = T; if (!origin) continue;
@@ -110,11 +111,20 @@ await Promise.all(Array.from({ length: 6 }, async () => {
           }
         }
       }
+      // product titles for the shop's category (online shops), else its home page words
+      let titles = [];
+      if (s.platform === 'shopify' && robotsAllows(rules, '/products.json')) { try { titles = (JSON.parse((await get(origin + '/products.json?limit=250', 'text')).text.replace(/^[^{]*/, '')).products || []).map((p) => `${p.title} ${p.product_type || ''}`); } catch {} }
+      if (s.platform === 'woocommerce' && robotsAllows(rules, '/wp-json/wc/store/v1/products')) { try { titles = (JSON.parse((await get(origin + '/wp-json/wc/store/v1/products?per_page=100', 'text')).text.replace(/^[^[{]*/, '')) || []).map((p) => `${p.name} ${(p.categories || []).map((c) => c.name).join(' ')}`); } catch {} }
       if (robotsAllows(rules, '/')) {
-        const h = await get(origin + '/', 'html');
+        const h = await directPage(origin + '/');
+        if (h.status) { s.embed = framable(h.headers); log.frame[s.embed ? 'yes' : 'no']++; }
+        if (!titles.length && h.ok) { const t = h.text; titles = [/<title[^>]*>([^<]{3,200})/i.exec(t)?.[1] || '', /name=["']description["'][^>]*content=["']([^"']{3,300})/i.exec(t)?.[1] || '', ...[...t.matchAll(/<a[^>]*>([^<]{3,40})<\/a>/gi)].slice(0, 150).map((m) => m[1])]; }
         const soc = {}; for (const k of ['fb', 'ig', 'tt']) { const re = { fb: /https?:\/\/(?:www\.|m\.)?facebook\.com\/[^"'\s<>]+/gi, ig: /https?:\/\/(?:www\.)?instagram\.com\/[^"'\s<>]+/gi, tt: /https?:\/\/(?:www\.)?tiktok\.com\/@[^"'\s<>]+/gi }[k]; for (const m of h.text.match(re) || []) { const v = socialOf(m, k); if (v && !BAD_SOC.test(v.split('/')[0])) { soc[k] = v; break; } } }
         if (Object.keys(soc).length) { s.social = Object.assign({}, s.social || {}, soc); log.social++; }
       }
+      const cat = shopCategory(titles);
+      if (cat && !s.catLocked && !['fuel', 'food'].includes(s.type)) { if (cat !== s.cat) log.recat++; s.cat = cat; if (!s.local || s.type === 'other') s.type = TYPE_OF_CAT[cat] || s.type; }
+      s.checkV = 2;
       if (!s.platform) log.none++;
     } catch { log.fail++; }
   }
@@ -126,4 +136,4 @@ if (removedSearch) console.log(`${removedSearch} search results without an onlin
 let kept = 0; for (const id of tempIds) { const st = D.stores[id]; if (st.platform) { kept++; continue; } if (st.siteChecked) CHK[st.online] = T; delete D.stores[id]; }
 console.log(`${CANDIDATES.length} other shops with a website on OpenStreetMap; ${kept} sell online and were kept.`);
 fs.writeFileSync(FILE, JSON.stringify(D, null, 1));
-console.log(`Shopify stores added: ${log.shopify.length}\n  ${log.shopify.join('\n  ')}\nWooCommerce stores added: ${log.woo.length}\n  ${log.woo.join('\n  ')}\nSocial links found: ${log.social}; no online shop: ${log.none}; unreachable: ${log.fail}; pages read directly ${stats.direct}, through Apify ${stats.apify}`);
+console.log(`Shopify stores added: ${log.shopify.length}\n  ${log.shopify.join('\n  ')}\nWooCommerce stores added: ${log.woo.length}\n  ${log.woo.join('\n  ')}\nSocial links found: ${log.social}; no online shop: ${log.none}; unreachable: ${log.fail}; pages read directly ${stats.direct}, through Apify ${stats.apify}\nRe-categorised from what they sell: ${log.recat}; can be shown in our page: ${log.frame.yes}, open separately: ${log.frame.no}`);

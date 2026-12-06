@@ -361,11 +361,21 @@ function catFor(title, def, storeCat) {
   if (def === 'health' || def === 'beau') { for (const [k, re] of R) if ((k === 'beau' || k === 'baby') && re.test(t0)) return k; return def; }
   if (def === 'elec' || def === 'home') { for (const [k, re] of R) if ((k === 'elec' || k === 'mobile' || k === 'appl' || k === 'home' || k === 'fash') && re.test(t0)) return k; return def; }
   for (const [k, re] of R) if (re.test(t0)) return k;
-  return CATKEYS.includes(def) ? def : 'groc';
+  return CATKEYS.includes(def) ? def : def === '?' ? '' : 'groc';
 }
+// A shop's main category from what it sells (product titles and types, or its home page words): the category most
+// titles match, if it covers at least 35% of the matched titles; '' when unclear.
+const ruleCat = (t) => catFor(t, '?') || (/\b(toys?|lego|doll|puzzle|plush)\b/i.test(t) ? 'kids' : /\b(book|novel|stationery|notebook|pen|pencil)\b/i.test(t) ? 'stat' : /\b(cricket|football|gym|fitness|dumbbell|yoga|cycle|bicycle|racket|treadmill)\b/i.test(t) ? 'sports' : /\b(cat|dog|pet|bird|aquarium)\b/i.test(t) ? 'pets' : '');
+function shopCategory(titles) {
+  const n = {}; let m = 0;
+  for (const t of titles) { const c = ruleCat(String(t)); if (!c) continue; m++; const k = c === 'mobile' ? 'elec' : ['fresh', 'bev', 'house'].includes(c) ? 'groc' : c === 'health' ? 'beau' : c; n[k] = (n[k] || 0) + 1; }
+  const best = Object.entries(n).sort((a, b) => b[1] - a[1])[0];
+  return best && m >= 5 && best[1] / m >= 0.35 ? best[0] : '';
+}
+const TYPE_OF_CAT = { fash: 'fashion', elec: 'elec', appl: 'elec', home: 'home', beau: 'pharmacy', groc: 'super', kids: 'other', baby: 'other', sports: 'other', stat: 'other', pets: 'other', eye: 'optical' };
 const unitOf = (t0) => { const m = /(?<![\w.])(\d+\s*x\s*[\d.]+\s*(?:ml|gm|gr|g|kg|ltrs?|lt|l|litres?|litre)|[\d.]+\s*(?:ml|gm|gr|g|kg|ltrs?|lts?|litres?|litre))(?![A-Za-z])/i.exec(t0); return m && !/^[\d.]+\s*G$/.test(m[1]) ? m[1] : ''; };
 const brandOf = (t0) => { const w = String(t0).split(/\s+/); return (['Al', 'Pure', 'Maxwell', 'Altec', 'Brooke', 'Milk', 'Olive', 'Peek', 'Young\'s', 'Sooper', 'Prince', 'Mitchell\'s', 'Rafhan', 'Head', 'Head&'].includes(w[0]) && w[1] ? w[0] + ' ' + w[1] : w[0] || '').slice(0, 40); };
 function hashId(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return 'a' + (h >>> 0).toString(36); }
 
 
-export { cardsFromHtml, parseMetro, parseWoo, parseMafPk, parseHabibMetro, parseYateem, parseShopify, robotsRules, robotsAllows, parseListing, parseSdgText, parseDanube, parseLife, parseJumbo, parseTmn, parseCrfBulk, parseTradeling, parseVirgin, parseScs, PARSERS, parserFor, catFor, unitOf, brandOf, hashId };
+export { shopCategory, TYPE_OF_CAT, cardsFromHtml, parseMetro, parseWoo, parseMafPk, parseHabibMetro, parseYateem, parseShopify, robotsRules, robotsAllows, parseListing, parseSdgText, parseDanube, parseLife, parseJumbo, parseTmn, parseCrfBulk, parseTradeling, parseVirgin, parseScs, PARSERS, parserFor, catFor, unitOf, brandOf, hashId };

@@ -31,15 +31,36 @@ const NATIONAL = [
   ['kids', 'other', 'toys online store Pakistan'], ['baby', 'other', 'baby products online Pakistan'], ['sports', 'other', 'sports goods online Pakistan'], ['sports', 'other', 'gym fitness equipment online Pakistan'],
   ['stat', 'other', 'stationery online store Pakistan'], ['pets', 'other', 'pet food online store Pakistan'], ['mixed', 'other', 'online shopping store Pakistan cash on delivery'], ['mixed', 'other', 'gift items online Pakistan'],
 ];
+// More: subcategories × segments (Pakistan-wide, 2 result pages) and online shops by city (1 page)
+const SUBCATS = [
+  ['fash', 'fashion', ['lawn suits', 'unstitched fabric', 'bridal wear', 'kurta', 'abaya hijab', 'kids clothing', 'menswear shalwar kameez', 'jeans denim', 'sportswear activewear', 'innerwear lingerie', 'sneakers', 'khussa footwear', 'handbags', 'sunglasses', 'jewellery', 'watches']],
+  ['elec', 'elec', ['mobile phones', 'laptops', 'gaming accessories', 'computer accessories', 'cameras', 'smart home devices', 'power banks chargers', 'headphones speakers', 'solar panels inverters', 'led lights']],
+  ['appl', 'elec', ['air fryer', 'washing machine', 'refrigerator', 'air conditioner', 'water dispenser', 'geyser heater', 'vacuum cleaner', 'blender juicer']],
+  ['home', 'home', ['kitchen tools', 'non stick cookware', 'dinnerware', 'glassware', 'storage containers', 'bedding', 'curtains', 'rugs carpets', 'wall decor', 'lamps lighting', 'bathroom accessories', 'office furniture', 'sofa', 'mattress']],
+  ['house', 'other', ['household essentials', 'cleaning supplies', 'laundry detergent', 'tissue paper', 'hardware tools', 'garden plants', 'car accessories']],
+  ['groc', 'super', ['desi ghee', 'basmati rice', 'atta flour', 'pickles achar', 'mithai sweets', 'chocolates', 'bakery cakes', 'frozen food', 'meat poultry', 'fruits vegetables', 'dates khajoor', 'herbal products', 'protein supplements']],
+  ['beau', 'pharmacy', ['hair care', 'organic skincare', 'korean skincare', 'men grooming', 'attar fragrance', 'nail products', 'beauty tools']],
+  ['health', 'pharmacy', ['online pharmacy', 'medical equipment', 'vitamins supplements', 'baby formula']],
+  ['kids', 'other', ['educational toys', 'baby gear strollers', 'school supplies', 'kids shoes']],
+  ['sports', 'other', ['cricket bats', 'cycling bicycles', 'camping gear', 'swimming gear']],
+  ['stat', 'other', ['books online', 'art supplies', 'office supplies']],
+  ['pets', 'other', ['cat food', 'aquarium fish supplies']],
+];
+const SEGMENTS = ['online store Pakistan', 'best price Pakistan sale', 'wholesale Pakistan', 'handmade Pakistan online'];
+const CITY_SHOPS = ['online shopping', 'clothing store', 'electronics store', 'kitchenware store', 'home decor shop', 'cosmetics shop', 'toy shop', 'furniture store', 'mobile shop', 'general store online'];
 const SKIP = /(^|\.)(daraz|shopify|wix|facebook\.com\/marketplace|instagram\.com\/explore|mashion|tribune|express|nation|urdupoint|hamariweb|mangobaaz|dailypakistan|brandsynario|parhlo|startuppakistan|techjuice|pakistanpoint|foodpanda|olx|zameen|google|youtube|wikipedia|tripadvisor|yelp|linkedin|twitter|x\.com|pinterest|tiktok|dawn|tribune|propakistani|brecorder|thenews|geo\.tv|arynews|samaa|bolnews|gov\.pk|yellowpages|pakbiz|hamariweb|justdial|cybo|waze|apple|play\.google|wikimapia|mapcarta|grabon|talabat|careem|bykea|indeed|rozee|glassdoor|quora|reddit|medium|amazon|alibaba|aliexpress|wordpress\.com|blogspot|graana|priceoye|whatmobile|pakwheels|wa\.me|linktr)\b/i;
 const KEYWORDS = /grocer|kiryana|karyana|mart|super ?market|store|pharma|chemist|medic|bak(e|ery)|sweet|mithai|meat|butcher|dry ?fruit|organic|cash ?& ?carry|bazaar|bazar|shop/i;
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 const nameOf = (title, host) => { const n = String(title || '').split(/\s[|\-–—:]\s|\s·\s/)[0].replace(/\b(home|official( site| page)?|online shopping|welcome to)\b/gi, '').replace(/\s+/g, ' ').trim(); return n.length >= 3 && n.length <= 50 ? n : host.replace(/^www\./, '').split('.')[0]; };
 
-const SET = process.env.DISCOVER_SET || 'all'; // all | local | national
+const SET = process.env.DISCOVER_SET || 'all'; // all | local | national | more
 const queries = [];
 if (SET !== 'national') for (const c of CITIES) for (const [cat, type, q] of KINDS) queries.push({ q: `${q} ${c}`, city: c, cat, type });
 if (SET !== 'local') for (const [cat, type, q] of NATIONAL) queries.push({ q, city: 'All', cat, type, pages: 3 });
+if (SET === 'all' || SET === 'more') {
+  for (const [cat, type, subs] of SUBCATS) subs.forEach((sub, i) => queries.push({ q: `${sub} ${SEGMENTS[i % SEGMENTS.length]}`, city: 'All', cat, type, pages: 2 }));
+  for (const c of CITIES) for (const k of CITY_SHOPS) queries.push({ q: `${k} ${c}`, city: c, cat: 'mixed', type: 'other', shops: true });
+}
 const API = 'https://api.apify.com/v2', ACT = 'apify~google-search-scraper';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function api(path, opts = {}) { const r = await fetch(API + path + (path.includes('?') ? '&' : '?') + 'token=' + TOKEN, { ...opts, headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(120000) }); if (!r.ok) throw new Error(`HTTP ${r.status} ${(await r.text()).slice(0, 160)}`); return r.json(); }
@@ -70,7 +91,7 @@ async function search(qs, pages) {
     console.log('✗ search still running after 50 minutes; next run will reuse it'); return [];
   } catch (e) { console.log('✗ search failed: ' + e.message); return []; }
 }
-const items = [...(await search(queries.filter((x) => !x.pages), 1)), ...(await search(queries.filter((x) => x.pages), 3))];
+const items = [...(await search(queries.filter((x) => !x.pages), 1)), ...(await search(queries.filter((x) => x.pages === 2), 2)), ...(await search(queries.filter((x) => x.pages === 3), 3))];
 const known = new Set(Object.values(D.stores).map((s) => { try { return new URL(s.online).host.replace(/^www\./, ''); } catch { return ''; } }).filter(Boolean));
 const knownSoc = new Set(Object.values(D.stores).flatMap((s) => Object.values(s.social || {}).map((v) => String(v).toLowerCase())));
 let prev = []; try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch {}

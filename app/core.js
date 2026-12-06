@@ -291,7 +291,7 @@ const SHOP_ROUTES = ['home', 'refurb', 'cards', 'services', 'near', 'more', 'cre
 const CON_ROUTES = ['c-today', 'c-flyers', 'c-stores', 'c-reports', 'c-coupons', 'c-events', 'c-sources', 'c-subs'];
 function parseHash() {
   const h = decodeURIComponent(location.hash.slice(1));
-  const m = /^(store|emirate|category|offer|fly|campaign|svc|c-flyer|c-store)-(.+)$/.exec(h);
+  const m = /^(store|browse|emirate|category|offer|fly|campaign|svc|c-flyer|c-store)-(.+)$/.exec(h);
   if (m && (['emirate', 'category', 'campaign'].includes(m[1]) || (m[1] === 'svc' && SVC_KEYS.includes(m[2])) || okId(m[2]))) return { name: m[1], id: m[2] };
   if (SHOP_ROUTES.includes(h) || CON_ROUTES.includes(h)) return { name: h };
   if (h === 'console') return { name: 'c-today' };

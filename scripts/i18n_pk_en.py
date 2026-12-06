@@ -41,4 +41,5 @@ EN = {
  'amount': 'Amount (Rs)',
  'static_note': "Prices are read every morning from each store's own website (last update {d}). Check in store before you buy. Your lists are kept in this browser.",
  'svc_grocery': 'Grocery & kiryana shops', 'svc_bakery': 'Bakeries & mithai', 'svc_chemist': 'Pharmacies',
+ 'view_in_store': 'View at {s}', 'br_view': 'Browse store', 'br_open_tab': 'Open in new tab', 'br_note': "You're browsing {s}'s own website inside Offer Bazaar. Prices, stock and checkout are the store's.", 'br_blocked_t': "This store's site opens separately", 'br_blocked': "{s}'s website doesn't allow being shown inside other sites. Open it in a new tab to shop.", 'call': 'Call', 'back': 'Back',
 }

@@ -567,7 +567,15 @@ const STR = {
   "static_note": "Prices are read every morning from each store's own website (last update {d}). Check in store before you buy. Your lists are kept in this browser.",
   "svc_grocery": "Grocery & kiryana shops",
   "svc_bakery": "Bakeries & mithai",
-  "svc_chemist": "Pharmacies"
+  "svc_chemist": "Pharmacies",
+  "view_in_store": "View at {s}",
+  "br_view": "Browse store",
+  "br_open_tab": "Open in new tab",
+  "br_note": "You're browsing {s}'s own website inside Offer Bazaar. Prices, stock and checkout are the store's.",
+  "br_blocked_t": "This store's site opens separately",
+  "br_blocked": "{s}'s website doesn't allow being shown inside other sites. Open it in a new tab to shop.",
+  "call": "Call",
+  "back": "Back"
  },
  "ur": {
   "bk_title": "میرے قریب بہترین ٹوکری",
@@ -1134,7 +1142,15 @@ const STR = {
   "static_note": "قیمتیں ہر صبح ہر اسٹور کی اپنی ویب سائٹ سے پڑھی جاتی ہیں (آخری اپ ڈیٹ {d})۔ خریدنے سے پہلے اسٹور میں تصدیق کریں۔ آپ کی فہرستیں اسی براؤزر میں محفوظ رہتی ہیں۔",
   "svc_grocery": "کریانہ اور گروسری",
   "svc_bakery": "بیکری اور مٹھائی",
-  "svc_chemist": "فارمیسیاں"
+  "svc_chemist": "فارمیسیاں",
+  "view_in_store": "{s} پر دیکھیں",
+  "br_view": "اسٹور دیکھیں",
+  "br_open_tab": "نئے ٹیب میں کھولیں",
+  "br_note": "آپ آفر بازار کے اندر {s} کی اپنی ویب سائٹ دیکھ رہے ہیں۔ قیمتیں، اسٹاک اور چیک آؤٹ اسٹور کے ہیں۔",
+  "br_blocked_t": "اس اسٹور کی سائٹ الگ کھلتی ہے",
+  "br_blocked": "{s} کی ویب سائٹ دوسری سائٹس کے اندر دکھانے کی اجازت نہیں دیتی۔ خریداری کے لیے اسے نئے ٹیب میں کھولیں۔",
+  "call": "کال کریں",
+  "back": "واپس"
  }
 };
 const CAT_NAMES = {
