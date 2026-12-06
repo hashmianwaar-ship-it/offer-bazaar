@@ -1,7 +1,8 @@
 {
  "chaseup": {
   "file": "logos/chaseup.png",
-  "from": "https://g-cdn.blinkco.io/ordering-system/55525/logo/1763650384.png"
+  "from": "https://g-cdn.blinkco.io/ordering-system/55525/logo/1763650384.png",
+  "light": true
  },
  "jalalsons": {
   "file": "logos/jalalsons.png",
@@ -101,7 +102,8 @@
  },
  "zero": {
   "file": "logos/zero.png",
-  "from": "https://zerolifestyle.co/cdn/shop/files/zero-lifestyle-logo_5b9310b8-4d88-410b-84d0-b1f7fada86b2.webp?v=1683120623\\u0026width=206"
+  "from": "https://zerolifestyle.co/cdn/shop/files/zero-lifestyle-logo_5b9310b8-4d88-410b-84d0-b1f7fada86b2.webp?v=1683120623\\u0026width=206",
+  "light": true
  },
  "saeedghani": {
   "file": "logos/saeedghani.png",
@@ -289,7 +291,8 @@
  },
  "shop-oxygenzone-com-pk": {
   "file": "logos/shop-oxygenzone-com-pk.png",
-  "from": "https://oxygenzone.com.pk/wp-content/uploads/2023/04/Oxygen-Zone-Logo.webp"
+  "from": "https://oxygenzone.com.pk/wp-content/uploads/2023/04/Oxygen-Zone-Logo.webp",
+  "light": true
  },
  "shop-thecutprice-com": {
   "file": "logos/shop-thecutprice-com.png",
@@ -301,7 +304,8 @@
  },
  "shop-kaprayofficial-com": {
   "file": "logos/shop-kaprayofficial-com.png",
-  "from": "https://kaprayofficial.com/cdn/shop/files/kap-2_copy_9b874179-fe16-4bac-b4be-13bce690c005.png?v=1675874595\\u0026width=500"
+  "from": "https://kaprayofficial.com/cdn/shop/files/kap-2_copy_9b874179-fe16-4bac-b4be-13bce690c005.png?v=1675874595\\u0026width=500",
+  "light": true
  },
  "shop-walkershoes-pk": {
   "file": "logos/shop-walkershoes-pk.svg",
@@ -357,7 +361,8 @@
  },
  "shop-abl-atlas-pk": {
   "file": "logos/shop-abl-atlas-pk.png",
-  "from": "https://abl.atlas.pk/wp-content/themes/atlasbattery/includes/img/logo.png"
+  "from": "https://abl.atlas.pk/wp-content/themes/atlasbattery/includes/img/logo.png",
+  "light": true
  },
  "shop-servomotorspk-com": {
   "file": "logos/shop-servomotorspk-com.png",
@@ -453,7 +458,8 @@
  },
  "web-gcart-pk": {
   "file": "logos/web-gcart-pk.png",
-  "from": "https://www.gcart.pk/assets/images/gcart-logo-white-274x121.png"
+  "from": "https://www.gcart.pk/assets/images/gcart-logo-white-274x121.png",
+  "light": true
  },
  "web-apnidukan-com-pk": {
   "file": "logos/web-apnidukan-com-pk.png",
@@ -489,11 +495,13 @@
  },
  "web-dawaai-pk": {
   "file": "logos/web-dawaai-pk.png",
-  "from": "https://static-media.dawaai.pk/img/logo.png"
+  "from": "https://static-media.dawaai.pk/img/logo.png",
+  "light": true
  },
  "web-meripharmacy-pk": {
   "file": "logos/web-meripharmacy-pk.png",
-  "from": "https://meripharmacy.pk/cdn/shop/files/logo_in_white_666x300.png"
+  "from": "https://meripharmacy.pk/cdn/shop/files/logo_in_white_666x300.png",
+  "light": true
  },
  "web-azsurgimed-com": {
   "file": "logos/web-azsurgimed-com.svg",
@@ -509,7 +517,8 @@
  },
  "web-foori-pk": {
   "file": "logos/web-foori-pk.png",
-  "from": "https://foori.pk/_next/image?url=%2Ficons%2Fapple-logo.png&amp;w=48&amp;q=75"
+  "from": "https://foori.pk/_next/image?url=%2Ficons%2Fapple-logo.png&amp;w=48&amp;q=75",
+  "light": true
  },
  "web-gujranwalahub-com": {
   "file": "logos/web-gujranwalahub-com.png",
@@ -709,7 +718,8 @@
  },
  "web-d7leadfinder-com": {
   "file": "logos/web-d7leadfinder-com.png",
-  "from": "https://d7leadfinder.com/images/logo_blanco.png"
+  "from": "https://d7leadfinder.com/images/logo_blanco.png",
+  "light": true
  },
  "web-apnafood-pk": {
   "file": "logos/web-apnafood-pk.png",
@@ -853,7 +863,8 @@
  },
  "web-kiryana-store": {
   "file": "logos/web-kiryana-store.png",
-  "from": "https://kiryana.store/storage/app/public/company/2026-10-15-6ad0f32dcecf3.webp"
+  "from": "https://kiryana.store/storage/app/public/company/2026-10-15-6ad0f32dcecf3.webp",
+  "light": true
  },
  "web-rainbowcc-com-pk": {
   "file": "logos/web-rainbowcc-com-pk.png",
@@ -913,7 +924,8 @@
  },
  "web-punjabistore-com-pk": {
   "file": "logos/web-punjabistore-com-pk.png",
-  "from": "https://punjabistore.com.pk/wp-content/uploads/2024/01/PSNL-1.png"
+  "from": "https://punjabistore.com.pk/wp-content/uploads/2024/01/PSNL-1.png",
+  "light": true
  },
  "web-akbarionline-pk": {
   "file": "logos/web-akbarionline-pk.png",
@@ -1109,7 +1121,8 @@
  },
  "b-zellbury-com": {
   "file": "logos/b-zellbury-com.png",
-  "from": "https://zellbury.com/cdn/shop/files/zellbury_logo_white_2.png?v=1776142797\\u0026width=500"
+  "from": "https://zellbury.com/cdn/shop/files/zellbury_logo_white_2.png?v=1776142797\\u0026width=500",
+  "light": true
  },
  "b-republicwomenswear-com": {
   "file": "logos/b-republicwomenswear-com.png",
@@ -1121,7 +1134,8 @@
  },
  "b-sobianazir-net": {
   "file": "logos/b-sobianazir-net.png",
-  "from": "https://sobianazir.net/cdn/shop/files/sn-logo.png?v=1614714442&amp;width=660"
+  "from": "https://sobianazir.net/cdn/shop/files/sn-logo.png?v=1614714442&amp;width=660",
+  "light": true
  },
  "b-hussainrehar-com": {
   "file": "logos/b-hussainrehar-com.png",
@@ -1145,7 +1159,8 @@
  },
  "b-zainabchottani-com": {
   "file": "logos/b-zainabchottani-com.png",
-  "from": "https://zainabchottani.com/cdn/shop/files/ZC_logo_highres.png?v=1694183833&width=200"
+  "from": "https://zainabchottani.com/cdn/shop/files/ZC_logo_highres.png?v=1694183833&width=200",
+  "light": true
  },
  "b-gulljee-com": {
   "file": "logos/b-gulljee-com.png",
@@ -1293,7 +1308,8 @@
  },
  "b-laptab-com-pk": {
   "file": "logos/b-laptab-com-pk.png",
-  "from": "https://www.laptab.com.pk/theme/website/images/logo.png?v=3.0"
+  "from": "https://www.laptab.com.pk/theme/website/images/logo.png?v=3.0",
+  "light": true
  },
  "b-highfy-pk": {
   "file": "logos/b-highfy-pk.png",
@@ -1373,7 +1389,8 @@
  },
  "b-waves-com-pk": {
   "file": "logos/b-waves-com-pk.png",
-  "from": "https://waves.com.pk/images/waves/logo-footer.png"
+  "from": "https://waves.com.pk/images/waves/logo-footer.png",
+  "light": true
  },
  "b-nasgas-com": {
   "file": "logos/b-nasgas-com.svg",
@@ -1461,7 +1478,8 @@
  },
  "b-ferozsons-com-pk": {
   "file": "logos/b-ferozsons-com-pk.png",
-  "from": "https://ferozsons.com.pk/cdn/shop/files/fs-logo_250x_8a3e2765-d67c-440b-bae7-caf7dcd6514f.webp?v=1782154991&width=600"
+  "from": "https://ferozsons.com.pk/cdn/shop/files/fs-logo_250x_8a3e2765-d67c-440b-bae7-caf7dcd6514f.webp?v=1782154991&width=600",
+  "light": true
  },
  "b-oup-com-pk": {
   "file": "logos/b-oup-com-pk.png",
@@ -1553,7 +1571,8 @@
  },
  "b-ihsansports-com": {
   "file": "logos/b-ihsansports-com.png",
-  "from": "https://ihsansports.com/wp-content/uploads/2024/05/main-logo.png"
+  "from": "https://ihsansports.com/wp-content/uploads/2024/05/main-logo.png",
+  "light": true
  },
  "b-combaxx-com": {
   "file": "logos/b-combaxx-com.png",
@@ -1561,7 +1580,8 @@
  },
  "b-esajee-com": {
   "file": "logos/b-esajee-com.png",
-  "from": "https://esajee.com/cdn/shop/files/Esajee_s_website_Logo_400x100px.png?v=1786595564\\u0026width=500"
+  "from": "https://esajee.com/cdn/shop/files/Esajee_s_website_Logo_400x100px.png?v=1786595564\\u0026width=500",
+  "light": true
  },
  "b-kitchencuisine-com-pk": {
   "file": "logos/b-kitchencuisine-com-pk.png",
@@ -1581,7 +1601,8 @@
  },
  "b-scentsnstories-pk": {
   "file": "logos/b-scentsnstories-pk.png",
-  "from": "https://scentsnstories.pk/cdn/shop/files/SNS_Logo_For_Web_NEW.webp?v=1765471214&amp;width=420"
+  "from": "https://scentsnstories.pk/cdn/shop/files/SNS_Logo_For_Web_NEW.webp?v=1765471214&amp;width=420",
+  "light": true
  },
  "b-medora-com-pk": {
   "file": "logos/b-medora-com-pk.png",
@@ -1589,11 +1610,13 @@
  },
  "b-muskalmahalpakistan-com": {
   "file": "logos/b-muskalmahalpakistan-com.png",
-  "from": "https://muskalmahalpakistan.com/cdn/shop/files/logo_a979b1c6-78f1-42c7-89fc-36236937b0f9_8.png?v=1704457904&amp;width=440"
+  "from": "https://muskalmahalpakistan.com/cdn/shop/files/logo_a979b1c6-78f1-42c7-89fc-36236937b0f9_8.png?v=1704457904&amp;width=440",
+  "light": true
  },
  "b-fahaliyas-com": {
   "file": "logos/b-fahaliyas-com.png",
-  "from": "https://www.fahaliyas.com/cdn/shop/files/fahaliyas_Logo-01.png?v=1786006710&amp;width=600"
+  "from": "https://www.fahaliyas.com/cdn/shop/files/fahaliyas_Logo-01.png?v=1786006710&amp;width=600",
+  "light": true
  },
  "b-perfume-parlour-pk": {
   "file": "logos/b-perfume-parlour-pk.png",
@@ -1605,7 +1628,8 @@
  },
  "b-akgalleria-com": {
   "file": "logos/b-akgalleria-com.png",
-  "from": "https://akgalleria.com/cdn/shop/files/logo-with-bold-white-final.png?v=1789882245&amp;width=600"
+  "from": "https://akgalleria.com/cdn/shop/files/logo-with-bold-white-final.png?v=1789882245&amp;width=600",
+  "light": true
  },
  "b-moltyfoam-com-pk": {
   "file": "logos/b-moltyfoam-com-pk.svg",
@@ -1629,11 +1653,13 @@
  },
  "b-shopkollekt-com": {
   "file": "logos/b-shopkollekt-com.png",
-  "from": "https://www.shopkollekt.com/cdn/shop/files/LOGO-KOLLEKT-01-w-1024x233.png?v=1683686815\\u0026width=1024"
+  "from": "https://www.shopkollekt.com/cdn/shop/files/LOGO-KOLLEKT-01-w-1024x233.png?v=1683686815\\u0026width=1024",
+  "light": true
  },
  "b-homefactree-com": {
   "file": "logos/b-homefactree-com.png",
-  "from": "https://homefactree.com/wp-content/uploads/2023/04/logo-hf-e1687440115486.png"
+  "from": "https://homefactree.com/wp-content/uploads/2023/04/logo-hf-e1687440115486.png",
+  "light": true
  },
  "b-vsurfaces-com": {
   "file": "logos/b-vsurfaces-com.png",
@@ -1817,7 +1843,8 @@
  },
  "web-styxprofitness-com": {
   "file": "logos/web-styxprofitness-com.png",
-  "from": "https://i1.wp.com/styxprofitness.com/wp-content/uploads/2021/09/153-42.png?fit=153%2C42&ssl=1"
+  "from": "https://i1.wp.com/styxprofitness.com/wp-content/uploads/2021/09/153-42.png?fit=153%2C42&ssl=1",
+  "light": true
  },
  "web-snkfitness-pk": {
   "file": "logos/web-snkfitness-pk.png",
@@ -1917,7 +1944,8 @@
  },
  "web-digimart-pk": {
   "file": "logos/web-digimart-pk.png",
-  "from": "https://digimart.pk/wp-content/uploads/2026/09/Digimart-logo-02.png"
+  "from": "https://digimart.pk/wp-content/uploads/2026/09/Digimart-logo-02.png",
+  "light": true
  },
  "web-shehnoorjewels-com": {
   "file": "logos/web-shehnoorjewels-com.png",
@@ -1929,11 +1957,13 @@
  },
  "web-saamaan-pk": {
   "file": "logos/web-saamaan-pk.png",
-  "from": "https://saamaan.pk/cdn/shop/files/saamaan_white_logo_png.png_001_140x_2x_009ade0d-d2d6-41e2-97c9-51b1cdc9b285.webp?v=1746442263&amp;width=280"
+  "from": "https://saamaan.pk/cdn/shop/files/saamaan_white_logo_png.png_001_140x_2x_009ade0d-d2d6-41e2-97c9-51b1cdc9b285.webp?v=1746442263&amp;width=280",
+  "light": true
  },
  "web-amaze-pk": {
   "file": "logos/web-amaze-pk.png",
-  "from": "https://amaze.pk/cdn/shop/files/Amaze_Logo.png?v=1777121116&width=175"
+  "from": "https://amaze.pk/cdn/shop/files/Amaze_Logo.png?v=1777121116&width=175",
+  "light": true
  },
  "web-trenducts-pk": {
   "file": "logos/web-trenducts-pk.png",
@@ -1993,7 +2023,8 @@
  },
  "web-thehomepalette-com-pk": {
   "file": "logos/web-thehomepalette-com-pk.png",
-  "from": "https://www.thehomepalette.com.pk/cdn/shop/files/thp-logo-mark.png?v=1787853638\\u0026width=500"
+  "from": "https://www.thehomepalette.com.pk/cdn/shop/files/thp-logo-mark.png?v=1787853638\\u0026width=500",
+  "light": true
  },
  "web-graceware-shop": {
   "file": "logos/web-graceware-shop.png",
@@ -2017,7 +2048,8 @@
  },
  "web-klassickitchenware-com": {
   "file": "logos/web-klassickitchenware-com.png",
-  "from": "https://cdn.shopify.com/s/files/1/0905/6180/6640/files/Klassic-Kitchenware-icon-1.png?v=1742640040"
+  "from": "https://cdn.shopify.com/s/files/1/0905/6180/6640/files/Klassic-Kitchenware-icon-1.png?v=1742640040",
+  "light": true
  },
  "web-majesticchef-pk": {
   "file": "logos/web-majesticchef-pk.png",
@@ -2205,7 +2237,8 @@
  },
  "web-alkhaleejsupermarket-pk": {
   "file": "logos/web-alkhaleejsupermarket-pk.png",
-  "from": "https://alkhaleejsupermarket.pk/cdn/shop/files/alkhaleej_header_logo_website.webp?v=1769518190&amp;width=300"
+  "from": "https://alkhaleejsupermarket.pk/cdn/shop/files/alkhaleej_header_logo_website.webp?v=1769518190&amp;width=300",
+  "light": true
  },
  "web-masalahub-pk": {
   "file": "logos/web-masalahub-pk.png",
@@ -2277,7 +2310,8 @@
  },
  "web-iloveluscious-com": {
   "file": "logos/web-iloveluscious-com.png",
-  "from": "https://iloveluscious.com/cdn/shop/files/Luscious_logo_White_e2bb3f89-6037-4945-acd0-2b569a461198.png?v=1741553023\\u0026width=500"
+  "from": "https://iloveluscious.com/cdn/shop/files/Luscious_logo_White_e2bb3f89-6037-4945-acd0-2b569a461198.png?v=1741553023\\u0026width=500",
+  "light": true
  },
  "web-ebuy-pk": {
   "file": "logos/web-ebuy-pk.png",
@@ -2369,7 +2403,8 @@
  },
  "web-selecto-com-pk": {
   "file": "logos/web-selecto-com-pk.png",
-  "from": "https://selecto.com.pk/cdn/shop/files/new_selecto_500x.png?v=1613370404"
+  "from": "https://selecto.com.pk/cdn/shop/files/new_selecto_500x.png?v=1613370404",
+  "light": true
  },
  "web-hshop-pk": {
   "file": "logos/web-hshop-pk.png",
@@ -2633,7 +2668,8 @@
  },
  "web-seran-com-pk": {
   "file": "logos/web-seran-com-pk.png",
-  "from": "https://www.seran.com.pk/cdn/shop/files/Seran_Logo_White_4eb7615d-145b-40c3-9b69-578b0c385202.png?v=1770317111&width=200"
+  "from": "https://www.seran.com.pk/cdn/shop/files/Seran_Logo_White_4eb7615d-145b-40c3-9b69-578b0c385202.png?v=1770317111&width=200",
+  "light": true
  },
  "web-silayipret-com": {
   "file": "logos/web-silayipret-com.png",
@@ -2665,7 +2701,8 @@
  },
  "web-petsmart-com-pk": {
   "file": "logos/web-petsmart-com-pk.png",
-  "from": "https://petsmart.com.pk/cdn/shop/files/Petsmart-logo.png?v=1759148057&amp;width=120"
+  "from": "https://petsmart.com.pk/cdn/shop/files/Petsmart-logo.png?v=1759148057&amp;width=120",
+  "light": true
  },
  "web-petsarena-pk": {
   "file": "logos/web-petsarena-pk.png",
@@ -2729,7 +2766,8 @@
  },
  "web-techhunk-pk": {
   "file": "logos/web-techhunk-pk.png",
-  "from": "https://techhunk.pk/cdn/shop/files/logo_1_copy.webp?v=1759848831\\u0026width=500"
+  "from": "https://techhunk.pk/cdn/shop/files/logo_1_copy.webp?v=1759848831\\u0026width=500",
+  "light": true
  },
  "web-login-com-pk": {
   "file": "logos/web-login-com-pk.png",
@@ -2953,7 +2991,8 @@
  },
  "web-onedegree-com-pk": {
   "file": "logos/web-onedegree-com-pk.png",
-  "from": "https://onedegree.com.pk/cdn/shop/files/new_logo.png?v=1772180420&width=100"
+  "from": "https://onedegree.com.pk/cdn/shop/files/new_logo.png?v=1772180420&width=100",
+  "light": true
  },
  "web-gomilaintersole-pk": {
   "file": "logos/web-gomilaintersole-pk.png",
@@ -2973,7 +3012,8 @@
  },
  "web-yoyosopk-com": {
   "file": "logos/web-yoyosopk-com.png",
-  "from": "https://www.yoyosopk.com/cdn/shop/files/yoyoso-pakistan-white.webp?v=1733769146\\u0026width=1316"
+  "from": "https://www.yoyosopk.com/cdn/shop/files/yoyoso-pakistan-white.webp?v=1733769146\\u0026width=1316",
+  "light": true
  },
  "web-glamify-com-pk": {
   "file": "logos/web-glamify-com-pk.png",
@@ -2981,7 +3021,8 @@
  },
  "web-medimart-pk": {
   "file": "logos/web-medimart-pk.png",
-  "from": "https://medimart.pk/wp-content/uploads/2023/11/Green-Blue-Simple-Pharmacy-Check-Logo-e1700070994733.png"
+  "from": "https://medimart.pk/wp-content/uploads/2023/11/Green-Blue-Simple-Pharmacy-Check-Logo-e1700070994733.png",
+  "light": true
  },
  "web-shopii-com-pk": {
   "file": "logos/web-shopii-com-pk.png",
@@ -3053,7 +3094,8 @@
  },
  "web-sifa-pk": {
   "file": "logos/web-sifa-pk.png",
-  "from": "https://sifa.pk/cdn/shop/files/Sifa_Logo_white.png?v=1763621847\\u0026width=500"
+  "from": "https://sifa.pk/cdn/shop/files/Sifa_Logo_white.png?v=1763621847\\u0026width=500",
+  "light": true
  },
  "web-jadeonline-pk": {
   "file": "logos/web-jadeonline-pk.png",
@@ -3489,7 +3531,8 @@
  },
  "web-faisalabadfabricstore-com": {
   "file": "logos/web-faisalabadfabricstore-com.png",
-  "from": "https://www.faisalabadfabricstore.com/wp-content/uploads/2023/08/White-logo.png"
+  "from": "https://www.faisalabadfabricstore.com/wp-content/uploads/2023/08/White-logo.png",
+  "light": true
  },
  "web-muraqshman-com": {
   "file": "logos/web-muraqshman-com.png",
@@ -3569,7 +3612,8 @@
  },
  "web-cubeonline-pk": {
   "file": "logos/web-cubeonline-pk.png",
-  "from": "https://cubeonline.pk/cdn/shop/files/Cube_Letter_Head-03.png?v=1614667153"
+  "from": "https://cubeonline.pk/cdn/shop/files/Cube_Letter_Head-03.png?v=1614667153",
+  "light": true
  },
  "web-overstock-pk-com": {
   "file": "logos/web-overstock-pk-com.png",
@@ -3585,7 +3629,8 @@
  },
  "web-alladin-pk": {
   "file": "logos/web-alladin-pk.png",
-  "from": "https://alladin.pk/cdn/shop/files/alladin_logo_white.png?v=1727525201&amp;width=300"
+  "from": "https://alladin.pk/cdn/shop/files/alladin_logo_white.png?v=1727525201&amp;width=300",
+  "light": true
  },
  "web-smartsolar-pk": {
   "file": "logos/web-smartsolar-pk.png",
@@ -3593,7 +3638,8 @@
  },
  "web-kamalsolar-pk": {
   "file": "logos/web-kamalsolar-pk.png",
-  "from": "https://kamalsolar.pk/cdn/shop/files/Group_286_1.png?v=1738231960\\u0026width=500"
+  "from": "https://kamalsolar.pk/cdn/shop/files/Group_286_1.png?v=1738231960\\u0026width=500",
+  "light": true
  },
  "web-zamzamstore-com-pk": {
   "file": "logos/web-zamzamstore-com-pk.png",
@@ -3605,7 +3651,8 @@
  },
  "web-medicalsuppliespk-com": {
   "file": "logos/web-medicalsuppliespk-com.png",
-  "from": "https://medicalsuppliespk.com/wp-content/uploads/2025/07/Medical_Supplies_Logo_White.png"
+  "from": "https://medicalsuppliespk.com/wp-content/uploads/2025/07/Medical_Supplies_Logo_White.png",
+  "light": true
  },
  "web-shafqatsurgicalpakistan-com": {
   "file": "logos/web-shafqatsurgicalpakistan-com.png",
@@ -3737,7 +3784,8 @@
  },
  "web-autocaresolutions-pk": {
   "file": "logos/web-autocaresolutions-pk.png",
-  "from": "https://autocaresolutions.pk/wp-content/uploads/2026/06/autocaresolutions-favicon.webp"
+  "from": "https://autocaresolutions.pk/wp-content/uploads/2026/06/autocaresolutions-favicon.webp",
+  "light": true
  },
  "web-aandetergent-com": {
   "file": "logos/web-aandetergent-com.png",
@@ -3777,7 +3825,8 @@
  },
  "web-estore-falakrice-com": {
   "file": "logos/web-estore-falakrice-com.png",
-  "from": "https://estore.falakrice.com/cdn/shop/files/Falak_Logo.png?v=1729589900"
+  "from": "https://estore.falakrice.com/cdn/shop/files/Falak_Logo.png?v=1729589900",
+  "light": true
  },
  "web-artsupplies-pk": {
   "file": "logos/web-artsupplies-pk.png",
@@ -3897,7 +3946,8 @@
  },
  "web-bioshop-pk": {
   "file": "logos/web-bioshop-pk.png",
-  "from": "https://bioshop.pk/cdn/shop/files/Bio-Shop-White-Logo_ac26914e-3bd1-41f9-95a1-167a23ded04b.png?v=1771877144\\u0026width=500"
+  "from": "https://bioshop.pk/cdn/shop/files/Bio-Shop-White-Logo_ac26914e-3bd1-41f9-95a1-167a23ded04b.png?v=1771877144\\u0026width=500",
+  "light": true
  },
  "web-sacherbal-com": {
   "file": "logos/web-sacherbal-com.png",
@@ -4005,7 +4055,8 @@
  },
  "web-totaltool-pk": {
   "file": "logos/web-totaltool-pk.png",
-  "from": "https://totaltool.pk/wp-content/uploads/2021/05/Total-Tools-Logo.png"
+  "from": "https://totaltool.pk/wp-content/uploads/2021/05/Total-Tools-Logo.png",
+  "light": true
  },
  "web-karkhanoimportedcollection-com": {
   "file": "logos/web-karkhanoimportedcollection-com.png",
@@ -4041,7 +4092,8 @@
  },
  "web-thelinenhouse-pk": {
   "file": "logos/web-thelinenhouse-pk.png",
-  "from": "https://thelinenhouse.pk/cdn/shop/files/tlh123_logo_170x.png?v=1614587425"
+  "from": "https://thelinenhouse.pk/cdn/shop/files/tlh123_logo_170x.png?v=1614587425",
+  "light": true
  },
  "web-premiahome-pk": {
   "file": "logos/web-premiahome-pk.png",
@@ -4101,7 +4153,8 @@
  },
  "web-binzahidmarket-com": {
   "file": "logos/web-binzahidmarket-com.png",
-  "from": "https://binzahidmarket.com/cdn/shop/files/BZM_Logo_Transparent.png?v=1790545040&amp;width=520"
+  "from": "https://binzahidmarket.com/cdn/shop/files/BZM_Logo_Transparent.png?v=1790545040&amp;width=520",
+  "light": true
  },
  "web-jsons-com-pk": {
   "file": "logos/web-jsons-com-pk.svg",
@@ -4133,7 +4186,8 @@
  },
  "web-aldeebaj-com": {
   "file": "logos/web-aldeebaj-com.png",
-  "from": "https://aldeebaj.com/cdn/shop/files/Al-Deebaj-Logo-3.png?v=1710106981&amp;width=460"
+  "from": "https://aldeebaj.com/cdn/shop/files/Al-Deebaj-Logo-3.png?v=1710106981&amp;width=460",
+  "light": true
  },
  "web-shaylaalnissa-com": {
   "file": "logos/web-shaylaalnissa-com.png",
@@ -4177,7 +4231,8 @@
  },
  "web-buzzazi-com": {
   "file": "logos/web-buzzazi-com.png",
-  "from": "https://buzzazi.com/cdn/shop/files/Buzzazi_Logo_c4429c0c-442a-4ebd-8347-b45a4b7a4015.png?v=1761050337\\u0026width=500"
+  "from": "https://buzzazi.com/cdn/shop/files/Buzzazi_Logo_c4429c0c-442a-4ebd-8347-b45a4b7a4015.png?v=1761050337\\u0026width=500",
+  "light": true
  },
  "web-safanoor-com": {
   "file": "logos/web-safanoor-com.png",
@@ -4197,7 +4252,8 @@
  },
  "web-reshambridal-pk": {
   "file": "logos/web-reshambridal-pk.png",
-  "from": "https://reshambridal.pk/cdn/shop/files/output-onlinepngtools_1.png?v=1777622039&amp;width=300"
+  "from": "https://reshambridal.pk/cdn/shop/files/output-onlinepngtools_1.png?v=1777622039&amp;width=300",
+  "light": true
  },
  "web-zuriador-com": {
   "file": "logos/web-zuriador-com.png",
@@ -4225,7 +4281,8 @@
  },
  "web-bodybrics-com": {
   "file": "logos/web-bodybrics-com.png",
-  "from": "https://bodybrics.com/cdn/shop/files/444444444.png?v=1739439939\\u0026width=267"
+  "from": "https://bodybrics.com/cdn/shop/files/444444444.png?v=1739439939\\u0026width=267",
+  "light": true
  },
  "web-wearactive-pk": {
   "file": "logos/web-wearactive-pk.png",
@@ -4261,7 +4318,8 @@
  },
  "web-leen-pk": {
   "file": "logos/web-leen-pk.png",
-  "from": "https://leen.pk/wp-content/uploads/2026/05/PNG-Logo-1.png"
+  "from": "https://leen.pk/wp-content/uploads/2026/05/PNG-Logo-1.png",
+  "light": true
  },
  "web-ratdin-pk": {
   "file": "logos/web-ratdin-pk.png",
@@ -4329,7 +4387,8 @@
  },
  "web-discountstore-pk": {
   "file": "logos/web-discountstore-pk.png",
-  "from": "https://discountstore.pk/cdn/shop/files/discountstore.png?v=1698051677\\u0026width=500"
+  "from": "https://discountstore.pk/cdn/shop/files/discountstore.png?v=1698051677\\u0026width=500",
+  "light": true
  },
  "web-kartin-shop": {
   "file": "logos/web-kartin-shop.png",
@@ -4425,7 +4484,8 @@
  },
  "web-kksports-com-pk": {
   "file": "logos/web-kksports-com-pk.png",
-  "from": "https://kksports.com.pk/cdn/shop/files/logo-kk-sports-03-1-1.webp?v=1689153125&width=170"
+  "from": "https://kksports.com.pk/cdn/shop/files/logo-kk-sports-03-1-1.webp?v=1689153125&width=170",
+  "light": true
  },
  "web-pakistansport-store": {
   "file": "logos/web-pakistansport-store.png",
@@ -4605,7 +4665,8 @@
  },
  "web-glowcareshop-com": {
   "file": "logos/web-glowcareshop-com.png",
-  "from": "https://glowcareshop.com/cdn/shop/files/web_logo.png?v=1758368425&width=400"
+  "from": "https://glowcareshop.com/cdn/shop/files/web_logo.png?v=1758368425&width=400",
+  "light": true
  },
  "web-makeupworld-pk": {
   "file": "logos/web-makeupworld-pk.png",
@@ -4658,5 +4719,313 @@
  "web-amberstore-pk": {
   "file": "logos/web-amberstore-pk.png",
   "from": "https://amberstore.pk/cdn/shop/files/IMG_0702.png?v=1747289875\\u0026width=1080"
+ },
+ "metro-pk": {
+  "file": "logos/metro-pk.png",
+  "from": "site icon"
+ },
+ "shell-pk": {
+  "file": "logos/shell-pk.png",
+  "from": "site icon"
+ },
+ "breakout": {
+  "file": "logos/breakout.png",
+  "from": "site icon"
+ },
+ "ethnc": {
+  "file": "logos/ethnc.png",
+  "from": "site icon"
+ },
+ "minnieminors": {
+  "file": "logos/minnieminors.png",
+  "from": "site icon"
+ },
+ "hushpuppies": {
+  "file": "logos/hushpuppies.png",
+  "from": "site icon"
+ },
+ "interwood": {
+  "file": "logos/interwood.png",
+  "from": "site icon"
+ },
+ "grocerapp": {
+  "file": "logos/grocerapp.png",
+  "from": "site icon"
+ },
+ "dvago": {
+  "file": "logos/dvago.png",
+  "from": "site icon"
+ },
+ "local-dvago-wellness-experts": {
+  "file": "logos/local-dvago-wellness-experts.png",
+  "from": "site icon"
+ },
+ "local-wish-health-sciences": {
+  "file": "logos/local-wish-health-sciences.png",
+  "from": "site icon"
+ },
+ "local-asr-e-sheereen": {
+  "file": "logos/local-asr-e-sheereen.png",
+  "from": "site icon"
+ },
+ "local-pfizer-pakistan": {
+  "file": "logos/local-pfizer-pakistan.png",
+  "from": "site icon"
+ },
+ "local-rehmat-e-shereen": {
+  "file": "logos/local-rehmat-e-shereen.png",
+  "from": "site icon"
+ },
+ "local-cybermart-pk": {
+  "file": "logos/local-cybermart-pk.png",
+  "from": "site icon"
+ },
+ "shop-royalelectric-pk": {
+  "file": "logos/shop-royalelectric-pk.png",
+  "from": "site icon"
+ },
+ "web-newpansari-pk": {
+  "file": "logos/web-newpansari-pk.png",
+  "from": "site icon"
+ },
+ "web-freshmeat-com-pk": {
+  "file": "logos/web-freshmeat-com-pk.png",
+  "from": "site icon"
+ },
+ "web-najeebpharmacy-com": {
+  "file": "logos/web-najeebpharmacy-com.png",
+  "from": "site icon"
+ },
+ "web-quettadryfruits-com": {
+  "file": "logos/web-quettadryfruits-com.png",
+  "from": "site icon"
+ },
+ "web-sbstore-com-pk": {
+  "file": "logos/web-sbstore-com-pk.png",
+  "from": "site icon"
+ },
+ "web-delivery-pk": {
+  "file": "logos/web-delivery-pk.png",
+  "from": "site icon"
+ },
+ "web-tabletpharmacy-com-pk": {
+  "file": "logos/web-tabletpharmacy-com-pk.png",
+  "from": "site icon"
+ },
+ "web-inspiresupermarket-com": {
+  "file": "logos/web-inspiresupermarket-com.png",
+  "from": "site icon"
+ },
+ "web-begumbazardryfruits-com": {
+  "file": "logos/web-begumbazardryfruits-com.png",
+  "from": "site icon"
+ },
+ "web-orders-blackandbrownbakers-com": {
+  "file": "logos/web-orders-blackandbrownbakers-com.png",
+  "from": "site icon"
+ },
+ "web-wanderlog-com": {
+  "file": "logos/web-wanderlog-com.png",
+  "from": "site icon"
+ },
+ "web-hpharmacy-pk": {
+  "file": "logos/web-hpharmacy-pk.png",
+  "from": "site icon"
+ },
+ "web-vocal-media": {
+  "file": "logos/web-vocal-media.png",
+  "from": "site icon"
+ },
+ "web-quick-shop-pk": {
+  "file": "logos/web-quick-shop-pk.png",
+  "from": "site icon"
+ },
+ "web-wobooks-com": {
+  "file": "logos/web-wobooks-com.png",
+  "from": "site icon"
+ },
+ "web-fruitshroots-com": {
+  "file": "logos/web-fruitshroots-com.png",
+  "from": "site icon"
+ },
+ "web-physioheed-com": {
+  "file": "logos/web-physioheed-com.png",
+  "from": "site icon"
+ },
+ "web-wakafridi-com": {
+  "file": "logos/web-wakafridi-com.png",
+  "from": "site icon"
+ },
+ "b-bareeze-com": {
+  "file": "logos/b-bareeze-com.png",
+  "from": "site icon"
+ },
+ "b-mausummery-com": {
+  "file": "logos/b-mausummery-com.png",
+  "from": "site icon"
+ },
+ "b-qalamkar-com-pk": {
+  "file": "logos/b-qalamkar-com-pk.png",
+  "from": "site icon"
+ },
+ "b-nureh-pk": {
+  "file": "logos/b-nureh-pk.png",
+  "from": "site icon"
+ },
+ "b-mohagni-com": {
+  "file": "logos/b-mohagni-com.png",
+  "from": "site icon"
+ },
+ "b-zaha-pk": {
+  "file": "logos/b-zaha-pk.png",
+  "from": "site icon"
+ },
+ "b-mohsinnaveedranjha-com": {
+  "file": "logos/b-mohsinnaveedranjha-com.png",
+  "from": "site icon"
+ },
+ "b-deepakperwani-com": {
+  "file": "logos/b-deepakperwani-com.png",
+  "from": "site icon"
+ },
+ "b-zahcomputers-pk": {
+  "file": "logos/b-zahcomputers-pk.png",
+  "from": "site icon"
+ },
+ "b-vivo-com": {
+  "file": "logos/b-vivo-com.png",
+  "from": "site icon"
+ },
+ "b-realme-com": {
+  "file": "logos/b-realme-com.png",
+  "from": "https://image01.realme.net/general/20181218/1545105227803.png"
+ },
+ "b-dawlance-com-pk": {
+  "file": "logos/b-dawlance-com-pk.png",
+  "from": "site icon"
+ },
+ "b-techglobe-pk": {
+  "file": "logos/b-techglobe-pk.png",
+  "from": "https://static.store-cdn.com/files/4012/Images/Techglobe-logo-HD-4012-240226083656_w_1600_h_344.avif"
+ },
+ "b-scoringwillows-com": {
+  "file": "logos/b-scoringwillows-com.png",
+  "from": "site icon"
+ },
+ "b-shop-pcb-com-pk": {
+  "file": "logos/b-shop-pcb-com-pk.png",
+  "from": "site icon"
+ },
+ "b-chaseup-com-pk": {
+  "file": "logos/b-chaseup-com-pk.png",
+  "from": "site icon"
+ },
+ "b-emeds-pk": {
+  "file": "logos/b-emeds-pk.png",
+  "from": "site icon"
+ },
+ "b-hoid-pk": {
+  "file": "logos/b-hoid-pk.png",
+  "from": "site icon"
+ },
+ "web-joinherbeauty-com": {
+  "file": "logos/web-joinherbeauty-com.png",
+  "from": "site icon"
+ },
+ "web-vincecare-com": {
+  "file": "logos/web-vincecare-com.png",
+  "from": "site icon"
+ },
+ "web-onlinegiftshop-pk": {
+  "file": "logos/web-onlinegiftshop-pk.png",
+  "from": "https://onlinegiftshop.pk/wp-content/uploads/2021/11/site_logo.png"
+ },
+ "web-ceraenoor-com": {
+  "file": "logos/web-ceraenoor-com.png",
+  "from": "https://ceraenoor.com/wp-content/uploads/2020/09/Cera-e-Noor-Website-01.png"
+ },
+ "web-pk-thelinen-company": {
+  "file": "logos/web-pk-thelinen-company.png",
+  "from": "site icon"
+ },
+ "web-chiltanpure-com": {
+  "file": "logos/web-chiltanpure-com.png",
+  "from": "site icon"
+ },
+ "web-caffeine-pk": {
+  "file": "logos/web-caffeine-pk.png",
+  "from": "site icon"
+ },
+ "web-trader-com-pk": {
+  "file": "logos/web-trader-com-pk.png",
+  "from": "site icon"
+ },
+ "web-jeem-pk": {
+  "file": "logos/web-jeem-pk.png",
+  "from": "site icon"
+ },
+ "web-sowears-net": {
+  "file": "logos/web-sowears-net.png",
+  "from": "site icon"
+ },
+ "web-eshopnow-pk": {
+  "file": "logos/web-eshopnow-pk.png",
+  "from": "site icon"
+ },
+ "web-mobicare-pk": {
+  "file": "logos/web-mobicare-pk.png",
+  "from": "site icon"
+ },
+ "web-mzstorepk-com": {
+  "file": "logos/web-mzstorepk-com.png",
+  "from": "site icon"
+ },
+ "web-businesslist-pk": {
+  "file": "logos/web-businesslist-pk.png",
+  "from": "site icon"
+ },
+ "web-quettastore-live": {
+  "file": "logos/web-quettastore-live.png",
+  "from": "site icon"
+ },
+ "web-hyderabad-lulumall-in": {
+  "file": "logos/web-hyderabad-lulumall-in.png",
+  "from": "https://www.hyderabad.lulumall.in/wp-content/uploads/2023/07/cropped-lulu-hyderabad-01-192x192.png"
+ },
+ "web-bazaar-pk-com": {
+  "file": "logos/web-bazaar-pk-com.png",
+  "from": "site icon"
+ },
+ "web-evendo-com": {
+  "file": "logos/web-evendo-com.png",
+  "from": "site icon"
+ },
+ "web-inamfurniture-com": {
+  "file": "logos/web-inamfurniture-com.png",
+  "from": "https://inamfurniture.com/wp-content/uploads/2024/09/inam-furniture-logo3.png"
+ },
+ "web-aiopedia-com": {
+  "file": "logos/web-aiopedia-com.png",
+  "from": "site icon"
+ },
+ "web-mahogany-pk": {
+  "file": "logos/web-mahogany-pk.png",
+  "from": "site icon"
+ },
+ "web-thediversestore-com": {
+  "file": "logos/web-thediversestore-com.png",
+  "from": "site icon"
+ },
+ "web-bagscave-pk": {
+  "file": "logos/web-bagscave-pk.png",
+  "from": "site icon"
+ },
+ "web-sohaye-com": {
+  "file": "logos/web-sohaye-com.png",
+  "from": "site icon"
+ },
+ "web-catchnpack-pk": {
+  "file": "logos/web-catchnpack-pk.png",
+  "from": "site icon"
  }
 }
