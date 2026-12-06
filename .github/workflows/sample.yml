@@ -5,7 +5,7 @@ on:
       urls: { description: 'Comma-separated URLs', required: true }
       wait: { description: 'Render wait in ms (empty = no browser)', required: false, default: '' }
 permissions:
-  contents: read
+  contents: write
 jobs:
   sample:
     runs-on: ubuntu-latest
@@ -19,5 +19,9 @@ jobs:
           URLS: ${{ inputs.urls }}
           WAIT: ${{ inputs.wait }}
         run: node scripts/sample-pages.mjs
-      - uses: actions/upload-artifact@v4
-        with: { name: samples, path: out/samples, retention-days: 3 }
+      - name: Save to the samples branch (not main)
+        run: |
+          cp -r out/samples /tmp/samples
+          git config user.name "offer-bazaar-bot"; git config user.email "actions@users.noreply.github.com"
+          git checkout --orphan samples-tmp && git rm -rqf . && cp -r /tmp/samples/. . && git add -A && git commit -qm "samples $(date -u +%F)"
+          git push -f origin samples-tmp:samples
