@@ -1,0 +1,50 @@
+// Page fetching for all collectors: direct from GitHub Actions first (free), Apify Web Fetch only when a site blocks direct
+// requests or the format needs a renderer (markdown, PDF, script-rendered pages). Keeps Apify usage near zero.
+const TOKEN = process.env.APIFY_TOKEN;
+const ENDPOINT = process.env.APIFY_FETCH_URL || 'https://apify--web-fetch.apify.actor/';
+const UA = 'Mozilla/5.0 (compatible; OfferBazaarBot/1.0; +https://hashmianwaar-ship-it.github.io/offer-bazaar/)';
+export const stats = { direct: 0, apify: 0 };
+const BLOCKED = /cf-chl|challenge-platform|captcha|Just a moment\.\.\.|Attention Required|Access denied|<title>403/i;
+
+export function htmlToText(h) {
+  return String(h).replace(/<(script|style|noscript|svg)[\s\S]*?<\/\1>/gi, ' ').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|li|h[1-6]|tr|section|article|span|a|td)>/gi, '\n')
+    .replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#039;|&#8217;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
+}
+export function htmlLinks(h, base) {
+  const out = new Set(); for (const m of String(h).matchAll(/href=["']([^"'#]+)["']/gi)) { try { out.add(new URL(m[1].replace(/&amp;/g, '&'), base).href); } catch {} }
+  return [...out].join('\n');
+}
+async function direct(url) {
+  const r = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json,text/html;q=0.9,*/*;q=0.8' }, redirect: 'follow', signal: AbortSignal.timeout(45000) });
+  const t = await r.text();
+  return { ok: r.ok && !BLOCKED.test(t.slice(0, 4000)), status: r.status, text: t, type: r.headers.get('content-type') || '' };
+}
+async function apify(url, format, wait) {
+  if (!TOKEN) throw new Error('the site blocks direct requests and APIFY_TOKEN is not set');
+  const q = new URLSearchParams({ url, formats: format, unwrap: 'true' }); if (wait) q.set('wait', String(wait));
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const r = await fetch(ENDPOINT + '?' + q, { headers: { Authorization: 'Bearer ' + TOKEN }, signal: AbortSignal.timeout(150000) });
+    if (r.ok) { stats.apify++; return await r.text(); }
+    if (attempt === 2 || r.status < 500) throw new Error(`Apify answered HTTP ${r.status}: ${(await r.text()).slice(0, 160)}`);
+    await new Promise((res) => setTimeout(res, 3000));
+  }
+}
+// format: 'text' (JSON, plain text, or HTML turned into text), 'html', 'links', 'markdown' (always Apify), 'pdf' (always Apify, as markdown)
+export async function fetchPage(url, format = 'text', wait) {
+  if (format === 'markdown' || format === 'pdf' || wait) return apify(url, format === 'pdf' ? 'markdown' : format, wait);
+  let d = null; try { d = await direct(url); } catch {}
+  if (d && d.ok) {
+    stats.direct++;
+    const isHtml = /html/i.test(d.type) || /^\s*<!doctype html|^\s*<html/i.test(d.text);
+    if (format === 'links') return isHtml ? htmlLinks(d.text, url) : d.text;
+    if (format === 'text' && isHtml) return htmlToText(d.text);
+    return d.text;
+  }
+  if (d && (d.status === 404 || d.status === 410)) throw new Error('HTTP ' + d.status);
+  return apify(url, format === 'text' ? 'text' : format, wait);
+}
+export async function fetchRobots(origin) {
+  try { const d = await direct(origin + '/robots.txt'); if (d.ok && !/<html/i.test(d.text.slice(0, 500))) return d.text; if (d.status === 404) return ''; } catch {}
+  try { return await apify(origin + '/robots.txt', 'text'); } catch { return ''; }
+}

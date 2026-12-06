@@ -5,6 +5,7 @@
 // Offers past their end date are dropped. Runs in .github/workflows/refresh.yml; needs APIFY_TOKEN for step 1.
 import fs from 'node:fs';
 import { parseHabibMetro, robotsRules, robotsAllows } from './parsers.mjs';
+import { fetchPage, fetchRobots } from './fetch-pk.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const OUT = new URL('card-offers.json', ROOT);
@@ -34,12 +35,7 @@ const HM_PAGES = [
 // Venue type from its name (restaurants are by far the most common card discount in Pakistan).
 const kindOf = (n) => (/salon|spa\b|beauty|parlou?r/i.test(n) ? 'salon' : /gym|fitness/i.test(n) ? 'gym' : /clinic|hospital|dental|lab\b/i.test(n) ? 'clinic' : /optic|eyewear/i.test(n) ? 'optical' : /hotel|resort/i.test(n) ? 'hotel' : /cinema|cinepax|nueplex|fun|play/i.test(n) ? 'fun' : /mart|store|outlet|fashion|apparel|shoes/i.test(n) ? 'shop' : 'food');
 
-async function fetchText(url) {
-  const q = new URLSearchParams({ url, formats: 'text', unwrap: 'true' });
-  const r = await fetch(ENDPOINT + '?' + q, { headers: { Authorization: 'Bearer ' + TOKEN }, signal: AbortSignal.timeout(120000) });
-  if (!r.ok) throw new Error('HTTP ' + r.status);
-  return r.text();
-}
+const fetchText = (url) => fetchPage(url, 'text');
 
 const prev = (() => { try { return JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch { return { stores: {}, flyers: {}, offers: {} }; } })();
 const J = { note: "Bank card discounts read from each bank's own offer pages. Pay with that bank's card; the bank's terms apply.", banks: {}, stores: {}, flyers: {}, offers: {} };
@@ -57,8 +53,8 @@ const add = (bankId, venue, city, o) => {
 
 // 1. HabibMetro, read live
 const runs = [];
-if (TOKEN) {
-  const robots = robotsRules(await fetchText('https://www.habibmetro.com/robots.txt').catch(() => ''));
+{
+  const robots = robotsRules(await fetchRobots('https://www.habibmetro.com'));
   for (const [city, url] of HM_PAGES) {
     try {
       if (!robotsAllows(robots, new URL(url).pathname)) throw new Error('robots.txt does not allow this page');
@@ -79,7 +75,7 @@ if (TOKEN) {
       for (const [k, o] of Object.entries(prev.offers || {})) if (o.bank === 'habibmetro' && (o.emirates || [])[0] === city.split('|')[0] && o.end >= T) { add('habibmetro', prev.stores[o.storeId]?.name || o.storeId, city, o); }
     }
   }
-} else runs.push('… APIFY_TOKEN not set: HabibMetro pages skipped, last offers kept');
+}
 
 // 2. Hand-maintained rows: bank<TAB>venue<TAB>city (or All)<TAB>discount %<TAB>cap (Rs)<TAB>conditions<TAB>valid until (YYYY-MM-DD)<TAB>source URL
 const tsv = new URL('card-offers-manual.tsv', import.meta.url);

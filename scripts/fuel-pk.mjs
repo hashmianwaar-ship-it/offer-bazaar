@@ -3,6 +3,7 @@
 // page lists the newest first, so the first few PDFs are read through Apify Web Fetch (which turns a PDF into text) and the
 // newest fuel release wins. If none can be read, fuel.json is left as it is and the page shows the last prices with their date.
 import fs from 'node:fs';
+import { fetchPage } from './fetch-pk.mjs';
 const FILE = new URL('../fuel.json', import.meta.url);
 const TOKEN = process.env.APIFY_TOKEN;
 const ENDPOINT = process.env.APIFY_FETCH_URL || 'https://apify--web-fetch.apify.actor/';
@@ -18,16 +19,11 @@ export function parseRelease(txt) {
   const r = { date: `20${d[3]}-${String(MON[d[2].toUpperCase()]).padStart(2, '0')}-${d[1].padStart(2, '0')}`, prev: { petrol: n(p[1]), hsd: n(h[1]) }, prices: { petrol: n(p[2]), hsd: n(h[2]) } };
   return r.prices.petrol > 100 && r.prices.petrol < 1000 && r.prices.hsd > 100 && r.prices.hsd < 1000 ? r : null; // sanity check
 }
-async function get(url, format) {
-  const q = new URLSearchParams({ url, formats: format, unwrap: 'true' });
-  const r = await fetch(ENDPOINT + '?' + q, { headers: { Authorization: 'Bearer ' + TOKEN }, signal: AbortSignal.timeout(120000) });
-  if (!r.ok) throw new Error('HTTP ' + r.status); return r.text();
-}
+const get = (url, format) => fetchPage(url, format === 'markdown' ? 'pdf' : format);
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  if (!TOKEN) { console.log('APIFY_TOKEN not set; fuel.json unchanged'); process.exit(0); }
   const F = JSON.parse(fs.readFileSync(FILE, 'utf8'));
-  const links = [...new Set((await get(LIST, 'links')).split('\n').map((x) => x.trim()).filter((x) => /ogra\.org\.pk\/download\/\d+\?lang=en$/.test(x)))].slice(0, 4);
+  const links = [...new Set((await get(LIST, 'links')).split('\n').map((x) => x.trim()).filter((x) => /ogra\.org\.pk\/download\/\d+\?lang=en$/.test(x)))].slice(0, 3);
   let best = null, url = '';
   for (const l of links) { try { const r = parseRelease(await get(l, 'markdown')); if (r && (!best || r.date > best.date)) { best = r; url = l; } } catch {} }
   if (!best) { console.log('✗ no fuel price release found in the newest OGRA press releases; fuel.json unchanged'); process.exit(0); }

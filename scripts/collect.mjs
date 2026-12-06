@@ -1,12 +1,13 @@
 // Daily offer refresh for the public site. Runs in GitHub Actions (see .github/workflows/refresh.yml).
-// Reads each store page listed in data.json "sources" through Apify Web Fetch, keeps only products the
+// Reads each store page listed in data.json "sources" (directly, or through Apify Web Fetch when a site needs it), keeps only products the
 // store shows at a reduced price, records price drops, ends offers the store no longer lists, and writes
 // data.json back. Needs the APIFY_TOKEN secret. Respects each site's robots.txt.
 import fs from 'node:fs';
 import { robotsRules, robotsAllows, PARSERS, parserFor, catFor, unitOf, brandOf, hashId } from './parsers.mjs';
+import { fetchPage, fetchRobots, stats } from './fetch-pk.mjs';
 
 const TOKEN = process.env.APIFY_TOKEN;
-if (!TOKEN) { console.error('APIFY_TOKEN is not set. Add it under Settings → Secrets and variables → Actions.'); process.exit(1); }
+if (!TOKEN) console.log('APIFY_TOKEN is not set: only sites that allow direct requests will be read.');
 const FILE = new URL('../data.json', import.meta.url);
 const D = JSON.parse(fs.readFileSync(FILE, 'utf8'));
 const pad = (n) => String(n).padStart(2, '0');
@@ -16,20 +17,10 @@ const T = dstr(new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.ge
 const addDays = (s, n) => { const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const ENDPOINT = process.env.APIFY_FETCH_URL || 'https://apify--web-fetch.apify.actor/';
 
-async function fetchPage(url, format, wait) {
-  const q = new URLSearchParams({ url, formats: format, unwrap: 'true' });
-  if (wait) q.set('wait', String(wait)); // render in a browser for pages that load products with scripts
-  for (let attempt = 1; attempt <= 2; attempt++) {
-    const r = await fetch(ENDPOINT + '?' + q, { headers: { Authorization: 'Bearer ' + TOKEN }, signal: AbortSignal.timeout(150000) });
-    if (r.ok) return await r.text();
-    if (attempt === 2 || r.status < 500) throw new Error(`Apify answered HTTP ${r.status}: ${(await r.text()).slice(0, 200)}`);
-    await new Promise((res) => setTimeout(res, 3000));
-  }
-}
 const robots = {};
 async function allowed(url) {
   const u = new URL(url);
-  if (!(u.host in robots)) { try { robots[u.host] = robotsRules(await fetchPage(u.origin + '/robots.txt', 'text')); } catch { robots[u.host] = []; } }
+  if (!(u.host in robots)) { robots[u.host] = robotsRules(await fetchRobots(u.origin)); }
   return robotsAllows(robots[u.host], u.pathname + u.search);
 }
 
@@ -93,5 +84,5 @@ for (const [k, v] of Object.entries(PR.items)) if (!v.seen || v.seen < addDays(T
 PR.updated = T; fs.writeFileSync(PFILE, JSON.stringify(PR));
 D.meta = { updated: ok ? T : (D.meta?.updated || T), ranAt: new Date().toISOString(), runs: results };
 fs.writeFileSync(FILE, JSON.stringify(D, null, 1));
-console.log(`${ok} of ${results.length} sources refreshed.`);
+console.log(`${ok} of ${results.length} sources refreshed (${stats.direct} pages read directly, ${stats.apify} through Apify).`);
 if (!ok) process.exit(1);

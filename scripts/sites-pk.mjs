@@ -8,6 +8,7 @@
 // Social sites themselves are never fetched: their terms do not allow automated collection. Needs APIFY_TOKEN.
 import fs from 'node:fs';
 import { robotsRules, robotsAllows } from './parsers.mjs';
+import { fetchPage, fetchRobots, stats } from './fetch-pk.mjs';
 const ROOT = new URL('../', import.meta.url), FILE = new URL('data.json', ROOT);
 const D = JSON.parse(fs.readFileSync(FILE, 'utf8'));
 const TOKEN = process.env.APIFY_TOKEN, ENDPOINT = process.env.APIFY_FETCH_URL || 'https://apify--web-fetch.apify.actor/';
@@ -41,20 +42,15 @@ for (const [k, xs] of groups) {
 console.log(`${groups.size} local stores from OpenStreetMap (${addedLocal} new).`);
 
 // 2 + 3. website checks
-async function get(url, format) {
-  const q = new URLSearchParams({ url, formats: format, unwrap: 'true' });
-  const r = await fetch(ENDPOINT + '?' + q, { headers: { Authorization: 'Bearer ' + TOKEN }, signal: AbortSignal.timeout(60000) });
-  return { ok: r.ok, status: r.status, text: r.ok ? await r.text() : '' };
-}
+const get = async (url, format) => { try { return { ok: true, text: await fetchPage(url, format) }; } catch { return { ok: false, text: '' }; } };
 const hasSource = new Set(Object.values(D.sources).map((s) => s.storeId));
 const todo = Object.entries(D.stores).filter(([id, s]) => s.online && !s.hidden && s.cat !== 'fuel' && daysSince(s.siteChecked) > 28).slice(0, MAX);
 const log = { shopify: [], woo: [], social: 0, none: 0, fail: 0 };
-if (!TOKEN) console.log('APIFY_TOKEN not set: website checks skipped');
-else await Promise.all(Array.from({ length: 6 }, async () => {
+await Promise.all(Array.from({ length: 6 }, async () => {
   while (todo.length) {
     const [id, s] = todo.shift(); const origin = siteOf(s.online); s.siteChecked = T; if (!origin) continue;
     try {
-      const rb = await get(origin + '/robots.txt', 'text'); const rules = robotsRules(rb.text);
+      const rules = robotsRules(await fetchRobots(origin));
       if (!hasSource.has(id)) {
         if (robotsAllows(rules, '/products.json')) {
           const r = await get(origin + '/products.json?limit=250', 'text');
@@ -86,4 +82,4 @@ else await Promise.all(Array.from({ length: 6 }, async () => {
   }
 }));
 fs.writeFileSync(FILE, JSON.stringify(D, null, 1));
-console.log(`Shopify stores added: ${log.shopify.length}\n  ${log.shopify.join('\n  ')}\nWooCommerce stores added: ${log.woo.length}\n  ${log.woo.join('\n  ')}\nSocial links found: ${log.social}; no online shop: ${log.none}; unreachable: ${log.fail}`);
+console.log(`Shopify stores added: ${log.shopify.length}\n  ${log.shopify.join('\n  ')}\nWooCommerce stores added: ${log.woo.length}\n  ${log.woo.join('\n  ')}\nSocial links found: ${log.social}; no online shop: ${log.none}; unreachable: ${log.fail}; pages read directly ${stats.direct}, through Apify ${stats.apify}`);
