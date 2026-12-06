@@ -98,7 +98,7 @@ def main():
     for sid, s in D['stores'].items():
         site = (s.get('online') or '').strip()
         if sid in pins.get('skip', []) or (not site and sid not in pins.get('logos', {})): continue
-        if sid in old and os.path.exists(old[sid]['file']) and not relogo: continue
+        if sid in old and os.path.exists(old[sid]['file']) and (not relogo or old[sid].get('from') == 'supplied'): continue  # supplied logos are never replaced
         jobs.append((sid, site, pins.get('logos', {}).get(sid)))
     ok = fail = 0
     with cf.ThreadPoolExecutor(12) as ex:

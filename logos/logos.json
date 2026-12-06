@@ -5052,5 +5052,9 @@
  "web-tazaonline-com": {
   "file": "logos/web-tazaonline-com.png",
   "from": "site icon"
+ },
+ "b-xaviyastudios-com": {
+  "file": "logos/b-xaviyastudios-com.png",
+  "from": "supplied"
  }
 }
