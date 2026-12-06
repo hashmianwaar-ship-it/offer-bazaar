@@ -61,7 +61,7 @@
      "id": "n1550525532",
      "name": "Hyperstar",
      "emirate": "Lahore",
-     "address": "\u0645\u0627\u0644 \u0631\u0648\u0688",
+     "address": "مال روڈ",
      "hours": "",
      "phone": "",
      "lat": 31.53492,
@@ -893,7 +893,7 @@
      "id": "n12281425790",
      "name": "Chase up",
      "emirate": "Karachi",
-     "address": "Shop#ug 61 upperground, dolmen mall, \u30bf\u30ea\u30af\u30fb\u30ed\u30fc\u30c9 Delhi Society Delhi CHS P.E.C.H.S.",
+     "address": "Shop#ug 61 upperground, dolmen mall, タリク・ロード Delhi Society Delhi CHS P.E.C.H.S.",
      "hours": "",
      "phone": "",
      "lat": 24.87714,
@@ -1138,14 +1138,14 @@
      "lng": 66.98286,
      "osm": "node/1866256791",
      "services": [
-      "Caf\u00e9",
+      "Café",
       "Food",
       "Oil change"
      ],
      "shops": [
       "Al-Madina Food Centre",
-      "Zam Zam Hotel - \u0632\u0645 \u0632\u0645 \u06c1\u0648\u0679\u0644",
-      "\u0646\u06cc\u0648 \u06a9\u0648\u0626\u0679\u06c1 \u062f\u0631\u0648\u06cc\u0634 \u06be\u0648\u0679\u0644"
+      "Zam Zam Hotel - زم زم ہوٹل",
+      "نیو کوئٹہ درویش ھوٹل"
      ],
      "h24": false
     },
@@ -1244,7 +1244,7 @@
      "osm": "node/4315378127",
      "services": [
       "ATM",
-      "Caf\u00e9",
+      "Café",
       "Car wash",
       "Oil change",
       "Tyres"
@@ -1388,7 +1388,7 @@
       "Pharmacy"
      ],
      "shops": [
-      "\u0645\u06a9\u0688\u0648\u0646\u0644\u0688\u0632",
+      "مکڈونلڈز",
       "McDonald's"
      ],
      "h24": false
@@ -1566,7 +1566,7 @@
      "lng": 67.08094,
      "osm": "node/4762593151",
      "services": [
-      "Caf\u00e9"
+      "Café"
      ],
      "shops": [
       "Cafe Congenial Smoke"
@@ -1577,7 +1577,7 @@
      "id": "n4763918646",
      "name": "Super Service Station PSO",
      "emirate": "Karachi",
-     "address": "\u0631\u0627\u0634\u062f \u0645\u0646\u06c1\u0627\u0633 \u0631\u0648\u0688",
+     "address": "راشد منہاس روڈ",
      "hours": "",
      "phone": "",
      "lat": 24.93858,
@@ -1796,7 +1796,7 @@
       "Food"
      ],
      "shops": [
-      "Cafe Al Sadat Hotel\u06a9\u06cc\u0641\u06d2 \u0627\u0644\u0633\u0627\u062f\u0627\u062a \u06be\u0648\u0679\u0644"
+      "Cafe Al Sadat Hotelکیفے السادات ھوٹل"
      ],
      "h24": false
     },
@@ -1839,7 +1839,7 @@
      "lng": 66.95918,
      "osm": "node/5091373120",
      "services": [
-      "Caf\u00e9"
+      "Café"
      ],
      "shops": [
       "Cafe Naveed"
@@ -2006,7 +2006,7 @@
       "Food"
      ],
      "shops": [
-      "\u0639\u0627\u0644\u0645\u06af\u06cc\u0631 \u06c1\u0648\u0679\u0644",
+      "عالمگیر ہوٹل",
       "Quetta Alamgir Hotel | Soldier Bazzar Branch"
      ],
      "h24": false
@@ -2282,7 +2282,7 @@
       "Food"
      ],
      "shops": [
-      "\u0688\u0646\u06a9\u0646 \u0688\u0648\u0646\u0679\u0633",
+      "ڈنکن ڈونٹس",
       "Meri Kong",
       "CHOWTEA"
      ],
@@ -2545,7 +2545,7 @@
      "shops": [
       "Al Bilal",
       "Data Biryani & Burger Shop",
-      "Pyala Hotel (\u067e\u06cc\u0627\u0644\u06c1 \u06c1\u0648\u0679\u0644)",
+      "Pyala Hotel (پیالہ ہوٹل)",
       "Al-Hamd Tahir Chicken Biryani",
       "Al Bilal Restaurant"
      ],
@@ -2775,7 +2775,7 @@
      "lng": 67.07006,
      "osm": "way/795892046",
      "services": [
-      "Caf\u00e9",
+      "Café",
       "Car wash",
       "Oil change"
      ],
@@ -2888,7 +2888,7 @@
       "Pharmacy"
      ],
      "shops": [
-      "\u0645\u06a9\u0688\u0648\u0646\u0644\u0688\u0632",
+      "مکڈونلڈز",
       "McDonald's"
      ],
      "h24": false
@@ -2985,7 +2985,7 @@
      "lng": 66.95917,
      "osm": "way/1285852184",
      "services": [
-      "Caf\u00e9"
+      "Café"
      ],
      "shops": [
       "Cafe Naveed"
@@ -4084,7 +4084,7 @@
      "id": "n5517977151",
      "name": "Pakistan State Oil",
      "emirate": "Lahore",
-     "address": "\u0631\u0627\u0626\u06d2 \u0648\u0646\u0688 \u0631\u0648\u0688",
+     "address": "رائے ونڈ روڈ",
      "hours": "24/7",
      "phone": "",
      "lat": 31.36259,
@@ -4732,7 +4732,7 @@
      "id": "n8408057917",
      "name": "Pakistan State Oil",
      "emirate": "Islamabad",
-     "address": "\u06af\u0631\u06cc\u0646\u0688 \u0679\u0631\u0646\u06a9 \u0631\u0648\u0688",
+     "address": "گرینڈ ٹرنک روڈ",
      "hours": "",
      "phone": "",
      "lat": 33.63376,
@@ -4779,7 +4779,7 @@
      "id": "n14373686375",
      "name": "Pakistan State Oil",
      "emirate": "Islamabad",
-     "address": "\u06af\u0631\u06cc\u0646\u0688 \u0679\u0631\u0646\u06a9 \u0631\u0648\u0688",
+     "address": "گرینڈ ٹرنک روڈ",
      "hours": "",
      "phone": "",
      "lat": 33.63408,
@@ -5702,13 +5702,13 @@
      "lng": 67.0778,
      "osm": "node/933110127",
      "services": [
-      "Caf\u00e9",
+      "Café",
       "Car wash",
       "Convenience store",
       "Food"
      ],
      "shops": [
-      "\u0688\u0646\u06a9\u0646 \u0688\u0648\u0646\u0679\u0633",
+      "ڈنکن ڈونٹس",
       "Mirchilli",
       "Chai Chatt",
       "Chop Chop Wok",
@@ -5720,7 +5720,7 @@
      "id": "n974482678",
      "name": "Shell",
      "emirate": "Karachi",
-     "address": "\u0631\u0627\u0634\u062f \u0645\u0646\u06c1\u0627\u0633 \u0631\u0648\u0688",
+     "address": "راشد منہاس روڈ",
      "hours": "",
      "phone": "+92 (21) 111-888-222",
      "lat": 24.9007,
@@ -5728,7 +5728,7 @@
      "osm": "node/974482678",
      "services": [
       "ATM",
-      "Caf\u00e9",
+      "Café",
       "Convenience store",
       "Food"
      ],
@@ -5818,7 +5818,7 @@
      "lng": 67.01879,
      "osm": "node/4723968474",
      "services": [
-      "Caf\u00e9",
+      "Café",
       "Car wash"
      ],
      "shops": [
@@ -5944,7 +5944,7 @@
      "osm": "node/4738038632",
      "services": [
       "ATM",
-      "Caf\u00e9",
+      "Café",
       "Food"
      ],
      "shops": [
@@ -6124,8 +6124,8 @@
       "Food"
      ],
      "shops": [
-      "\u0628\u0631\u06af\u0631 \u06a9\u0646\u06af",
-      "\u06a9\u06cc\u0646\u0679\u06a9\u06cc \u0641\u0631\u0627\u0626\u06cc\u0688 \u0686\u06a9\u0646",
+      "برگر کنگ",
+      "کینٹکی فرائیڈ چکن",
       "Quick Bite"
      ],
      "h24": false
@@ -6524,7 +6524,7 @@
      "id": "w1171487329",
      "name": "Shell",
      "emirate": "Karachi",
-     "address": "\u0631\u0627\u0634\u062f \u0645\u0646\u06c1\u0627\u0633 \u0631\u0648\u0688",
+     "address": "راشد منہاس روڈ",
      "hours": "",
      "phone": "",
      "lat": 24.90072,
@@ -6532,7 +6532,7 @@
      "osm": "way/1171487329",
      "services": [
       "ATM",
-      "Caf\u00e9",
+      "Café",
       "Car wash",
       "Convenience store",
       "Food"
@@ -6770,7 +6770,7 @@
      "lng": 67.08223,
      "osm": "way/1480002414",
      "services": [
-      "Caf\u00e9"
+      "Café"
      ],
      "shops": [
       "Cafe Pyala Branch 2"
@@ -6823,7 +6823,7 @@
      "id": "n1921954279",
      "name": "Shell",
      "emirate": "Multan",
-     "address": "\u062a\u063a\u0644\u0642 \u0631\u0648\u0688",
+     "address": "تغلق روڈ",
      "hours": "",
      "phone": "",
      "lat": 30.208,
@@ -7355,7 +7355,7 @@
       "Convenience store"
      ],
      "shops": [
-      "\u0634\u06cc\u0644"
+      "شیل"
      ],
      "h24": false
     },
@@ -7414,7 +7414,7 @@
      "lng": 74.39297,
      "osm": "way/544734601",
      "services": [
-      "Caf\u00e9"
+      "Café"
      ],
      "shops": [
       "Books and Brew Cafe"
@@ -7488,7 +7488,7 @@
      "lng": 73.07854,
      "osm": "node/254624357",
      "services": [
-      "Caf\u00e9"
+      "Café"
      ],
      "shops": [
       "The Coffee Bean & Tea Leaf"
@@ -7616,7 +7616,7 @@
      "lng": 73.07265,
      "osm": "node/12772052476",
      "services": [
-      "Caf\u00e9"
+      "Café"
      ],
      "shops": [
       "Am Pm Cafe"
@@ -7627,7 +7627,7 @@
      "id": "w242789985",
      "name": "Shell",
      "emirate": "Islamabad",
-     "address": "\u06af\u0631\u06cc\u0646\u0688 \u0679\u0631\u0646\u06a9 \u0631\u0648\u0688",
+     "address": "گرینڈ ٹرنک روڈ",
      "hours": "",
      "phone": "",
      "lat": 33.63164,
@@ -8080,7 +8080,7 @@
      "lng": 68.34098,
      "osm": "node/4828714176",
      "services": [
-      "Caf\u00e9",
+      "Café",
       "Car wash"
      ],
      "shops": [
@@ -8102,8 +8102,8 @@
       "Food"
      ],
      "shops": [
-      "\u0628\u0631\u06af\u0631 \u06a9\u0646\u06af",
-      "\u067e\u06cc\u0632\u0627 \u06c1\u0679"
+      "برگر کنگ",
+      "پیزا ہٹ"
      ],
      "h24": false
     },
@@ -8308,7 +8308,7 @@
       "Oil change"
      ],
      "shops": [
-      "\u0645\u06a9\u0688\u0648\u0646\u0644\u0688\u0632"
+      "مکڈونلڈز"
      ],
      "h24": false
     },
@@ -8532,7 +8532,7 @@
      "lng": 67.06751,
      "osm": "node/4762614044",
      "services": [
-      "Caf\u00e9",
+      "Café",
       "Car wash",
       "Food",
       "Oil change",
@@ -8673,7 +8673,7 @@
      "lng": 67.01815,
      "osm": "node/4792035042",
      "services": [
-      "Caf\u00e9",
+      "Café",
       "Oil change"
      ],
      "shops": [
@@ -8692,7 +8692,7 @@
      "lng": 67.04829,
      "osm": "node/4801932707",
      "services": [
-      "Caf\u00e9",
+      "Café",
       "Car wash"
      ],
      "shops": [
@@ -9032,7 +9032,7 @@
      "lng": 67.04834,
      "osm": "node/12169936253",
      "services": [
-      "Caf\u00e9",
+      "Café",
       "Car wash"
      ],
      "shops": [
@@ -9077,7 +9077,7 @@
      "id": "n12211144364",
      "name": "Babar Filling Station- Total Petrol Station",
      "emirate": "Karachi",
-     "address": "Plor No.E\u060c VXXX+X6J\u060c 35/A Estate Ave, Metroville Sindh Industrial Trading Estate, Karachi, Karachi City, Sindh 75700, Pa",
+     "address": "Plor No.E، VXXX+X6J، 35/A Estate Ave, Metroville Sindh Industrial Trading Estate, Karachi, Karachi City, Sindh 75700, Pa",
      "hours": "",
      "phone": "02132571185",
      "lat": 24.89984,
@@ -9152,7 +9152,7 @@
      "id": "w435025310",
      "name": "Parco Petrol Pump",
      "emirate": "Karachi",
-     "address": "\u0639\u0628\u062f \u0627\u0644\u0633\u062a\u0627\u0631 \u0627\u06cc\u062f\u06be\u06cc \u0631\u0648\u0688",
+     "address": "عبد الستار ایدھی روڈ",
      "hours": "",
      "phone": "",
      "lat": 24.76949,
@@ -9688,7 +9688,7 @@
       "Food"
      ],
      "shops": [
-      "\u067e\u06cc\u0632\u0627 \u06c1\u0679"
+      "پیزا ہٹ"
      ],
      "h24": false
     },
@@ -10014,13 +10014,13 @@
      "lng": 74.35048,
      "osm": "node/7276489474",
      "services": [
-      "Caf\u00e9",
+      "Café",
       "Food"
      ],
      "shops": [
       "Vouge Towers",
       "Burger Hub",
-      "\u0688\u0648\u0645\u06cc\u0646\u0648\u0632",
+      "ڈومینوز",
       "Freddys Cafe",
       "OPTP"
      ],
@@ -10147,7 +10147,7 @@
       "Food"
      ],
      "shops": [
-      "\u067e\u06cc\u0632\u0627 \u06c1\u0679"
+      "پیزا ہٹ"
      ],
      "h24": true
     },
@@ -10220,14 +10220,14 @@
      "lng": 74.35055,
      "osm": "way/795537063",
      "services": [
-      "Caf\u00e9",
+      "Café",
       "Food"
      ],
      "shops": [
-      "\u0688\u0648\u0645\u06cc\u0646\u0648\u0632",
+      "ڈومینوز",
       "Freddys Cafe",
       "OPTP",
-      "\u06c1\u0627\u0631\u0688\u06cc\u0632",
+      "ہارڈیز",
       "Patakha Express"
      ],
      "h24": false
@@ -10982,10 +10982,10 @@
      "lng": 67.00059,
      "osm": "node/12211088051",
      "services": [
-      "Caf\u00e9"
+      "Café"
      ],
      "shops": [
-      "\u06a9\u06cc\u0641\u06d2 \u067e\u06cc\u0627\u0644\u06c1 \u0631\u06cc\u0633\u0679\u0648\u0631\u0646\u0679"
+      "کیفے پیالہ ریسٹورنٹ"
      ],
      "h24": false
     },
@@ -11068,7 +11068,7 @@
      "id": "w1381587699",
      "name": "Attock Petrol Pump",
      "emirate": "Karachi",
-     "address": "\u062d\u0628 \u0686\u0648\u06a9\u06cc \u0631\u0648\u0688",
+     "address": "حب چوکی روڈ",
      "hours": "",
      "phone": "",
      "lat": 24.95813,
@@ -11366,7 +11366,7 @@
      "id": "w242789983",
      "name": "Attock Filling Station",
      "emirate": "Islamabad",
-     "address": "\u06af\u0631\u06cc\u0646\u0688 \u0679\u0631\u0646\u06a9 \u0631\u0648\u0688",
+     "address": "گرینڈ ٹرنک روڈ",
      "hours": "",
      "phone": "",
      "lat": 33.63297,
@@ -13360,7 +13360,7 @@
    }
   },
   "local-asr-e-sheereen": {
-   "name": "Asr E Sheereen \u0639\u0635\u0631 \u0634\u06cc\u0631\u06cc\u06ba",
+   "name": "Asr E Sheereen عصر شیریں",
    "cat": "groc",
    "type": "super",
    "emirates": [
@@ -13373,7 +13373,7 @@
    "branches": [
     {
      "id": "osm-node-12168629422",
-     "name": "Asr E Sheereen \u0639\u0635\u0631 \u0634\u06cc\u0631\u06cc\u06ba",
+     "name": "Asr E Sheereen عصر شیریں",
      "emirate": "Karachi",
      "address": "Shop 1 and 2 Plot C2 Rizvia Society, Golimar Chowrangi, Karachi, Karachi City, Sindh 74600, Pakistan",
      "hours": "",
@@ -13462,7 +13462,7 @@
      "id": "osm-node-12246255187",
      "name": "Elate Pharma",
      "emirate": "Karachi",
-     "address": "Plot No. H\u060c 165 a M-9\u060c Phase II Sindh Industrial Trading Estate, Karachi, Karachi City, Sindh, Pakistan",
+     "address": "Plot No. H، 165 a M-9، Phase II Sindh Industrial Trading Estate, Karachi, Karachi City, Sindh, Pakistan",
      "hours": "",
      "phone": "03003633123",
      "lat": 24.88827,
@@ -13641,7 +13641,7 @@
      "id": "osm-node-13355412278",
      "name": "Pie in the Sky - Shell Askari IV",
      "emirate": "Karachi",
-     "address": "\u0631\u0627\u0634\u062f \u0645\u0646\u06c1\u0627\u0633 \u0631\u0648\u0688",
+     "address": "راشد منہاس روڈ",
      "hours": "Mo-Su 10:30-23:00",
      "phone": "",
      "lat": 24.90051,
@@ -18288,7 +18288,7 @@
   "aw3cime": {
    "flyerId": "crfpk-fpak1660000",
    "storeId": "carrefour-pk",
-   "title": "Tomato ( \u0679\u0645\u0627\u0679\u0631 )",
+   "title": "Tomato ( ٹماٹر )",
    "refurb": false,
    "brand": "Tomato",
    "cat": "fresh",
@@ -18317,7 +18317,7 @@
   "a8mbjul": {
    "flyerId": "crfpk-fpak1660000",
    "storeId": "carrefour-pk",
-   "title": "Onion ( \u067e\u06cc\u0627\u0632 )",
+   "title": "Onion ( پیاز )",
    "refurb": false,
    "brand": "Onion",
    "cat": "fresh",
@@ -18346,7 +18346,7 @@
   "a1whnp9c": {
    "flyerId": "crfpk-fpak1660000",
    "storeId": "carrefour-pk",
-   "title": "Potato ( \u0622\u0644\u0648 )",
+   "title": "Potato ( آلو )",
    "refurb": false,
    "brand": "Potato",
    "cat": "fresh",
@@ -38458,9 +38458,9 @@
   "ashh1gz": {
    "flyerId": "shop-beechtree",
    "storeId": "beechtree",
-   "title": "GIRLS\u2019 BUTTERFLY EMBROIDERED 2-PIECE SET",
+   "title": "GIRLS’ BUTTERFLY EMBROIDERED 2-PIECE SET",
    "refurb": false,
-   "brand": "GIRLS\u2019",
+   "brand": "GIRLS’",
    "cat": "fash",
    "was": 3999,
    "now": 2799.3,
@@ -70599,7 +70599,7 @@
   "a1nq7l85": {
    "flyerId": "shop-diners",
    "storeId": "diners",
-   "title": "Black Puffer Jacket \u2013 Removable Hood",
+   "title": "Black Puffer Jacket – Removable Hood",
    "refurb": false,
    "brand": "Black",
    "cat": "fash",
@@ -70634,7 +70634,7 @@
   "a1iu32aa": {
    "flyerId": "shop-diners",
    "storeId": "diners",
-   "title": "Fawn Puffer Jacket \u2013 Removable Hood",
+   "title": "Fawn Puffer Jacket – Removable Hood",
    "refurb": false,
    "brand": "Fawn",
    "cat": "fash",
@@ -70669,7 +70669,7 @@
   "agwnj2m": {
    "flyerId": "shop-diners",
    "storeId": "diners",
-   "title": "Navy Blue Puffer Jacket \u2013 Removable Hood",
+   "title": "Navy Blue Puffer Jacket – Removable Hood",
    "refurb": false,
    "brand": "Navy",
    "cat": "fash",
@@ -71019,7 +71019,7 @@
   "a6g9g1": {
    "flyerId": "shop-diners",
    "storeId": "diners",
-   "title": "Cream Zip-Up Tracksuit Set \u2013 Cotton Blend Hoodie",
+   "title": "Cream Zip-Up Tracksuit Set – Cotton Blend Hoodie",
    "refurb": false,
    "brand": "Cream",
    "cat": "fash",
@@ -71054,7 +71054,7 @@
   "au0kwcl": {
    "flyerId": "shop-diners",
    "storeId": "diners",
-   "title": "Navy Zip-Up Tracksuit Set \u2013 Cotton Blend Hoodie",
+   "title": "Navy Zip-Up Tracksuit Set – Cotton Blend Hoodie",
    "refurb": false,
    "brand": "Navy",
    "cat": "fash",
@@ -71089,7 +71089,7 @@
   "a861ctz": {
    "flyerId": "shop-diners",
    "storeId": "diners",
-   "title": "Black Collared Zip-Up Tracksuit Set \u2013 Cotton Blend",
+   "title": "Black Collared Zip-Up Tracksuit Set – Cotton Blend",
    "refurb": false,
    "brand": "Black",
    "cat": "fash",
@@ -71124,7 +71124,7 @@
   "ar2l1t4": {
    "flyerId": "shop-diners",
    "storeId": "diners",
-   "title": "Light Grey Collared Zip-Up Tracksuit Set \u2013 Cotton Blend",
+   "title": "Light Grey Collared Zip-Up Tracksuit Set – Cotton Blend",
    "refurb": false,
    "brand": "Light",
    "cat": "fash",
@@ -71159,7 +71159,7 @@
   "a1683n3c": {
    "flyerId": "shop-diners",
    "storeId": "diners",
-   "title": "Navy Collared Zip-Up Tracksuit Set \u2013 Cotton Blend Jacket",
+   "title": "Navy Collared Zip-Up Tracksuit Set – Cotton Blend Jacket",
    "refurb": false,
    "brand": "Navy",
    "cat": "fash",
@@ -71509,7 +71509,7 @@
   "a15m0fdc": {
    "flyerId": "shop-diners",
    "storeId": "diners",
-   "title": "Brown Collared Zip-Up Tracksuit Set \u2013 Cotton Blend",
+   "title": "Brown Collared Zip-Up Tracksuit Set – Cotton Blend",
    "refurb": false,
    "brand": "Brown",
    "cat": "fash",
@@ -71544,7 +71544,7 @@
   "a7avg5k": {
    "flyerId": "shop-diners",
    "storeId": "diners",
-   "title": "Black Zip-Up Tracksuit Set \u2013 Cotton Blend Hoodie",
+   "title": "Black Zip-Up Tracksuit Set – Cotton Blend Hoodie",
    "refurb": false,
    "brand": "Black",
    "cat": "fash",
@@ -71754,7 +71754,7 @@
   "a1ldrwau": {
    "flyerId": "shop-diners",
    "storeId": "diners",
-   "title": "Black Full-Zip Tracksuit Set \u2013 Stand-Collar",
+   "title": "Black Full-Zip Tracksuit Set – Stand-Collar",
    "refurb": false,
    "brand": "Black",
    "cat": "fash",
@@ -71789,7 +71789,7 @@
   "a15hw93r": {
    "flyerId": "shop-diners",
    "storeId": "diners",
-   "title": "Light Grey Full-Zip Tracksuit Set \u2013 Stand-Collar",
+   "title": "Light Grey Full-Zip Tracksuit Set – Stand-Collar",
    "refurb": false,
    "brand": "Light",
    "cat": "fash",
@@ -71824,7 +71824,7 @@
   "a1elxuq3": {
    "flyerId": "shop-diners",
    "storeId": "diners",
-   "title": "Navy Full-Zip Tracksuit Set \u2013 Stand-Collar",
+   "title": "Navy Full-Zip Tracksuit Set – Stand-Collar",
    "refurb": false,
    "brand": "Navy",
    "cat": "fash",
@@ -88310,9 +88310,9 @@
   "a19fdwl8": {
    "flyerId": "shop-diners-p2",
    "storeId": "diners",
-   "title": "Men\u2019s Light-Blue Micro-Check Blazer Smart Casual",
+   "title": "Men’s Light-Blue Micro-Check Blazer Smart Casual",
    "refurb": false,
-   "brand": "Men\u2019s",
+   "brand": "Men’s",
    "cat": "fash",
    "was": 24990,
    "now": 19992,
@@ -88345,9 +88345,9 @@
   "ae8cb3j": {
    "flyerId": "shop-diners-p2",
    "storeId": "diners",
-   "title": "Men\u2019s Coffee Micro-Check Blazer Smart Casual",
+   "title": "Men’s Coffee Micro-Check Blazer Smart Casual",
    "refurb": false,
-   "brand": "Men\u2019s",
+   "brand": "Men’s",
    "cat": "fash",
    "was": 24990,
    "now": 19992,
@@ -88380,9 +88380,9 @@
   "awm1087": {
    "flyerId": "shop-diners-p2",
    "storeId": "diners",
-   "title": "Men\u2019s Blue Micro-Check Blazer Smart Casual",
+   "title": "Men’s Blue Micro-Check Blazer Smart Casual",
    "refurb": false,
-   "brand": "Men\u2019s",
+   "brand": "Men’s",
    "cat": "fash",
    "was": 24990,
    "now": 19992,
@@ -134868,9 +134868,9 @@
   "a12rb2sj": {
    "flyerId": "shop-ndure",
    "storeId": "ndure",
-   "title": "Men\u2019s Dress Loafers",
+   "title": "Men’s Dress Loafers",
    "refurb": false,
-   "brand": "Men\u2019s",
+   "brand": "Men’s",
    "cat": "fash",
    "was": 6999,
    "now": 5599,
@@ -134938,9 +134938,9 @@
   "amvi3lz": {
    "flyerId": "shop-ndure",
    "storeId": "ndure",
-   "title": "Women\u2019s Engineered Knit Slip-On Sneakers",
+   "title": "Women’s Engineered Knit Slip-On Sneakers",
    "refurb": false,
-   "brand": "Women\u2019s",
+   "brand": "Women’s",
    "cat": "fash",
    "was": 5499,
    "now": 3849,
@@ -134973,9 +134973,9 @@
   "a1re1aq2": {
    "flyerId": "shop-ndure",
    "storeId": "ndure",
-   "title": "Women\u2019s Engineered Knit Slip-On Sneakers",
+   "title": "Women’s Engineered Knit Slip-On Sneakers",
    "refurb": false,
-   "brand": "Women\u2019s",
+   "brand": "Women’s",
    "cat": "fash",
    "was": 5499,
    "now": 3849,
@@ -135113,9 +135113,9 @@
   "asxowbx": {
    "flyerId": "shop-ndure",
    "storeId": "ndure",
-   "title": "Men\u2019s Sculpted-Sole Sneakers",
+   "title": "Men’s Sculpted-Sole Sneakers",
    "refurb": false,
-   "brand": "Men\u2019s",
+   "brand": "Men’s",
    "cat": "fash",
    "was": 7999,
    "now": 6399,
@@ -135148,9 +135148,9 @@
   "atmsiab": {
    "flyerId": "shop-ndure",
    "storeId": "ndure",
-   "title": "Men\u2019s Textured Penny Loafers",
+   "title": "Men’s Textured Penny Loafers",
    "refurb": false,
-   "brand": "Men\u2019s",
+   "brand": "Men’s",
    "cat": "fash",
    "was": 6999,
    "now": 5599,
@@ -135533,9 +135533,9 @@
   "am2i2s7": {
    "flyerId": "shop-ndure",
    "storeId": "ndure",
-   "title": "Women\u2019s Buckle Strap Kitten Heels",
+   "title": "Women’s Buckle Strap Kitten Heels",
    "refurb": false,
-   "brand": "Women\u2019s",
+   "brand": "Women’s",
    "cat": "fash",
    "was": 5499,
    "now": 4399,
@@ -135568,9 +135568,9 @@
   "asvs80n": {
    "flyerId": "shop-ndure",
    "storeId": "ndure",
-   "title": "Women\u2019s Buckle Strap Kitten Heels",
+   "title": "Women’s Buckle Strap Kitten Heels",
    "refurb": false,
-   "brand": "Women\u2019s",
+   "brand": "Women’s",
    "cat": "fash",
    "was": 5499,
    "now": 4399,
@@ -135638,9 +135638,9 @@
   "a1pxmo9h": {
    "flyerId": "shop-ndure",
    "storeId": "ndure",
-   "title": "Girls\u2019 Suede Mary Jane Flats",
+   "title": "Girls’ Suede Mary Jane Flats",
    "refurb": false,
-   "brand": "Girls\u2019",
+   "brand": "Girls’",
    "cat": "fash",
    "was": 3799,
    "now": 3039,
@@ -135673,9 +135673,9 @@
   "abeyazc": {
    "flyerId": "shop-ndure",
    "storeId": "ndure",
-   "title": "Men\u2019s Textured Penny Loafers",
+   "title": "Men’s Textured Penny Loafers",
    "refurb": false,
-   "brand": "Men\u2019s",
+   "brand": "Men’s",
    "cat": "fash",
    "was": 6999,
    "now": 5599,
@@ -135743,9 +135743,9 @@
   "a1w9cpga": {
    "flyerId": "shop-ndure",
    "storeId": "ndure",
-   "title": "Men\u2019s Panel-Detail Sneakers",
+   "title": "Men’s Panel-Detail Sneakers",
    "refurb": false,
-   "brand": "Men\u2019s",
+   "brand": "Men’s",
    "cat": "fash",
    "was": 5999,
    "now": 4799,
@@ -135813,9 +135813,9 @@
   "arhoq27": {
    "flyerId": "shop-ndure",
    "storeId": "ndure",
-   "title": "Men\u2019s Panel-Detail Sneakers",
+   "title": "Men’s Panel-Detail Sneakers",
    "refurb": false,
-   "brand": "Men\u2019s",
+   "brand": "Men’s",
    "cat": "fash",
    "was": 5999,
    "now": 4799,
@@ -135918,9 +135918,9 @@
   "a1dbx8vh": {
    "flyerId": "shop-ndure",
    "storeId": "ndure",
-   "title": "Women\u2019s Classic Loafers",
+   "title": "Women’s Classic Loafers",
    "refurb": false,
-   "brand": "Women\u2019s",
+   "brand": "Women’s",
    "cat": "fash",
    "was": 4499,
    "now": 3599,
@@ -143505,7 +143505,7 @@
   "a5nw0ld": {
    "flyerId": "shop-saeedghani",
    "storeId": "saeedghani",
-   "title": "Signature Perfume Offer \u2013 4 For 3",
+   "title": "Signature Perfume Offer – 4 For 3",
    "refurb": false,
    "brand": "Signature",
    "cat": "beau",
@@ -143540,7 +143540,7 @@
   "aiuxfbx": {
    "flyerId": "shop-saeedghani",
    "storeId": "saeedghani",
-   "title": "Bestselling Shampoos Offer \u2013 Bundle of 3",
+   "title": "Bestselling Shampoos Offer – Bundle of 3",
    "refurb": false,
    "brand": "Bestselling",
    "cat": "beau",
@@ -160480,7 +160480,7 @@
   "ayv6sky": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "3PCS Kitchen Towel Set \u2013 Ultra-Soft Hanging Dish Towels (Assorted Colors)",
+   "title": "3PCS Kitchen Towel Set – Ultra-Soft Hanging Dish Towels (Assorted Colors)",
    "refurb": false,
    "brand": "3PCS",
    "cat": "home",
@@ -160515,7 +160515,7 @@
   "a1q4mjnp": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Flower Heat Pad \u2013 Silicone Trivet Mat for Hot Pots & Pans (Assorted Colors)",
+   "title": "Flower Heat Pad – Silicone Trivet Mat for Hot Pots & Pans (Assorted Colors)",
    "refurb": false,
    "brand": "Flower",
    "cat": "elec",
@@ -160550,7 +160550,7 @@
   "a62rkxi": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Brown Geometric Multi Double Bed Sheet 92x98\u201d",
+   "title": "Brown Geometric Multi Double Bed Sheet 92x98”",
    "refurb": false,
    "brand": "Brown",
    "cat": "elec",
@@ -160585,7 +160585,7 @@
   "arcqkrz": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Azure Blue Double Bed Sheet \u2013 96 x 102 Inches | Elegant Patterned Design, Soft Finish & Premium Comfort",
+   "title": "Azure Blue Double Bed Sheet – 96 x 102 Inches | Elegant Patterned Design, Soft Finish & Premium Comfort",
    "refurb": false,
    "brand": "Azure",
    "cat": "elec",
@@ -160620,7 +160620,7 @@
   "aht9ntb": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Azure Blue Double Bed Sheet \u2013 96 x 102 Inches | Elegant Patterned Design, Soft Finish & Premium Comfort",
+   "title": "Azure Blue Double Bed Sheet – 96 x 102 Inches | Elegant Patterned Design, Soft Finish & Premium Comfort",
    "refurb": false,
    "brand": "Azure",
    "cat": "elec",
@@ -160690,7 +160690,7 @@
   "a1if887": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Heritage Bradford Wall Clock 14.5 Inch \u2013 Green Textured Dial with Gold Numerals & Modern Classic Style (Plastic)",
+   "title": "Heritage Bradford Wall Clock 14.5 Inch – Green Textured Dial with Gold Numerals & Modern Classic Style (Plastic)",
    "refurb": false,
    "brand": "Heritage",
    "cat": "elec",
@@ -160725,7 +160725,7 @@
   "a146cla9": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Green Ceramic Bowl \u2013 5 Inch Minimalist Everyday Serving Bowl",
+   "title": "Green Ceramic Bowl – 5 Inch Minimalist Everyday Serving Bowl",
    "refurb": false,
    "brand": "Green",
    "cat": "elec",
@@ -160760,7 +160760,7 @@
   "atiyg84": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Ceramic Flower Cup with Saucer Set \u2013 Elegant White & Black Floral Tea Cup",
+   "title": "Ceramic Flower Cup with Saucer Set – Elegant White & Black Floral Tea Cup",
    "refurb": false,
    "brand": "Ceramic",
    "cat": "bev",
@@ -160795,7 +160795,7 @@
   "a11k7t8u": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Ceramic King & Queen Style Mug C2231 \u2013 White & Black Luxury Coffee Cups with Lid",
+   "title": "Ceramic King & Queen Style Mug C2231 – White & Black Luxury Coffee Cups with Lid",
    "refurb": false,
    "brand": "Ceramic",
    "cat": "bev",
@@ -160865,7 +160865,7 @@
   "a1tymjmz": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "4 Layers PVC Shoe Rack \u2013 Space-Saving Multi-Tier Shoe Organizer",
+   "title": "4 Layers PVC Shoe Rack – Space-Saving Multi-Tier Shoe Organizer",
    "refurb": false,
    "brand": "4",
    "cat": "fash",
@@ -160900,7 +160900,7 @@
   "a10x257w": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Layered Drawer Organizer \u2013 Multi-Layer Storage Box for Makeup & Accessories",
+   "title": "Layered Drawer Organizer – Multi-Layer Storage Box for Makeup & Accessories",
    "refurb": false,
    "brand": "Layered",
    "cat": "beau",
@@ -160935,7 +160935,7 @@
   "affhyu9": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Plastic Laundry Large Basket with Wheel \u2013 Heavy-Duty Rolling Clothes Hamper",
+   "title": "Plastic Laundry Large Basket with Wheel – Heavy-Duty Rolling Clothes Hamper",
    "refurb": false,
    "brand": "Plastic",
    "cat": "house",
@@ -160970,7 +160970,7 @@
   "a1l6td65": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Multifunctional Cloth Storage Box \u2013 Small Fabric Organizer with Lid",
+   "title": "Multifunctional Cloth Storage Box – Small Fabric Organizer with Lid",
    "refurb": false,
    "brand": "Multifunctional",
    "cat": "home",
@@ -161005,7 +161005,7 @@
   "a1z0hgzq": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Decorative Double-Wall Glass Coffee Mug \u2013 Transparent Heat-Resistant Tea Cup",
+   "title": "Decorative Double-Wall Glass Coffee Mug – Transparent Heat-Resistant Tea Cup",
    "refurb": false,
    "brand": "Decorative",
    "cat": "bev",
@@ -161040,7 +161040,7 @@
   "ape3uyq": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Performance Active Sipster Bottle \u2013 Adidas, Puma, Nike & Cartoon Editions",
+   "title": "Performance Active Sipster Bottle – Adidas, Puma, Nike & Cartoon Editions",
    "refurb": false,
    "brand": "Performance",
    "cat": "elec",
@@ -161075,7 +161075,7 @@
   "a15sgzfg": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Bag Holder \u2013 Closet & Wardrobe Handbag Organizer Hook",
+   "title": "Bag Holder – Closet & Wardrobe Handbag Organizer Hook",
    "refurb": false,
    "brand": "Bag",
    "cat": "fash",
@@ -161110,7 +161110,7 @@
   "a1i5kjvs": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "1pc Double Side Massage Bath Brush \u2013 Long Handle Body Scrubber",
+   "title": "1pc Double Side Massage Bath Brush – Long Handle Body Scrubber",
    "refurb": false,
    "brand": "1pc",
    "cat": "elec",
@@ -161145,7 +161145,7 @@
   "amsv2d6": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Vacuum Storage Bags Set \u2013 5PCS Space Saver Bags with Hand Pump",
+   "title": "Vacuum Storage Bags Set – 5PCS Space Saver Bags with Hand Pump",
    "refurb": false,
    "brand": "Vacuum",
    "cat": "appl",
@@ -161285,7 +161285,7 @@
   "a1kjivsk": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Green Ceramic Platter \u2013 Minimal Oval Design | 7 x 12 Inch",
+   "title": "Green Ceramic Platter – Minimal Oval Design | 7 x 12 Inch",
    "refurb": false,
    "brand": "Green",
    "cat": "elec",
@@ -161320,7 +161320,7 @@
   "ahylfle": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Touch Electric Water Pump \u2013 Rechargeable Automatic Bottle Dispenser",
+   "title": "Touch Electric Water Pump – Rechargeable Automatic Bottle Dispenser",
    "refurb": false,
    "brand": "Touch",
    "cat": "bev",
@@ -161355,7 +161355,7 @@
   "a3xdy1o": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Sewing Kit Pouch \u2013 Compact Travel Sewing Organizer",
+   "title": "Sewing Kit Pouch – Compact Travel Sewing Organizer",
    "refurb": false,
    "brand": "Sewing",
    "cat": "elec",
@@ -161390,7 +161390,7 @@
   "a12faj8h": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Assorted Hair Towel \u2013 Soft Microfiber Quick Dry Hair Wrap",
+   "title": "Assorted Hair Towel – Soft Microfiber Quick Dry Hair Wrap",
    "refurb": false,
    "brand": "Assorted",
    "cat": "beau",
@@ -161425,7 +161425,7 @@
   "a1y2mhws": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "1 pc Assorted - Cartoon Style Hanging Kitchen Towel \u2013 Cute Absorbent Towel for Kitchen & Bathroom",
+   "title": "1 pc Assorted - Cartoon Style Hanging Kitchen Towel – Cute Absorbent Towel for Kitchen & Bathroom",
    "refurb": false,
    "brand": "1",
    "cat": "home",
@@ -161495,7 +161495,7 @@
   "adwzggf": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Carpe Colander \u2013 Single Cast 180\u00b0 Heat-Resistant Straining Spoon for Frying, Boiling & Serving",
+   "title": "Carpe Colander – Single Cast 180° Heat-Resistant Straining Spoon for Frying, Boiling & Serving",
    "refurb": false,
    "brand": "Carpe",
    "cat": "elec",
@@ -161530,7 +161530,7 @@
   "aq0kuz": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Carpe Ladle \u2013 Single Cast 180\u00b0 Heat-Resistant Serving Ladle for Soups, Curries & Stews",
+   "title": "Carpe Ladle – Single Cast 180° Heat-Resistant Serving Ladle for Soups, Curries & Stews",
    "refurb": false,
    "brand": "Carpe",
    "cat": "elec",
@@ -161565,7 +161565,7 @@
   "a7j94wn": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Carpe Spoon \u2013 Single Cast 180\u00b0 Heat-Resistant Utility Spoon for Cooking & Serving",
+   "title": "Carpe Spoon – Single Cast 180° Heat-Resistant Utility Spoon for Cooking & Serving",
    "refurb": false,
    "brand": "Carpe",
    "cat": "elec",
@@ -161600,7 +161600,7 @@
   "av2zesq": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Spoon & Ladle Rest \u2013 Heat-Resistant Kitchen Utensil Holder (Assorted Colours)",
+   "title": "Spoon & Ladle Rest – Heat-Resistant Kitchen Utensil Holder (Assorted Colours)",
    "refurb": false,
    "brand": "Spoon",
    "cat": "elec",
@@ -161635,7 +161635,7 @@
   "a1l2fu8k": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Presentation Serving Tray (Assorted Color) \u2013 Lightweight, Durable, Non-Slip Tray with Integrated Handles for Stylish Food & Drink Service",
+   "title": "Presentation Serving Tray (Assorted Color) – Lightweight, Durable, Non-Slip Tray with Integrated Handles for Stylish Food & Drink Service",
    "refurb": false,
    "brand": "Presentation",
    "cat": "bev",
@@ -161670,7 +161670,7 @@
   "a1t5400f": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Clear Pressed-Glass Storage Jar with Lid \u2013 430 ml Airtight Kitchen Container",
+   "title": "Clear Pressed-Glass Storage Jar with Lid – 430 ml Airtight Kitchen Container",
    "refurb": false,
    "brand": "Clear",
    "cat": "elec",
@@ -161705,7 +161705,7 @@
   "axjzf9a": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Clear Pressed-Glass Dinner Plate Set \u2013 6-Piece, 234 mm Diameter (Round Serving Plates)",
+   "title": "Clear Pressed-Glass Dinner Plate Set – 6-Piece, 234 mm Diameter (Round Serving Plates)",
    "refurb": false,
    "brand": "Clear",
    "cat": "home",
@@ -161740,7 +161740,7 @@
   "a1tpjos0": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Electric Hair Ball Clipping Machine \u2013 USB Rechargeable Fabric Lint Remover for Clothes, Sweaters & Upholstery",
+   "title": "Electric Hair Ball Clipping Machine – USB Rechargeable Fabric Lint Remover for Clothes, Sweaters & Upholstery",
    "refurb": false,
    "brand": "Electric",
    "cat": "beau",
@@ -161775,7 +161775,7 @@
   "a149yhed": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "1PC Multipurpose Waterproof Travel Pouch \u2013 Portable Cosmetic & Accessory Organizer (Assorted Designs)",
+   "title": "1PC Multipurpose Waterproof Travel Pouch – Portable Cosmetic & Accessory Organizer (Assorted Designs)",
    "refurb": false,
    "brand": "1PC",
    "cat": "elec",
@@ -161810,7 +161810,7 @@
   "awvznri": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Silicone Bath Belt \u2013 Double-Sided Exfoliating Body Scrubber with Handles (Assorted Colors)",
+   "title": "Silicone Bath Belt – Double-Sided Exfoliating Body Scrubber with Handles (Assorted Colors)",
    "refurb": false,
    "brand": "Silicone",
    "cat": "elec",
@@ -161845,7 +161845,7 @@
   "a1v2ti6o": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "1PC Silicone Spoon Bottle \u2013 Soft Squeeze Feeding Bottle with Spoon Tip for Baby Food & Semi-Liquids (Assorted Colors)",
+   "title": "1PC Silicone Spoon Bottle – Soft Squeeze Feeding Bottle with Spoon Tip for Baby Food & Semi-Liquids (Assorted Colors)",
    "refurb": false,
    "brand": "1PC",
    "cat": "baby",
@@ -161880,9 +161880,9 @@
   "a1pvtdla": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "360\u00b0 Rotating Snack Tray \u2013 Multi-Compartment Serving Platter for Dry Fruits, Nuts, Candies & Party Snacks",
+   "title": "360° Rotating Snack Tray – Multi-Compartment Serving Platter for Dry Fruits, Nuts, Candies & Party Snacks",
    "refurb": false,
-   "brand": "360\u00b0",
+   "brand": "360°",
    "cat": "elec",
    "was": 3499,
    "now": 2490,
@@ -162020,7 +162020,7 @@
   "agee77s": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Stainless Steel Palta with Wooden Handle \u2013 Heavy-Duty Kitchen Turner",
+   "title": "Stainless Steel Palta with Wooden Handle – Heavy-Duty Kitchen Turner",
    "refurb": false,
    "brand": "Stainless",
    "cat": "elec",
@@ -162055,7 +162055,7 @@
   "a13gbuff": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Stainless Steel Kitchen Spatula with Wooden Handle \u2013 Durable Cooking",
+   "title": "Stainless Steel Kitchen Spatula with Wooden Handle – Durable Cooking",
    "refurb": false,
    "brand": "Stainless",
    "cat": "elec",
@@ -162090,7 +162090,7 @@
   "ajrisgo": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Dispenser Bottle Cleaning Brush \u2013 Long-Handle Brush for Water Gallons",
+   "title": "Dispenser Bottle Cleaning Brush – Long-Handle Brush for Water Gallons",
    "refurb": false,
    "brand": "Dispenser",
    "cat": "bev",
@@ -162125,7 +162125,7 @@
   "a1gsoqob": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Single Pole Clothes Rack \u2013 Adjustable Garment Stand with Wheels",
+   "title": "Single Pole Clothes Rack – Adjustable Garment Stand with Wheels",
    "refurb": false,
    "brand": "Single",
    "cat": "elec",
@@ -162160,7 +162160,7 @@
   "abmlftr": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "3-Tier Corner Coat Rack \u2013 Clothing Organizer with Hanging Rod & Storage Shelves",
+   "title": "3-Tier Corner Coat Rack – Clothing Organizer with Hanging Rod & Storage Shelves",
    "refurb": false,
    "brand": "3-Tier",
    "cat": "elec",
@@ -162195,7 +162195,7 @@
   "agpksyf": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Snap Button Press Hand Tool \u2013 Manual Fastener Pliers for Clothing & DIY",
+   "title": "Snap Button Press Hand Tool – Manual Fastener Pliers for Clothing & DIY",
    "refurb": false,
    "brand": "Snap",
    "cat": "elec",
@@ -162230,7 +162230,7 @@
   "a2jh23j": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "3 pc Hook Card \u2013 Removable & Reusable Wall Hooks for Kitchen, Bathroom & Home Organization",
+   "title": "3 pc Hook Card – Removable & Reusable Wall Hooks for Kitchen, Bathroom & Home Organization",
    "refurb": false,
    "brand": "3",
    "cat": "elec",
@@ -162265,7 +162265,7 @@
   "a1gt56ny": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Nice Bottle with Carry Loop \u2013 Stylish Slim Drinking Bottle (Pink, Blue)",
+   "title": "Nice Bottle with Carry Loop – Stylish Slim Drinking Bottle (Pink, Blue)",
    "refurb": false,
    "brand": "Nice",
    "cat": "elec",
@@ -162300,7 +162300,7 @@
   "a19y8k4e": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Glass Bottle with Printed Text \u2013 Slim Travel Bottle (Peach, Blue, Beige, Green)",
+   "title": "Glass Bottle with Printed Text – Slim Travel Bottle (Peach, Blue, Beige, Green)",
    "refurb": false,
    "brand": "Glass",
    "cat": "elec",
@@ -162335,7 +162335,7 @@
   "ae5pg6q": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Crystal Clear Cosmetic Organizer \u2013 Multi-Slot Makeup Holder for Vanity & Dressing Table",
+   "title": "Crystal Clear Cosmetic Organizer – Multi-Slot Makeup Holder for Vanity & Dressing Table",
    "refurb": false,
    "brand": "Crystal",
    "cat": "beau",
@@ -162370,7 +162370,7 @@
   "a82jbdm": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "No-Drill Mop Holder \u2013 Self-Adhesive Wall Mount Clip for Brooms, Mops & Cleaning Tools",
+   "title": "No-Drill Mop Holder – Self-Adhesive Wall Mount Clip for Brooms, Mops & Cleaning Tools",
    "refurb": false,
    "brand": "No-Drill",
    "cat": "elec",
@@ -162405,7 +162405,7 @@
   "a183qch4": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Assorted Floral Insulated Thermos Flask \u2013 1L",
+   "title": "Assorted Floral Insulated Thermos Flask – 1L",
    "refurb": false,
    "brand": "Assorted",
    "cat": "elec",
@@ -162440,7 +162440,7 @@
   "avm4ka2": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Hook Card (Assorted Color) \u2013 Self-Adhesive Wall Hooks",
+   "title": "Hook Card (Assorted Color) – Self-Adhesive Wall Hooks",
    "refurb": false,
    "brand": "Hook",
    "cat": "elec",
@@ -162475,7 +162475,7 @@
   "apgcien": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Heritage Vintage Wall Clock 10.75\" \u2013 Classic Numeral Design",
+   "title": "Heritage Vintage Wall Clock 10.75\" – Classic Numeral Design",
    "refurb": false,
    "brand": "Heritage",
    "cat": "elec",
@@ -162510,7 +162510,7 @@
   "a19ngqyo": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "1Pc Cooking Apron with Front Pocket (Assorted) \u2013 Waterproof Kitchen Apron for Men & Women | Adjustable Chef Apron for Home Cooking & BBQ",
+   "title": "1Pc Cooking Apron with Front Pocket (Assorted) – Waterproof Kitchen Apron for Men & Women | Adjustable Chef Apron for Home Cooking & BBQ",
    "refurb": false,
    "brand": "1Pc",
    "cat": "elec",
@@ -162545,7 +162545,7 @@
   "a5wz759": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Multipurpose 4-Partition Storage Box \u2013 Transparent Organizer Case for Cables, Jewelry, Stationery &amp; Small Accessories&nbsp;",
+   "title": "Multipurpose 4-Partition Storage Box – Transparent Organizer Case for Cables, Jewelry, Stationery &amp; Small Accessories&nbsp;",
    "refurb": false,
    "brand": "Multipurpose",
    "cat": "home",
@@ -162650,7 +162650,7 @@
   "a1c0zakw": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Deli Glassware Candy Jar 126.5mm (TG1078-5C) \u2013 Elegant Glass Bowl with Lid",
+   "title": "Deli Glassware Candy Jar 126.5mm (TG1078-5C) – Elegant Glass Bowl with Lid",
    "refurb": false,
    "brand": "Deli",
    "cat": "elec",
@@ -162685,7 +162685,7 @@
   "avp7hez": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Deli Glassware Mug Set 240ml (ZB24) \u2013 6-Piece Clear Glass Tea & Coffee Mugs",
+   "title": "Deli Glassware Mug Set 240ml (ZB24) – 6-Piece Clear Glass Tea & Coffee Mugs",
    "refurb": false,
    "brand": "Deli",
    "cat": "bev",
@@ -162720,7 +162720,7 @@
   "a4w8mnm": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Hair Oil Applicator Comb Bottle \u2013 Refillable Scalp Massage &amp; Oil Brush Bottle",
+   "title": "Hair Oil Applicator Comb Bottle – Refillable Scalp Massage &amp; Oil Brush Bottle",
    "refurb": false,
    "brand": "Hair",
    "cat": "beau",
@@ -162790,7 +162790,7 @@
   "a1yovzet": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Floral Ceramic Soup Plate \u2013 Round Design (1 Pc, 20x20x4.5 cm)",
+   "title": "Floral Ceramic Soup Plate – Round Design (1 Pc, 20x20x4.5 cm)",
    "refurb": false,
    "brand": "Floral",
    "cat": "home",
@@ -162825,7 +162825,7 @@
   "a6hf5pp": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Premium Double Bed Sheet 96x102\" \u2013 Silver Grey Dyed Cotton | Soft, Elegant & Durable Bedding Set",
+   "title": "Premium Double Bed Sheet 96x102\" – Silver Grey Dyed Cotton | Soft, Elegant & Durable Bedding Set",
    "refurb": false,
    "brand": "Premium",
    "cat": "elec",
@@ -162860,7 +162860,7 @@
   "arqc0fx": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "[Pack of 6] Frosted Glass Tumblers \u2013 Elegant Drinkware for Home & Parties",
+   "title": "[Pack of 6] Frosted Glass Tumblers – Elegant Drinkware for Home & Parties",
    "refurb": false,
    "brand": "[Pack",
    "cat": "elec",
@@ -162895,7 +162895,7 @@
   "azrbml8": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "1Pc Acrylo Salad Bowl \u2013 Lightweight Acrylic Serving Bowl for Salads, Snacks & Fruits (Purple, Blue, Green, Pink)",
+   "title": "1Pc Acrylo Salad Bowl – Lightweight Acrylic Serving Bowl for Salads, Snacks & Fruits (Purple, Blue, Green, Pink)",
    "refurb": false,
    "brand": "1Pc",
    "cat": "elec",
@@ -162930,7 +162930,7 @@
   "ann80m2": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "1Pc Honeycomb Ice Cube Tray with Lid Assorted \u2013 Flexible Silicone Ice Mold",
+   "title": "1Pc Honeycomb Ice Cube Tray with Lid Assorted – Flexible Silicone Ice Mold",
    "refurb": false,
    "brand": "1Pc",
    "cat": "elec",
@@ -162965,7 +162965,7 @@
   "a147tjms": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "1pc Multi-Purpose Acrylic Organizer \u2013 Woven Design Storage Box with Compartments (Assorted Color)",
+   "title": "1pc Multi-Purpose Acrylic Organizer – Woven Design Storage Box with Compartments (Assorted Color)",
    "refurb": false,
    "brand": "1pc",
    "cat": "home",
@@ -163000,7 +163000,7 @@
   "a1uenz6z": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "1Pc Stainless Steel Kitchen Knife \u2013 Single Piece High-Quality Chef Knife",
+   "title": "1Pc Stainless Steel Kitchen Knife – Single Piece High-Quality Chef Knife",
    "refurb": false,
    "brand": "1Pc",
    "cat": "elec",
@@ -163035,7 +163035,7 @@
   "adjfjg4": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "1pc Medium Plastic Mixing & Serving Bowl (Assorted) \u2013 2500ml Multi-Purpose Kitchen Bowl (Yellow, Available in Red, Green, Blue, Orange, Magenta)",
+   "title": "1pc Medium Plastic Mixing & Serving Bowl (Assorted) – 2500ml Multi-Purpose Kitchen Bowl (Yellow, Available in Red, Green, Blue, Orange, Magenta)",
    "refurb": false,
    "brand": "1pc",
    "cat": "fresh",
@@ -163070,7 +163070,7 @@
   "a1tbro6v": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "1pc Crunch Jar Medium \u2013 1300 ml Plastic Airtight Food Storage Container (White, Red, Grey, Brown Lid Options)",
+   "title": "1pc Crunch Jar Medium – 1300 ml Plastic Airtight Food Storage Container (White, Red, Grey, Brown Lid Options)",
    "refurb": false,
    "brand": "1pc",
    "cat": "elec",
@@ -163105,7 +163105,7 @@
   "a1q8lj6i": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "1pc Crunch Jar Small \u2013 850 ml Plastic Airtight Food Storage Container (Grey, White, Brown, Red Lid Options)",
+   "title": "1pc Crunch Jar Small – 850 ml Plastic Airtight Food Storage Container (Grey, White, Brown, Red Lid Options)",
    "refurb": false,
    "brand": "1pc",
    "cat": "elec",
@@ -163175,7 +163175,7 @@
   "a19v318h": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "3 Pcs Kitchen Utensil Set (Assorted Colors)\u2013 Whisk, Spatula & Basting , Heat-Resistant Baking Tools",
+   "title": "3 Pcs Kitchen Utensil Set (Assorted Colors)– Whisk, Spatula & Basting , Heat-Resistant Baking Tools",
    "refurb": false,
    "brand": "3",
    "cat": "elec",
@@ -163210,7 +163210,7 @@
   "a1g8y6mf": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "10 Pcs Chopsticks Set \u2013 Reusable Alloy with Gold Accent (Assorted Color)",
+   "title": "10 Pcs Chopsticks Set – Reusable Alloy with Gold Accent (Assorted Color)",
    "refurb": false,
    "brand": "10",
    "cat": "elec",
@@ -163245,7 +163245,7 @@
   "a1k38o48": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Glass Oil Jug 1000ml \u2013 Transparent Oil Dispenser with Wooden Lid",
+   "title": "Glass Oil Jug 1000ml – Transparent Oil Dispenser with Wooden Lid",
    "refurb": false,
    "brand": "Glass",
    "cat": "elec",
@@ -163280,7 +163280,7 @@
   "axb5w0c": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "5-Piece Kitchen Metal Measuring Spoon Set \u2013 Stainless Steel",
+   "title": "5-Piece Kitchen Metal Measuring Spoon Set – Stainless Steel",
    "refurb": false,
    "brand": "5-Piece",
    "cat": "elec",
@@ -163315,7 +163315,7 @@
   "a1ya55q0": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Double Pole Clothes Rack with Adjustable Height & Wheels \u2013 Heavy-Duty Garment Organizer",
+   "title": "Double Pole Clothes Rack with Adjustable Height & Wheels – Heavy-Duty Garment Organizer",
    "refurb": false,
    "brand": "Double",
    "cat": "elec",
@@ -163350,7 +163350,7 @@
   "apto3": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Multifunctional Makeup Brush Holder \u2013 Creative Face & Hands Design Organizer",
+   "title": "Multifunctional Makeup Brush Holder – Creative Face & Hands Design Organizer",
    "refurb": false,
    "brand": "Multifunctional",
    "cat": "beau",
@@ -163385,7 +163385,7 @@
   "aticnbi": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "24-Slot Acrylic Lipstick Holder \u2013 Transparent Makeup Organizer",
+   "title": "24-Slot Acrylic Lipstick Holder – Transparent Makeup Organizer",
    "refurb": false,
    "brand": "24-Slot",
    "cat": "beau",
@@ -163420,7 +163420,7 @@
   "a18r2dej": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "1 pc Portable First Aid Pouch \u2013 Travel Emergency Medical Bag Organizer (Assorted Colors)",
+   "title": "1 pc Portable First Aid Pouch – Travel Emergency Medical Bag Organizer (Assorted Colors)",
    "refurb": false,
    "brand": "1",
    "cat": "elec",
@@ -163455,7 +163455,7 @@
   "a127h6hg": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "1 Pc Plastic Soap Dispenser with Sponge Holder \u2013 Assorted Colors Kitchen Sink Organizer",
+   "title": "1 Pc Plastic Soap Dispenser with Sponge Holder – Assorted Colors Kitchen Sink Organizer",
    "refurb": false,
    "brand": "1",
    "cat": "beau",
@@ -163490,7 +163490,7 @@
   "a1txvd7u": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "1 pc Plastic Tissue Roll Basket \u2013 Wall-Mounted Storage Holder (Assorted Colors)",
+   "title": "1 pc Plastic Tissue Roll Basket – Wall-Mounted Storage Holder (Assorted Colors)",
    "refurb": false,
    "brand": "1",
    "cat": "house",
@@ -163525,7 +163525,7 @@
   "ajf1yw8": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "1 pc ECOCO Tissue Box \u2013 Modern Multipurpose Tissue Holder with Storage Compartments",
+   "title": "1 pc ECOCO Tissue Box – Modern Multipurpose Tissue Holder with Storage Compartments",
    "refurb": false,
    "brand": "1",
    "cat": "house",
@@ -163560,7 +163560,7 @@
   "avg2gen": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Leather Tissue Box with Remote & Desk Organizer \u2013 Multipurpose Storage Holder",
+   "title": "Leather Tissue Box with Remote & Desk Organizer – Multipurpose Storage Holder",
    "refurb": false,
    "brand": "Leather",
    "cat": "house",
@@ -163595,7 +163595,7 @@
   "a1u3fqlb": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Korean Gold Ramen Pot with Handles \u2013 Lightweight Traditional Noodle & Soup Pot (Variants: 16cm, 18cm, 20cm, 22cm)",
+   "title": "Korean Gold Ramen Pot with Handles – Lightweight Traditional Noodle & Soup Pot (Variants: 16cm, 18cm, 20cm, 22cm)",
    "refurb": false,
    "brand": "Korean",
    "cat": "elec",
@@ -163630,7 +163630,7 @@
   "a93ccm0": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Silicone Cutlery Set \u2013 Baby Feeding Spoon & Fork Set | Safe & BPA-Free",
+   "title": "Silicone Cutlery Set – Baby Feeding Spoon & Fork Set | Safe & BPA-Free",
    "refurb": false,
    "brand": "Silicone",
    "cat": "baby",
@@ -163665,7 +163665,7 @@
   "acdoj6b": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "3 Pcs Retro Storage Box with Wooden Lids \u2013 Airtight Kitchen Containers for Tea, Coffee, Sugar & Snacks \u2013 Grey",
+   "title": "3 Pcs Retro Storage Box with Wooden Lids – Airtight Kitchen Containers for Tea, Coffee, Sugar & Snacks – Grey",
    "refurb": false,
    "brand": "3",
    "cat": "groc",
@@ -163700,7 +163700,7 @@
   "a1ie3mtj": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Rectangular Bread Basket \u2013 Woven Design with Golden Frame",
+   "title": "Rectangular Bread Basket – Woven Design with Golden Frame",
    "refurb": false,
    "brand": "Rectangular",
    "cat": "fresh",
@@ -163735,7 +163735,7 @@
   "ae5s08g": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "3 Pcs Wooden Tray Set \u2013 Bamboo Design",
+   "title": "3 Pcs Wooden Tray Set – Bamboo Design",
    "refurb": false,
    "brand": "3",
    "cat": "elec",
@@ -163770,7 +163770,7 @@
   "apal5pq": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Iron Golden Serving Tray \u2013 14.5 cm",
+   "title": "Iron Golden Serving Tray – 14.5 cm",
    "refurb": false,
    "brand": "Iron",
    "cat": "appl",
@@ -163805,7 +163805,7 @@
   "a7ilvfq": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Square Multipurpose Organizer Box \u2013 Clear Plastic Storage for Home & Office",
+   "title": "Square Multipurpose Organizer Box – Clear Plastic Storage for Home & Office",
    "refurb": false,
    "brand": "Square",
    "cat": "elec",
@@ -163840,7 +163840,7 @@
   "a1d31jlr": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "2 Pcs Glass Tray Set \u2013 Marble Design with Golden Frame",
+   "title": "2 Pcs Glass Tray Set – Marble Design with Golden Frame",
    "refurb": false,
    "brand": "2",
    "cat": "elec",
@@ -163875,7 +163875,7 @@
   "adqutua": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Multipurpose Organizer Box \u2013 Clear Plastic Storage Container for Home & Office",
+   "title": "Multipurpose Organizer Box – Clear Plastic Storage Container for Home & Office",
    "refurb": false,
    "brand": "Multipurpose",
    "cat": "elec",
@@ -163910,7 +163910,7 @@
   "agsk1o4": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Detergent Storage Box \u2013 6L",
+   "title": "Detergent Storage Box – 6L",
    "refurb": false,
    "brand": "Detergent",
    "cat": "house",
@@ -163945,7 +163945,7 @@
   "agadu57": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Two Step Stool \u2013 Grey, Brown, Black",
+   "title": "Two Step Stool – Grey, Brown, Black",
    "refurb": false,
    "brand": "Two",
    "cat": "elec",
@@ -163980,7 +163980,7 @@
   "a1qnjxrv": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Caddy Basket \u2013 Black",
+   "title": "Caddy Basket – Black",
    "refurb": false,
    "brand": "Caddy",
    "cat": "elec",
@@ -164155,7 +164155,7 @@
   "amnjg6d": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Mini Portable Jewelry Organizer \u2013 With Built-in Mirror",
+   "title": "Mini Portable Jewelry Organizer – With Built-in Mirror",
    "refurb": false,
    "brand": "Mini",
    "cat": "elec",
@@ -164190,7 +164190,7 @@
   "a1kr7iip": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Sewing Kit Box \u2013 Compact & Complete",
+   "title": "Sewing Kit Box – Compact & Complete",
    "refurb": false,
    "brand": "Sewing",
    "cat": "elec",
@@ -164225,7 +164225,7 @@
   "a1n2f7xq": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "1 Pc Travel Soap Paper \u2013 Compact & Convenient Hygiene (ASSORTED)",
+   "title": "1 Pc Travel Soap Paper – Compact & Convenient Hygiene (ASSORTED)",
    "refurb": false,
    "brand": "1",
    "cat": "beau",
@@ -164260,7 +164260,7 @@
   "a1v04nx1": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Sauce Cup Gold \u2013 Stainless Steel",
+   "title": "Sauce Cup Gold – Stainless Steel",
    "refurb": false,
    "brand": "Sauce",
    "cat": "elec",
@@ -164295,7 +164295,7 @@
   "askepj7": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Gold Sauce Cup \u2013 Elegant Metal Finish (60ml, 80ml & 125ml)",
+   "title": "Gold Sauce Cup – Elegant Metal Finish (60ml, 80ml & 125ml)",
    "refurb": false,
    "brand": "Gold",
    "cat": "elec",
@@ -164330,7 +164330,7 @@
   "a1qx6p4g": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "IGreen 3.75\" Ceramic Bowl \u2013 Decorative Small Serving Bowl for Snacks, Dips & Desserts",
+   "title": "IGreen 3.75\" Ceramic Bowl – Decorative Small Serving Bowl for Snacks, Dips & Desserts",
    "refurb": false,
    "brand": "IGreen",
    "cat": "elec",
@@ -164365,7 +164365,7 @@
   "akfflj6": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Textured Glass Tumbler with Bamboo Lid & Straw \u2013 450ml",
+   "title": "Textured Glass Tumbler with Bamboo Lid & Straw – 450ml",
    "refurb": false,
    "brand": "Textured",
    "cat": "elec",
@@ -164400,7 +164400,7 @@
   "a1p26r0u": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Portable Dumpling Maker Machine (Assorted Color) \u2013 Easy Press & Fill Tool for Momos, Samosas & More",
+   "title": "Portable Dumpling Maker Machine (Assorted Color) – Easy Press & Fill Tool for Momos, Samosas & More",
    "refurb": false,
    "brand": "Portable",
    "cat": "elec",
@@ -164435,7 +164435,7 @@
   "a1ubgi0q": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "1Pc Silicone Washing Pad(Assorted)\u2013 Multipurpose Dish Scrubber & Cleaning Sponge",
+   "title": "1Pc Silicone Washing Pad(Assorted)– Multipurpose Dish Scrubber & Cleaning Sponge",
    "refurb": false,
    "brand": "1Pc",
    "cat": "elec",
@@ -164470,7 +164470,7 @@
   "auw7eto": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Cleaning Gloves with Built-In Sponge \u2013 Heavy-Duty & Multi-Purpose",
+   "title": "Cleaning Gloves with Built-In Sponge – Heavy-Duty & Multi-Purpose",
    "refurb": false,
    "brand": "Cleaning",
    "cat": "elec",
@@ -164505,7 +164505,7 @@
   "a1df5cvj": {
    "flyerId": "shop-habitt-p2",
    "storeId": "habitt",
-   "title": "Lunch Box 1200ml \u2013 Airtight & Spacious with Steam Vent",
+   "title": "Lunch Box 1200ml – Airtight & Spacious with Steam Vent",
    "refurb": false,
    "brand": "Lunch",
    "cat": "elec",
@@ -191915,7 +191915,7 @@
   "a1tn4gv8": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Laica Digital Body Composition Scale \u2013 Smart Fitness Weighing Machine",
+   "title": "Laica Digital Body Composition Scale – Smart Fitness Weighing Machine",
    "refurb": false,
    "brand": "Laica",
    "cat": "elec",
@@ -191950,7 +191950,7 @@
   "aes61xg": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Sencor SRM1550SS Rice Cooker \u2013 1.5L Stainless Steel, Keep Warm Function",
+   "title": "Sencor SRM1550SS Rice Cooker – 1.5L Stainless Steel, Keep Warm Function",
    "refurb": false,
    "brand": "Sencor",
    "cat": "groc",
@@ -192020,7 +192020,7 @@
   "apkly9r": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Sencor SFR5010BK Vita Fryer \u2013 5 L Oil-Free Digital Air Fryer with LED Display & Touch Controls, 1500 W",
+   "title": "Sencor SFR5010BK Vita Fryer – 5 L Oil-Free Digital Air Fryer with LED Display & Touch Controls, 1500 W",
    "refurb": false,
    "brand": "Sencor",
    "cat": "appl",
@@ -192160,7 +192160,7 @@
   "a1jvlpvs": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Sencor SCP 2263BK Double Infrared Cooking Plate \u2013 2400W Glass Ceramic Electric Hot Plate with Dual Temperature Control",
+   "title": "Sencor SCP 2263BK Double Infrared Cooking Plate – 2400W Glass Ceramic Electric Hot Plate with Dual Temperature Control",
    "refurb": false,
    "brand": "Sencor",
    "cat": "home",
@@ -192195,7 +192195,7 @@
   "anbxrgt": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "3stone 2-In-1 Smart Blender 1000W with Grinder \u2013 High-Power Multi-Function Kitchen Blender (SBNR300)",
+   "title": "3stone 2-In-1 Smart Blender 1000W with Grinder – High-Power Multi-Function Kitchen Blender (SBNR300)",
    "refurb": false,
    "brand": "3stone",
    "cat": "appl",
@@ -192230,7 +192230,7 @@
   "a1txgvqr": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Sayona PPS Meat Grinder 2200W Heavy-Duty Electric Meat Mincer with Reverse Function \u2013 Stainless Steel Body (SMG-4118)",
+   "title": "Sayona PPS Meat Grinder 2200W Heavy-Duty Electric Meat Mincer with Reverse Function – Stainless Steel Body (SMG-4118)",
    "refurb": false,
    "brand": "Sayona",
    "cat": "elec",
@@ -192265,7 +192265,7 @@
   "a1uohejv": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Sencor Food Stand Mixer 1300W with 5L Stainless Steel Bowl \u2013 Powerful Tilt-Head Kitchen Mixer (STM3800WH)",
+   "title": "Sencor Food Stand Mixer 1300W with 5L Stainless Steel Bowl – Powerful Tilt-Head Kitchen Mixer (STM3800WH)",
    "refurb": false,
    "brand": "Sencor",
    "cat": "appl",
@@ -192335,7 +192335,7 @@
   "a6lq0aw": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Gaba National Infrared Cooker 2000W with Touch Control, Timer & Child Lock \u2013 Tempered Glass Smart Cooktop (GN-132/24)",
+   "title": "Gaba National Infrared Cooker 2000W with Touch Control, Timer & Child Lock – Tempered Glass Smart Cooktop (GN-132/24)",
    "refurb": false,
    "brand": "Gaba",
    "cat": "elec",
@@ -192370,7 +192370,7 @@
   "a15scxss": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Sayona Infrared Cooker 2200W with Digital LED Display & Stainless Steel Body \u2013 Polished Black Crystal Plate (SIC-4532)",
+   "title": "Sayona Infrared Cooker 2200W with Digital LED Display & Stainless Steel Body – Polished Black Crystal Plate (SIC-4532)",
    "refurb": false,
    "brand": "Sayona",
    "cat": "home",
@@ -192405,7 +192405,7 @@
   "ae5i22s": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Philips 5000 Series Dual Basket Airfryer with RapidAir Plus Technology \u2013 Smart Dual-Zone Cooking (NA555/09)",
+   "title": "Philips 5000 Series Dual Basket Airfryer with RapidAir Plus Technology – Smart Dual-Zone Cooking (NA555/09)",
    "refurb": false,
    "brand": "Philips",
    "cat": "elec",
@@ -192440,7 +192440,7 @@
   "aqvxrks": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Philips Air Performer 8000 Series 3-in-1 Air Purifier, Fan & Heater with Smart Control \u2013 All-Season Climate Solution (AMF870/35)",
+   "title": "Philips Air Performer 8000 Series 3-in-1 Air Purifier, Fan & Heater with Smart Control – All-Season Climate Solution (AMF870/35)",
    "refurb": false,
    "brand": "Philips",
    "cat": "appl",
@@ -192475,7 +192475,7 @@
   "amc6kiu": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Philips Garment Steamer GC485 \u2013 Vertical Fabric Steamer with Large Water Tank & Adjustable Pole",
+   "title": "Philips Garment Steamer GC485 – Vertical Fabric Steamer with Large Water Tank & Adjustable Pole",
    "refurb": false,
    "brand": "Philips",
    "cat": "bev",
@@ -192510,7 +192510,7 @@
   "ah5z6wf": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Ninja 3-in-1 Food Processor \u2013 Blender, Food Processor & Personal Blender",
+   "title": "Ninja 3-in-1 Food Processor – Blender, Food Processor & Personal Blender",
    "refurb": false,
    "brand": "Ninja",
    "cat": "appl",
@@ -192545,7 +192545,7 @@
   "arudfb2": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "LG PuriCare\u2122 Aero Furniture Air Purifier with Tabletop Design \u2013 Stylish 360\u00b0 Air Cleaning (AS20GPHK0, Cream White)",
+   "title": "LG PuriCare™ Aero Furniture Air Purifier with Tabletop Design – Stylish 360° Air Cleaning (AS20GPHK0, Cream White)",
    "refurb": false,
    "brand": "LG",
    "cat": "appl",
@@ -192685,7 +192685,7 @@
   "a1v8wugd": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Artificial Light Pink Blossom Flower Stick \u2013 Elegant Faux Floral Stem for Home D\u00e9cor & Arrangements (NGI FC7083)",
+   "title": "Artificial Light Pink Blossom Flower Stick – Elegant Faux Floral Stem for Home Décor & Arrangements (NGI FC7083)",
    "refurb": false,
    "brand": "Artificial",
    "cat": "elec",
@@ -192720,7 +192720,7 @@
   "a1o3obdm": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Heritage Wall Clock Ocean 2 \u2013 18 Inch Antique Gold Decorative Wall Clock",
+   "title": "Heritage Wall Clock Ocean 2 – 18 Inch Antique Gold Decorative Wall Clock",
    "refurb": false,
    "brand": "Heritage",
    "cat": "elec",
@@ -193280,7 +193280,7 @@
   "a15vh3wh": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Plane Tray \u2013 Assorted Designs",
+   "title": "Plane Tray – Assorted Designs",
    "refurb": false,
    "brand": "Plane",
    "cat": "elec",
@@ -193315,7 +193315,7 @@
   "a15cijjo": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Gorgeous Amber Glass Mug with Pink Sleeve \u2013 Transparent",
+   "title": "Gorgeous Amber Glass Mug with Pink Sleeve – Transparent",
    "refurb": false,
    "brand": "Gorgeous",
    "cat": "elec",
@@ -193350,7 +193350,7 @@
   "a16uge25": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Flick N Lock Medium Storage Container \u2013 1200ML \u2013 Peach",
+   "title": "Flick N Lock Medium Storage Container – 1200ML – Peach",
    "refurb": false,
    "brand": "Flick",
    "cat": "elec",
@@ -193385,7 +193385,7 @@
   "a1edzstn": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Dinner Candle Stand Set \u2013 Black & Golden",
+   "title": "Dinner Candle Stand Set – Black & Golden",
    "refurb": false,
    "brand": "Dinner",
    "cat": "elec",
@@ -193455,7 +193455,7 @@
   "a10wdlog": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Oval Glass Dish 216 \u00d7 146 mm \u2013 1Pc",
+   "title": "Oval Glass Dish 216 × 146 mm – 1Pc",
    "refurb": false,
    "brand": "Oval",
    "cat": "elec",
@@ -193490,7 +193490,7 @@
   "apgurk1": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Oval Glass Dish 262.7 \u00d7 177.4mm \u2013 Clear Baking & Serving Dish",
+   "title": "Oval Glass Dish 262.7 × 177.4mm – Clear Baking & Serving Dish",
    "refurb": false,
    "brand": "Oval",
    "cat": "elec",
@@ -193525,7 +193525,7 @@
   "a18ed2xg": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Rectangular Glass Dish Set 1.6L / 2L / 2.6L \u2013 3-Piece Baking & Serving Dish Set",
+   "title": "Rectangular Glass Dish Set 1.6L / 2L / 2.6L – 3-Piece Baking & Serving Dish Set",
    "refurb": false,
    "brand": "Rectangular",
    "cat": "elec",
@@ -193560,7 +193560,7 @@
   "aox33eh": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Rectangular Glass Dish 1.6L \u2013 Clear Baking & Serving Dish 1Pc",
+   "title": "Rectangular Glass Dish 1.6L – Clear Baking & Serving Dish 1Pc",
    "refurb": false,
    "brand": "Rectangular",
    "cat": "elec",
@@ -193595,7 +193595,7 @@
   "ai2ftj": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "86.5mm Crystal Glass Candy Pot with Lid \u2013 Decorative Candy & Dry Fruit Jar",
+   "title": "86.5mm Crystal Glass Candy Pot with Lid – Decorative Candy & Dry Fruit Jar",
    "refurb": false,
    "brand": "86.5mm",
    "cat": "fresh",
@@ -193630,7 +193630,7 @@
   "a1f4f7oe": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Elegant Clear Glass Candy Pot with Lid \u2013 Decorative Dessert & Snack Jar, 1 Piece",
+   "title": "Elegant Clear Glass Candy Pot with Lid – Decorative Dessert & Snack Jar, 1 Piece",
    "refurb": false,
    "brand": "Elegant",
    "cat": "fresh",
@@ -193665,7 +193665,7 @@
   "a156m6qu": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "6 Pcs Tumbler Glass Set 340ML \u2013 Premium Clear Glass Tumblers for Water, Juice, Soft Drinks, Mocktails & Everyday Use",
+   "title": "6 Pcs Tumbler Glass Set 340ML – Premium Clear Glass Tumblers for Water, Juice, Soft Drinks, Mocktails & Everyday Use",
    "refurb": false,
    "brand": "6",
    "cat": "bev",
@@ -193700,7 +193700,7 @@
   "a1owcc2w": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "6 Pcs Tumbler Glass Set 300ML \u2013 Premium Clear Drinking Glasses for Water, Juice, Soft Drinks, Mocktails & Everyday Tableware",
+   "title": "6 Pcs Tumbler Glass Set 300ML – Premium Clear Drinking Glasses for Water, Juice, Soft Drinks, Mocktails & Everyday Tableware",
    "refurb": false,
    "brand": "6",
    "cat": "bev",
@@ -193805,7 +193805,7 @@
   "a17v2ber": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Floral Tulip Mug with Red Twisted Handle \u2013 500ml Butterfly & Flower Design Mug",
+   "title": "Floral Tulip Mug with Red Twisted Handle – 500ml Butterfly & Flower Design Mug",
    "refurb": false,
    "brand": "Floral",
    "cat": "elec",
@@ -193840,7 +193840,7 @@
   "a1tf6a6a": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Beige Ceramic Mug with Round Handle \u2013 450ml Minimalist Speckled Coffee & Tea Mug",
+   "title": "Beige Ceramic Mug with Round Handle – 450ml Minimalist Speckled Coffee & Tea Mug",
    "refurb": false,
    "brand": "Beige",
    "cat": "bev",
@@ -194330,7 +194330,7 @@
   "awtxfnx": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Wooden Tray Set \u2013 3 PCS Light Wood",
+   "title": "Wooden Tray Set – 3 PCS Light Wood",
    "refurb": false,
    "brand": "Wooden",
    "cat": "elec",
@@ -194365,7 +194365,7 @@
   "at34t7m": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Assorted Printed Design Mat 50 \u00d7 80 cm",
+   "title": "Assorted Printed Design Mat 50 × 80 cm",
    "refurb": false,
    "brand": "Assorted",
    "cat": "elec",
@@ -194575,7 +194575,7 @@
   "a1511t9a": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Colourful Two-Tone Ceramic Coffee Mug \u2013 Modern Tea & Coffee Cup",
+   "title": "Colourful Two-Tone Ceramic Coffee Mug – Modern Tea & Coffee Cup",
    "refurb": false,
    "brand": "Colourful",
    "cat": "bev",
@@ -194610,7 +194610,7 @@
   "a1cyc1qx": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Pastel Ribbed Ceramic Coffee Mug with Beaded Handle \u2013 Cute Tea & Coffee Cup",
+   "title": "Pastel Ribbed Ceramic Coffee Mug with Beaded Handle – Cute Tea & Coffee Cup",
    "refurb": false,
    "brand": "Pastel",
    "cat": "bev",
@@ -194645,7 +194645,7 @@
   "a1gdvzj5": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Pastel Ribbed Ceramic Coffee Mug with Round Handle \u2013 Colourful Tea & Coffee Cup",
+   "title": "Pastel Ribbed Ceramic Coffee Mug with Round Handle – Colourful Tea & Coffee Cup",
    "refurb": false,
    "brand": "Pastel",
    "cat": "bev",
@@ -194680,7 +194680,7 @@
   "awi7xxp": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Colourful Floral Ceramic Coffee Mug with Beaded Handle \u2013 Cute Tea & Coffee Cup",
+   "title": "Colourful Floral Ceramic Coffee Mug with Beaded Handle – Cute Tea & Coffee Cup",
    "refurb": false,
    "brand": "Colourful",
    "cat": "bev",
@@ -194715,7 +194715,7 @@
   "a1gekcga": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Cute Fruit Print Ceramic Coffee Mug with Red Handle \u2013 Tea & Coffee Cup",
+   "title": "Cute Fruit Print Ceramic Coffee Mug with Red Handle – Tea & Coffee Cup",
    "refurb": false,
    "brand": "Cute",
    "cat": "bev",
@@ -194750,7 +194750,7 @@
   "apkpb18": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Floral Ceramic Coffee Mug with Twisted Handle \u2013 Colourful Tea & Coffee Cup",
+   "title": "Floral Ceramic Coffee Mug with Twisted Handle – Colourful Tea & Coffee Cup",
    "refurb": false,
    "brand": "Floral",
    "cat": "bev",
@@ -194820,7 +194820,7 @@
   "a1ean8fa": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Two Tier Fruit Basket \u2013 2-Tier Fruit & Vegetable Storage Organizer for Kitchen & Dining",
+   "title": "Two Tier Fruit Basket – 2-Tier Fruit & Vegetable Storage Organizer for Kitchen & Dining",
    "refurb": false,
    "brand": "Two",
    "cat": "fresh",
@@ -194855,7 +194855,7 @@
   "afzj7qr": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Cutlery Holder \u2013 Multipurpose Kitchen Organizer for Spoons, Forks, Knives & Dining Essentials",
+   "title": "Cutlery Holder – Multipurpose Kitchen Organizer for Spoons, Forks, Knives & Dining Essentials",
    "refurb": false,
    "brand": "Cutlery",
    "cat": "elec",
@@ -194890,7 +194890,7 @@
   "ar2op5w": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Assorted Mason with Lid & Straw \u2013 Stylish Drinking Cup for Coffee, Juice, Iced Tea & Beverages",
+   "title": "Assorted Mason with Lid & Straw – Stylish Drinking Cup for Coffee, Juice, Iced Tea & Beverages",
    "refurb": false,
    "brand": "Assorted",
    "cat": "bev",
@@ -194960,7 +194960,7 @@
   "ahv4s82": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "4-Piece Paring Knife Set \u2013 21cm",
+   "title": "4-Piece Paring Knife Set – 21cm",
    "refurb": false,
    "brand": "4-Piece",
    "cat": "elec",
@@ -194995,7 +194995,7 @@
   "af7pp9q": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Stainless Steel Golden Kitchen Tong \u2013 Heat-Resistant Cooking & Serving Tong",
+   "title": "Stainless Steel Golden Kitchen Tong – Heat-Resistant Cooking & Serving Tong",
    "refurb": false,
    "brand": "Stainless",
    "cat": "elec",
@@ -195030,7 +195030,7 @@
   "a1q4d7nk": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "3-Piece Tray Set \u2013 Multipurpose Serving Trays for Kitchen, Dining & Home",
+   "title": "3-Piece Tray Set – Multipurpose Serving Trays for Kitchen, Dining & Home",
    "refurb": false,
    "brand": "3-Piece",
    "cat": "elec",
@@ -195065,7 +195065,7 @@
   "aapdl7k": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "3-Piece Tray Set \u2013 Multipurpose Serving Trays for Kitchen, Dining & Home",
+   "title": "3-Piece Tray Set – Multipurpose Serving Trays for Kitchen, Dining & Home",
    "refurb": false,
    "brand": "3-Piece",
    "cat": "elec",
@@ -195100,7 +195100,7 @@
   "a1ie699n": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "3-Piece Jar Set with Lids \u2013 Transparent Kitchen Storage Jars for Dry Food, Snacks, Nuts & Pantry Essentials",
+   "title": "3-Piece Jar Set with Lids – Transparent Kitchen Storage Jars for Dry Food, Snacks, Nuts & Pantry Essentials",
    "refurb": false,
    "brand": "3-Piece",
    "cat": "elec",
@@ -195135,7 +195135,7 @@
   "ahezoh4": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "3-Piece Jar Set with Tray & Lids \u2013 Kitchen Storage Jars for Dry Fruits, Nuts, Snacks & Sweets",
+   "title": "3-Piece Jar Set with Tray & Lids – Kitchen Storage Jars for Dry Fruits, Nuts, Snacks & Sweets",
    "refurb": false,
    "brand": "3-Piece",
    "cat": "elec",
@@ -195275,7 +195275,7 @@
   "arqfbtt": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Square Wood & Iron Chopstick Holder \u2013 Black & White Kitchen Utensil Stand",
+   "title": "Square Wood & Iron Chopstick Holder – Black & White Kitchen Utensil Stand",
    "refurb": false,
    "brand": "Square",
    "cat": "appl",
@@ -195310,7 +195310,7 @@
   "a1kuzdet": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Multipurpose Scissors \u2013 Everyday Cutting Scissors for Home & Kitchen Use",
+   "title": "Multipurpose Scissors – Everyday Cutting Scissors for Home & Kitchen Use",
    "refurb": false,
    "brand": "Multipurpose",
    "cat": "elec",
@@ -195345,7 +195345,7 @@
   "a9jles0": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Bowl \u2013 White Marble-Style Serving Bowl",
+   "title": "Bowl – White Marble-Style Serving Bowl",
    "refurb": false,
    "brand": "Bowl",
    "cat": "elec",
@@ -195380,7 +195380,7 @@
   "a1wf39n5": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "6-Sided Kitchen Grater & Chopper \u2013 Multipurpose Vegetable & Food Grater",
+   "title": "6-Sided Kitchen Grater & Chopper – Multipurpose Vegetable & Food Grater",
    "refurb": false,
    "brand": "6-Sided",
    "cat": "fresh",
@@ -195485,7 +195485,7 @@
   "a1wp5kv6": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Manicure Kit \u2013 Compact Nail Care & Grooming Set with Storage Case",
+   "title": "Manicure Kit – Compact Nail Care & Grooming Set with Storage Case",
    "refurb": false,
    "brand": "Manicure",
    "cat": "elec",
@@ -195520,7 +195520,7 @@
   "agws3by": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "300ml Cup & Saucer \u2013 Black & White Ceramic Tea Cups",
+   "title": "300ml Cup & Saucer – Black & White Ceramic Tea Cups",
    "refurb": false,
    "brand": "300ml",
    "cat": "bev",
@@ -195555,7 +195555,7 @@
   "azxf1k1": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Beige Brown & Gold Neutral Textures Screen Print Mother of Pearl Cushion 20 x 20 \u2013 Decorative Square Accent Cushion for Sofa, Bedroom & Living Room",
+   "title": "Beige Brown & Gold Neutral Textures Screen Print Mother of Pearl Cushion 20 x 20 – Decorative Square Accent Cushion for Sofa, Bedroom & Living Room",
    "refurb": false,
    "brand": "Beige",
    "cat": "home",
@@ -195590,7 +195590,7 @@
   "asgpu86": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Double Bed Sheet \u2013 Maroon Floral Vine",
+   "title": "Double Bed Sheet – Maroon Floral Vine",
    "refurb": false,
    "brand": "Double",
    "cat": "elec",
@@ -195625,7 +195625,7 @@
   "aurmtvb": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Double Bed Sheet \u2013 Golden Trellis",
+   "title": "Double Bed Sheet – Golden Trellis",
    "refurb": false,
    "brand": "Double",
    "cat": "elec",
@@ -195660,7 +195660,7 @@
   "a11xb55k": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Double Bed Sheet \u2013 Camel Trellis",
+   "title": "Double Bed Sheet – Camel Trellis",
    "refurb": false,
    "brand": "Double",
    "cat": "elec",
@@ -195695,7 +195695,7 @@
   "a1xnnrnw": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Double Bed Sheet \u2013 Autumn Blossom",
+   "title": "Double Bed Sheet – Autumn Blossom",
    "refurb": false,
    "brand": "Double",
    "cat": "elec",
@@ -195765,7 +195765,7 @@
   "a1m8fr8n": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Glass Soap Dispenser Flute Style Assorted \u2013 Refillable Decorative Liquid Soap & Hand Wash Pump Dispenser for Bathroom & Kitchen",
+   "title": "Glass Soap Dispenser Flute Style Assorted – Refillable Decorative Liquid Soap & Hand Wash Pump Dispenser for Bathroom & Kitchen",
    "refurb": false,
    "brand": "Glass",
    "cat": "beau",
@@ -195800,7 +195800,7 @@
   "akyvjvu": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "4 Pcs Stainless Steel Food Storage Box Set with Lids \u2013 10\u201318 CM",
+   "title": "4 Pcs Stainless Steel Food Storage Box Set with Lids – 10–18 CM",
    "refurb": false,
    "brand": "4",
    "cat": "home",
@@ -195835,7 +195835,7 @@
   "a1ei6rzq": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Assorted 360\u00b0 Rotating Acrylic Cosmetic Organizer \u2013 Makeup & Beauty Storage Organizer",
+   "title": "Assorted 360° Rotating Acrylic Cosmetic Organizer – Makeup & Beauty Storage Organizer",
    "refurb": false,
    "brand": "Assorted",
    "cat": "beau",
@@ -195870,7 +195870,7 @@
   "ag4c31i": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "3-Piece Glass Dish Set with Wood Lids \u2013 Rectangular Food Storage Container Set",
+   "title": "3-Piece Glass Dish Set with Wood Lids – Rectangular Food Storage Container Set",
    "refurb": false,
    "brand": "3-Piece",
    "cat": "elec",
@@ -195905,7 +195905,7 @@
   "ajpkf9v": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Thin White Stripes Dyed Double Bed Sheet 96x102\" Satin \u2013 Elegant White Striped Double Bedding Sheet",
+   "title": "Thin White Stripes Dyed Double Bed Sheet 96x102\" Satin – Elegant White Striped Double Bedding Sheet",
    "refurb": false,
    "brand": "Thin",
    "cat": "elec",
@@ -195975,7 +195975,7 @@
   "a1nrh9zr": {
    "flyerId": "shop-habitt",
    "storeId": "habitt",
-   "title": "Blue Floral Double Bed Sheet 96 \u00d7 102 Inch Cotton | White & Blue Flower Print Bed Sheet for Double Bed | Soft Cotton Bedsheet",
+   "title": "Blue Floral Double Bed Sheet 96 × 102 Inch Cotton | White & Blue Flower Print Bed Sheet for Double Bed | Soft Cotton Bedsheet",
    "refurb": false,
    "brand": "Blue",
    "cat": "home",
@@ -229969,7 +229969,7 @@
   "a1pma5kg": {
    "flyerId": "crfpk-nfpak1200000",
    "storeId": "carrefour-pk",
-   "title": "Faster Futura\u00a0Ai-200\u00a0Earbuds",
+   "title": "Faster Futura Ai-200 Earbuds",
    "refurb": false,
    "brand": "Faster",
    "cat": "elec",
@@ -230056,7 +230056,7 @@
   "a132qmm6": {
    "flyerId": "crfpk-nfpak1200000",
    "storeId": "carrefour-pk",
-   "title": "Faster Futura\u00a0Ai-100\u00a0Earbuds",
+   "title": "Faster Futura Ai-100 Earbuds",
    "refurb": false,
    "brand": "Faster",
    "cat": "elec",
@@ -230404,7 +230404,7 @@
   "a1ijpeky": {
    "flyerId": "crfpk-nfpak4000000",
    "storeId": "carrefour-pk",
-   "title": "TCL 50T69D 4K QLED Smart TV\u00a050Inch",
+   "title": "TCL 50T69D 4K QLED Smart TV 50Inch",
    "refurb": false,
    "brand": "TCL",
    "cat": "elec",
@@ -240442,7 +240442,7 @@
   "a8yt9fu": {
    "flyerId": "site-greenvalley",
    "storeId": "greenvalley",
-   "title": "Pierre Ren\u00e9 Volume Rich 01 Mascara",
+   "title": "Pierre René Volume Rich 01 Mascara",
    "refurb": false,
    "brand": "Pierre",
    "cat": "elec",
@@ -240469,7 +240469,7 @@
   "ap9n3rg": {
    "flyerId": "site-greenvalley",
    "storeId": "greenvalley",
-   "title": "Pierre Ren\u00e9 Under Eye Powder",
+   "title": "Pierre René Under Eye Powder",
    "refurb": false,
    "brand": "Pierre",
    "cat": "elec",
@@ -240496,7 +240496,7 @@
   "a16khvhp": {
    "flyerId": "site-greenvalley",
    "storeId": "greenvalley",
-   "title": "Pierre Ren\u00e9 Super Contour Liner",
+   "title": "Pierre René Super Contour Liner",
    "refurb": false,
    "brand": "Pierre",
    "cat": "elec",
@@ -240523,7 +240523,7 @@
   "a8y4lsv": {
    "flyerId": "site-greenvalley",
    "storeId": "greenvalley",
-   "title": "Pierre Ren\u00e9 Royal Pencil",
+   "title": "Pierre René Royal Pencil",
    "refurb": false,
    "brand": "Pierre",
    "cat": "elec",
@@ -240550,7 +240550,7 @@
   "a1lryvpg": {
    "flyerId": "site-greenvalley",
    "storeId": "greenvalley",
-   "title": "Pierre Ren\u00e9 Royal Finish Mineral Powder",
+   "title": "Pierre René Royal Finish Mineral Powder",
    "refurb": false,
    "brand": "Pierre",
    "cat": "elec",
@@ -240577,7 +240577,7 @@
   "a11ltxg6": {
    "flyerId": "site-greenvalley",
    "storeId": "greenvalley",
-   "title": "Pierre Ren\u00e9 Royal Dust Illuminating Powder",
+   "title": "Pierre René Royal Dust Illuminating Powder",
    "refurb": false,
    "brand": "Pierre",
    "cat": "elec",
@@ -240604,7 +240604,7 @@
   "a1vwjm96": {
    "flyerId": "site-greenvalley",
    "storeId": "greenvalley",
-   "title": "Pierre Ren\u00e9 Pure Pigment 12",
+   "title": "Pierre René Pure Pigment 12",
    "refurb": false,
    "brand": "Pierre",
    "cat": "elec",
@@ -240631,7 +240631,7 @@
   "a1uiigac": {
    "flyerId": "site-greenvalley",
    "storeId": "greenvalley",
-   "title": "Pierre Ren\u00e9 Pure Pigment 06",
+   "title": "Pierre René Pure Pigment 06",
    "refurb": false,
    "brand": "Pierre",
    "cat": "elec",
@@ -240658,7 +240658,7 @@
   "a1vch9d9": {
    "flyerId": "site-greenvalley",
    "storeId": "greenvalley",
-   "title": "Pierre Ren\u00e9 Pure Pigment 05",
+   "title": "Pierre René Pure Pigment 05",
    "refurb": false,
    "brand": "Pierre",
    "cat": "elec",
@@ -240685,7 +240685,7 @@
   "a9sasq5": {
    "flyerId": "site-greenvalley",
    "storeId": "greenvalley",
-   "title": "Pierre Ren\u00e9 Provocative Mascara",
+   "title": "Pierre René Provocative Mascara",
    "refurb": false,
    "brand": "Pierre",
    "cat": "elec",
@@ -240712,7 +240712,7 @@
   "a1878vtc": {
    "flyerId": "site-greenvalley",
    "storeId": "greenvalley",
-   "title": "Pierre Ren\u00e9 Precision Ink Eye Liner 01",
+   "title": "Pierre René Precision Ink Eye Liner 01",
    "refurb": false,
    "brand": "Pierre",
    "cat": "elec",
@@ -240739,7 +240739,7 @@
   "abmy1oe": {
    "flyerId": "site-greenvalley",
    "storeId": "greenvalley",
-   "title": "Pierre Ren\u00e9 Powder Contouring",
+   "title": "Pierre René Powder Contouring",
    "refurb": false,
    "brand": "Pierre",
    "cat": "elec",
@@ -240766,7 +240766,7 @@
   "aeh6bqb": {
    "flyerId": "site-greenvalley",
    "storeId": "greenvalley",
-   "title": "Pierre Ren\u00e9 Oil Control Paper",
+   "title": "Pierre René Oil Control Paper",
    "refurb": false,
    "brand": "Pierre",
    "cat": "elec",
@@ -240793,7 +240793,7 @@
   "a11q34bb": {
    "flyerId": "site-greenvalley",
    "storeId": "greenvalley",
-   "title": "Pierre Ren\u00e9 Medic Lip Balm",
+   "title": "Pierre René Medic Lip Balm",
    "refurb": false,
    "brand": "Pierre",
    "cat": "elec",
@@ -240820,7 +240820,7 @@
   "angase4": {
    "flyerId": "site-greenvalley",
    "storeId": "greenvalley",
-   "title": "Pierre Ren\u00e9 Medic Anti-Aging Essence 30ml",
+   "title": "Pierre René Medic Anti-Aging Essence 30ml",
    "refurb": false,
    "brand": "Pierre",
    "cat": "elec",
@@ -240847,7 +240847,7 @@
   "a13ewv5v": {
    "flyerId": "site-greenvalley",
    "storeId": "greenvalley",
-   "title": "Pierre Ren\u00e9 Mascara Magnolia",
+   "title": "Pierre René Mascara Magnolia",
    "refurb": false,
    "brand": "Pierre",
    "cat": "elec",
@@ -240901,7 +240901,7 @@
   "a1ppemyi": {
    "flyerId": "site-greenvalley",
    "storeId": "greenvalley",
-   "title": "Pierre Ren\u00e9 Lipmatic 06",
+   "title": "Pierre René Lipmatic 06",
    "refurb": false,
    "brand": "Pierre",
    "cat": "elec",
@@ -240928,7 +240928,7 @@
   "a13gwefe": {
    "flyerId": "site-greenvalley",
    "storeId": "greenvalley",
-   "title": "Pierre Ren\u00e9 Lip Oil 03 Pinkish Beige",
+   "title": "Pierre René Lip Oil 03 Pinkish Beige",
    "refurb": false,
    "brand": "Pierre",
    "cat": "elec",
@@ -240955,7 +240955,7 @@
   "ak07s4f": {
    "flyerId": "site-greenvalley",
    "storeId": "greenvalley",
-   "title": "Pierre Ren\u00e9 Eye Shadow Ring 016",
+   "title": "Pierre René Eye Shadow Ring 016",
    "refurb": false,
    "brand": "Pierre",
    "cat": "elec",
@@ -240982,7 +240982,7 @@
   "aka7dte": {
    "flyerId": "site-greenvalley",
    "storeId": "greenvalley",
-   "title": "Pierre Ren\u00e9 Eye Shadow Ring 015",
+   "title": "Pierre René Eye Shadow Ring 015",
    "refurb": false,
    "brand": "Pierre",
    "cat": "elec",
@@ -241009,7 +241009,7 @@
   "a12gn25i": {
    "flyerId": "site-greenvalley",
    "storeId": "greenvalley",
-   "title": "Pierre Ren\u00e9 Eye Shadow 001",
+   "title": "Pierre René Eye Shadow 001",
    "refurb": false,
    "brand": "Pierre",
    "cat": "elec",
@@ -241036,7 +241036,7 @@
   "atyobpy": {
    "flyerId": "site-greenvalley",
    "storeId": "greenvalley",
-   "title": "Pierre Ren\u00e9 Eye Matic 12",
+   "title": "Pierre René Eye Matic 12",
    "refurb": false,
    "brand": "Pierre",
    "cat": "elec",
@@ -241063,7 +241063,7 @@
   "atooq0z": {
    "flyerId": "site-greenvalley",
    "storeId": "greenvalley",
-   "title": "Pierre Ren\u00e9 Eye Matic 11",
+   "title": "Pierre René Eye Matic 11",
    "refurb": false,
    "brand": "Pierre",
    "cat": "elec",
@@ -241090,7 +241090,7 @@
   "a1r276d1": {
    "flyerId": "site-greenvalley",
    "storeId": "greenvalley",
-   "title": "Pierre Ren\u00e9 Cashmere Lipstick 15",
+   "title": "Pierre René Cashmere Lipstick 15",
    "refurb": false,
    "brand": "Pierre",
    "cat": "elec",
@@ -241117,7 +241117,7 @@
   "a1pe9k77": {
    "flyerId": "site-greenvalley",
    "storeId": "greenvalley",
-   "title": "Pierre Ren\u00e9 Cashmere Lipstick 13",
+   "title": "Pierre René Cashmere Lipstick 13",
    "refurb": false,
    "brand": "Pierre",
    "cat": "elec",
@@ -241144,7 +241144,7 @@
   "a1ylnopk": {
    "flyerId": "site-greenvalley",
    "storeId": "greenvalley",
-   "title": "Pierre Ren\u00e9 Brow Liner 02",
+   "title": "Pierre René Brow Liner 02",
    "refurb": false,
    "brand": "Pierre",
    "cat": "elec",
@@ -241279,7 +241279,7 @@
   "ay2fz0a": {
    "flyerId": "site-greenvalley",
    "storeId": "greenvalley",
-   "title": "Pierre Ren\u00e9 Beauty Sponge No. 17",
+   "title": "Pierre René Beauty Sponge No. 17",
    "refurb": false,
    "brand": "Pierre",
    "cat": "elec",
@@ -253286,6 +253286,7 @@
     "miss": true,
     "at": "2026-12-06"
    }
-  }
+  },
+  "checkedSites": {}
  }
 }
