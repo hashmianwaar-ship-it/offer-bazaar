@@ -1,0 +1,3 @@
+bank	venue	city	discount_pct	cap_rs	conditions	valid_until	source_url
+bahl	Steak by CFU	Karachi	30	3000	Bank AL Habib Visa Debit Platinum only; one transaction per card per day; up to 4 transactions in the campaign	2027-02-28	https://www.bankalhabib.com/discounts-platinum/steak_by_cfu
+bahl	Bar BQ Tonight	Karachi	15	1500	Platinum debit card; POS transactions only; one transaction per card per day	2027-01-31	https://www.bankalhabib.com/discounts-platinum/bar_bq_tonight

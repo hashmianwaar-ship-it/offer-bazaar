@@ -668,7 +668,7 @@
      "id": "n12281425790",
      "name": "Chase up",
      "emirate": "Karachi",
-     "address": "Shop#ug 61 upperground, dolmen mall, タリク・ロード Delhi Society Delhi CHS P.E.C.H.S.",
+     "address": "Shop#ug 61 upperground, dolmen mall, \u30bf\u30ea\u30af\u30fb\u30ed\u30fc\u30c9 Delhi Society Delhi CHS P.E.C.H.S.",
      "hours": "",
      "phone": "",
      "lat": 24.87714,
@@ -793,14 +793,14 @@
      "lng": 66.98286,
      "osm": "node/1866256791",
      "services": [
-      "Café",
+      "Caf\u00e9",
       "Food",
       "Oil change"
      ],
      "shops": [
       "Al-Madina Food Centre",
-      "Zam Zam Hotel - زم زم ہوٹل",
-      "نیو کوئٹہ درویش ھوٹل"
+      "Zam Zam Hotel - \u0632\u0645 \u0632\u0645 \u06c1\u0648\u0679\u0644",
+      "\u0646\u06cc\u0648 \u06a9\u0648\u0626\u0679\u06c1 \u062f\u0631\u0648\u06cc\u0634 \u06be\u0648\u0679\u0644"
      ],
      "h24": false
     },
@@ -899,7 +899,7 @@
      "osm": "node/4315378127",
      "services": [
       "ATM",
-      "Café",
+      "Caf\u00e9",
       "Car wash",
       "Oil change",
       "Tyres"
@@ -1201,7 +1201,7 @@
      "lng": 67.08094,
      "osm": "node/4762593151",
      "services": [
-      "Café"
+      "Caf\u00e9"
      ],
      "shops": [
       "Cafe Congenial Smoke"
@@ -1212,7 +1212,7 @@
      "id": "n4763918646",
      "name": "Super Service Station PSO",
      "emirate": "Karachi",
-     "address": "راشد منہاس روڈ",
+     "address": "\u0631\u0627\u0634\u062f \u0645\u0646\u06c1\u0627\u0633 \u0631\u0648\u0688",
      "hours": "",
      "phone": "",
      "lat": 24.93858,
@@ -1431,7 +1431,7 @@
       "Food"
      ],
      "shops": [
-      "Cafe Al Sadat Hotelکیفے السادات ھوٹل"
+      "Cafe Al Sadat Hotel\u06a9\u06cc\u0641\u06d2 \u0627\u0644\u0633\u0627\u062f\u0627\u062a \u06be\u0648\u0679\u0644"
      ],
      "h24": false
     },
@@ -1474,7 +1474,7 @@
      "lng": 66.95918,
      "osm": "node/5091373120",
      "services": [
-      "Café"
+      "Caf\u00e9"
      ],
      "shops": [
       "Cafe Naveed"
@@ -1641,7 +1641,7 @@
       "Food"
      ],
      "shops": [
-      "عالمگیر ہوٹل",
+      "\u0639\u0627\u0644\u0645\u06af\u06cc\u0631 \u06c1\u0648\u0679\u0644",
       "Quetta Alamgir Hotel | Soldier Bazzar Branch"
      ],
      "h24": false
@@ -1899,7 +1899,7 @@
       "Food"
      ],
      "shops": [
-      "ڈنکن ڈونٹس",
+      "\u0688\u0646\u06a9\u0646 \u0688\u0648\u0646\u0679\u0633",
       "Meri Kong",
       "CHOWTEA"
      ],
@@ -2162,7 +2162,7 @@
      "shops": [
       "Al Bilal",
       "Data Biryani & Burger Shop",
-      "Pyala Hotel (پیالہ ہوٹل)",
+      "Pyala Hotel (\u067e\u06cc\u0627\u0644\u06c1 \u06c1\u0648\u0679\u0644)",
       "Al-Hamd Tahir Chicken Biryani",
       "Al Bilal Restaurant"
      ],
@@ -2406,7 +2406,7 @@
      "lng": 67.07006,
      "osm": "way/795892046",
      "services": [
-      "Café",
+      "Caf\u00e9",
       "Car wash",
       "Oil change"
      ],
@@ -2615,7 +2615,7 @@
      "lng": 66.95917,
      "osm": "way/1285852184",
      "services": [
-      "Café"
+      "Caf\u00e9"
      ],
      "shops": [
       "Cafe Naveed"
@@ -3234,7 +3234,7 @@
      "id": "n8408057917",
      "name": "Pakistan State Oil",
      "emirate": "Islamabad",
-     "address": "گرینڈ ٹرنک روڈ",
+     "address": "\u06af\u0631\u06cc\u0646\u0688 \u0679\u0631\u0646\u06a9 \u0631\u0648\u0688",
      "hours": "",
      "phone": "",
      "lat": 33.63376,
@@ -3281,7 +3281,7 @@
      "id": "n14373686375",
      "name": "Pakistan State Oil",
      "emirate": "Islamabad",
-     "address": "گرینڈ ٹرنک روڈ",
+     "address": "\u06af\u0631\u06cc\u0646\u0688 \u0679\u0631\u0646\u06a9 \u0631\u0648\u0688",
      "hours": "",
      "phone": "",
      "lat": 33.63408,
@@ -4622,13 +4622,13 @@
      "lng": 67.0778,
      "osm": "node/933110127",
      "services": [
-      "Café",
+      "Caf\u00e9",
       "Car wash",
       "Convenience store",
       "Food"
      ],
      "shops": [
-      "ڈنکن ڈونٹس",
+      "\u0688\u0646\u06a9\u0646 \u0688\u0648\u0646\u0679\u0633",
       "Mirchilli",
       "Chai Chatt",
       "Chop Chop Wok",
@@ -4640,7 +4640,7 @@
      "id": "n974482678",
      "name": "Shell",
      "emirate": "Karachi",
-     "address": "راشد منہاس روڈ",
+     "address": "\u0631\u0627\u0634\u062f \u0645\u0646\u06c1\u0627\u0633 \u0631\u0648\u0688",
      "hours": "",
      "phone": "+92 (21) 111-888-222",
      "lat": 24.9007,
@@ -4648,7 +4648,7 @@
      "osm": "node/974482678",
      "services": [
       "ATM",
-      "Café",
+      "Caf\u00e9",
       "Convenience store",
       "Food"
      ],
@@ -4738,7 +4738,7 @@
      "lng": 67.01879,
      "osm": "node/4723968474",
      "services": [
-      "Café",
+      "Caf\u00e9",
       "Car wash"
      ],
      "shops": [
@@ -4864,7 +4864,7 @@
      "osm": "node/4738038632",
      "services": [
       "ATM",
-      "Café",
+      "Caf\u00e9",
       "Food"
      ],
      "shops": [
@@ -5044,8 +5044,8 @@
       "Food"
      ],
      "shops": [
-      "برگر کنگ",
-      "کینٹکی فرائیڈ چکن",
+      "\u0628\u0631\u06af\u0631 \u06a9\u0646\u06af",
+      "\u06a9\u06cc\u0646\u0679\u06a9\u06cc \u0641\u0631\u0627\u0626\u06cc\u0688 \u0686\u06a9\u0646",
       "Quick Bite"
      ],
      "h24": false
@@ -5414,7 +5414,7 @@
     },
     {
      "id": "n13992441437",
-     "name": "شیل",
+     "name": "\u0634\u06cc\u0644",
      "emirate": "Karachi",
      "address": "Malir Link to Super Highway",
      "hours": "",
@@ -5458,7 +5458,7 @@
      "id": "w1171487329",
      "name": "Shell",
      "emirate": "Karachi",
-     "address": "راشد منہاس روڈ",
+     "address": "\u0631\u0627\u0634\u062f \u0645\u0646\u06c1\u0627\u0633 \u0631\u0648\u0688",
      "hours": "",
      "phone": "",
      "lat": 24.90072,
@@ -5466,7 +5466,7 @@
      "osm": "way/1171487329",
      "services": [
       "ATM",
-      "Café",
+      "Caf\u00e9",
       "Car wash",
       "Convenience store",
       "Food"
@@ -5704,7 +5704,7 @@
      "lng": 67.08223,
      "osm": "way/1480002414",
      "services": [
-      "Café"
+      "Caf\u00e9"
      ],
      "shops": [
       "Cafe Pyala Branch 2"
@@ -5750,7 +5750,7 @@
      "lng": 73.07854,
      "osm": "node/254624357",
      "services": [
-      "Café"
+      "Caf\u00e9"
      ],
      "shops": [
       "The Coffee Bean & Tea Leaf"
@@ -5878,7 +5878,7 @@
      "lng": 73.07265,
      "osm": "node/12772052476",
      "services": [
-      "Café"
+      "Caf\u00e9"
      ],
      "shops": [
       "Am Pm Cafe"
@@ -5889,7 +5889,7 @@
      "id": "w242789985",
      "name": "Shell",
      "emirate": "Islamabad",
-     "address": "گرینڈ ٹرنک روڈ",
+     "address": "\u06af\u0631\u06cc\u0646\u0688 \u0679\u0631\u0646\u06a9 \u0631\u0648\u0688",
      "hours": "",
      "phone": "",
      "lat": 33.63164,
@@ -6226,7 +6226,7 @@
      "id": "n1921954279",
      "name": "Shell",
      "emirate": "Multan",
-     "address": "تغلق روڈ",
+     "address": "\u062a\u063a\u0644\u0642 \u0631\u0648\u0688",
      "hours": "",
      "phone": "",
      "lat": 30.208,
@@ -6494,7 +6494,7 @@
      "lng": 68.34098,
      "osm": "node/4828714176",
      "services": [
-      "Café",
+      "Caf\u00e9",
       "Car wash"
      ],
      "shops": [
@@ -6516,8 +6516,8 @@
       "Food"
      ],
      "shops": [
-      "برگر کنگ",
-      "پیزا ہٹ"
+      "\u0628\u0631\u06af\u0631 \u06a9\u0646\u06af",
+      "\u067e\u06cc\u0632\u0627 \u06c1\u0679"
      ],
      "h24": false
     },
@@ -6833,7 +6833,7 @@
       "Oil change"
      ],
      "shops": [
-      "مکڈونلڈز"
+      "\u0645\u06a9\u0688\u0648\u0646\u0644\u0688\u0632"
      ],
      "h24": false
     },
@@ -7057,7 +7057,7 @@
      "lng": 67.06751,
      "osm": "node/4762614044",
      "services": [
-      "Café",
+      "Caf\u00e9",
       "Car wash",
       "Food",
       "Oil change",
@@ -7198,7 +7198,7 @@
      "lng": 67.01815,
      "osm": "node/4792035042",
      "services": [
-      "Café",
+      "Caf\u00e9",
       "Oil change"
      ],
      "shops": [
@@ -7217,7 +7217,7 @@
      "lng": 67.04829,
      "osm": "node/4801932707",
      "services": [
-      "Café",
+      "Caf\u00e9",
       "Car wash"
      ],
      "shops": [
@@ -7557,7 +7557,7 @@
      "lng": 67.04834,
      "osm": "node/12169936253",
      "services": [
-      "Café",
+      "Caf\u00e9",
       "Car wash"
      ],
      "shops": [
@@ -7602,7 +7602,7 @@
      "id": "n12211144364",
      "name": "Babar Filling Station- Total Petrol Station",
      "emirate": "Karachi",
-     "address": "Plor No.E، VXXX+X6J، 35/A Estate Ave, Metroville Sindh Industrial Trading Estate, Karachi, Karachi City, Sindh 75700, Pa",
+     "address": "Plor No.E\u060c VXXX+X6J\u060c 35/A Estate Ave, Metroville Sindh Industrial Trading Estate, Karachi, Karachi City, Sindh 75700, Pa",
      "hours": "",
      "phone": "02132571185",
      "lat": 24.89984,
@@ -7691,7 +7691,7 @@
      "id": "w435025310",
      "name": "Parco Petrol Pump",
      "emirate": "Karachi",
-     "address": "عبد الستار ایدھی روڈ",
+     "address": "\u0639\u0628\u062f \u0627\u0644\u0633\u062a\u0627\u0631 \u0627\u06cc\u062f\u06be\u06cc \u0631\u0648\u0688",
      "hours": "",
      "phone": "",
      "lat": 24.76949,
@@ -8907,10 +8907,10 @@
      "lng": 67.00059,
      "osm": "node/12211088051",
      "services": [
-      "Café"
+      "Caf\u00e9"
      ],
      "shops": [
-      "کیفے پیالہ ریسٹورنٹ"
+      "\u06a9\u06cc\u0641\u06d2 \u067e\u06cc\u0627\u0644\u06c1 \u0631\u06cc\u0633\u0679\u0648\u0631\u0646\u0679"
      ],
      "h24": false
     },
@@ -8993,7 +8993,7 @@
      "id": "w1381587699",
      "name": "Attock Petrol Pump",
      "emirate": "Karachi",
-     "address": "حب چوکی روڈ",
+     "address": "\u062d\u0628 \u0686\u0648\u06a9\u06cc \u0631\u0648\u0688",
      "hours": "",
      "phone": "",
      "lat": 24.95813,
@@ -9079,7 +9079,7 @@
      "id": "w242789983",
      "name": "Attock Filling Station",
      "emirate": "Islamabad",
-     "address": "گرینڈ ٹرنک روڈ",
+     "address": "\u06af\u0631\u06cc\u0646\u0688 \u0679\u0631\u0646\u06a9 \u0631\u0648\u0688",
      "hours": "",
      "phone": "",
      "lat": 33.63297,
@@ -10616,7 +10616,7 @@
   "aw3cime": {
    "flyerId": "crfpk-fresh-sixer",
    "storeId": "carrefour-pk",
-   "title": "Tomato ( ٹماٹر )",
+   "title": "Tomato ( \u0679\u0645\u0627\u0679\u0631 )",
    "refurb": false,
    "brand": "Tomato",
    "cat": "fresh",
@@ -10645,7 +10645,7 @@
   "a8mbjul": {
    "flyerId": "crfpk-fresh-sixer",
    "storeId": "carrefour-pk",
-   "title": "Onion ( پیاز )",
+   "title": "Onion ( \u067e\u06cc\u0627\u0632 )",
    "refurb": false,
    "brand": "Onion",
    "cat": "fresh",
@@ -10674,7 +10674,7 @@
   "a1whnp9c": {
    "flyerId": "crfpk-fresh-sixer",
    "storeId": "carrefour-pk",
-   "title": "Potato ( آلو )",
+   "title": "Potato ( \u0622\u0644\u0648 )",
    "refurb": false,
    "brand": "Potato",
    "cat": "fresh",
@@ -26835,18 +26835,6 @@
    "storeId": "carrefour-pk",
    "title": "Carrefour online deals",
    "url": "https://www.carrefour.pk/mafpak/en/c/deals",
-   "cat": "groc"
-  },
-  "crfpk-deals-p2": {
-   "storeId": "carrefour-pk",
-   "title": "Carrefour online deals (page 2)",
-   "url": "https://www.carrefour.pk/mafpak/en/c/deals?currentPage=1",
-   "cat": "groc"
-  },
-  "crfpk-deals-p3": {
-   "storeId": "carrefour-pk",
-   "title": "Carrefour online deals (page 3)",
-   "url": "https://www.carrefour.pk/mafpak/en/c/deals?currentPage=2",
    "cat": "groc"
   },
   "crfpk-fresh-sixer": {
