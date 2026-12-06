@@ -33,7 +33,7 @@ jobs:
       - name: Find local shops' websites and social pages in search results
         if: ${{ inputs.areas_only == '' && inputs.skip_discover == '' }}
         continue-on-error: true
-        timeout-minutes: 30
+        timeout-minutes: 60
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           DISCOVER: ${{ vars.DISCOVER }}

@@ -40,14 +40,35 @@ const SET = process.env.DISCOVER_SET || 'all'; // all | local | national
 const queries = [];
 if (SET !== 'national') for (const c of CITIES) for (const [cat, type, q] of KINDS) queries.push({ q: `${q} ${c}`, city: c, cat, type });
 if (SET !== 'local') for (const [cat, type, q] of NATIONAL) queries.push({ q, city: 'All', cat, type, pages: 3 });
+const API = 'https://api.apify.com/v2', ACT = 'apify~google-search-scraper';
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function api(path, opts = {}) { const r = await fetch(API + path + (path.includes('?') ? '&' : '?') + 'token=' + TOKEN, { ...opts, headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(120000) }); if (!r.ok) throw new Error(`HTTP ${r.status} ${(await r.text()).slice(0, 160)}`); return r.json(); }
+// A search run that finished in the last 12 hours with the same searches is reused instead of paying for it again.
+async function reuse(qs) {
+  try {
+    const runs = (await api(`/acts/${ACT}/runs?desc=true&limit=5`)).data.items || [];
+    for (const run of runs) {
+      if (run.status !== 'SUCCEEDED' || Date.now() - Date.parse(run.finishedAt) > 12 * 3600e3) continue;
+      const items = await api(`/datasets/${run.defaultDatasetId}/items?clean=true&format=json`);
+      const terms = new Set(items.map((it) => it.searchQuery?.term));
+      if (qs.every((q) => terms.has(q.q))) { console.log(`Reusing search run ${run.id} from ${run.finishedAt}`); return items; }
+    }
+  } catch (e) { console.log('reuse check failed: ' + e.message); }
+  return null;
+}
 async function search(qs, pages) {
   if (!qs.length) return [];
-  const r = await fetch(`https://api.apify.com/v2/acts/apify~google-search-scraper/run-sync-get-dataset-items?token=${TOKEN}&timeout=1500`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(1600000),
-    body: JSON.stringify({ queries: qs.map((x) => x.q).join('\n'), countryCode: 'pk', languageCode: 'en', resultsPerPage: 10, maxPagesPerQuery: pages, mobileResults: false }),
-  });
-  if (!r.ok) { console.log('✗ search failed: HTTP ' + r.status + ' ' + (await r.text()).slice(0, 200)); return []; }
-  return r.json();
+  const old = await reuse(qs); if (old) return old;
+  try {
+    const run = (await api(`/acts/${ACT}/runs?timeout=3000`, { method: 'POST', body: JSON.stringify({ queries: qs.map((x) => x.q).join('\n'), countryCode: 'pk', languageCode: 'en', resultsPerPage: 10, maxPagesPerQuery: pages, mobileResults: false }) })).data;
+    for (let i = 0; i < 100; i++) { // wait up to ~50 minutes
+      await sleep(30000);
+      const st = (await api(`/actor-runs/${run.id}`)).data;
+      if (st.status === 'SUCCEEDED') return api(`/datasets/${st.defaultDatasetId}/items?clean=true&format=json`);
+      if (['FAILED', 'ABORTED', 'TIMED-OUT'].includes(st.status)) { console.log('✗ search run ' + st.status); return []; }
+    }
+    console.log('✗ search still running after 50 minutes; next run will reuse it'); return [];
+  } catch (e) { console.log('✗ search failed: ' + e.message); return []; }
 }
 const items = [...(await search(queries.filter((x) => !x.pages), 1)), ...(await search(queries.filter((x) => x.pages), 3))];
 const known = new Set(Object.values(D.stores).map((s) => { try { return new URL(s.online).host.replace(/^www\./, ''); } catch { return ''; } }).filter(Boolean));
