@@ -14,7 +14,14 @@ Pakistan's store offers, bank card discounts and fuel prices in one place, in En
 | Store branches, local directory and areas (`branches.yml`) | Mondays 03:41 | From OpenStreetMap, for 11 cities: chain branches and petrol stations (`branches-pk.mjs`), and every named local business by type: kiryana and grocery shops, bakeries and mithai, pharmacies, restaurants, salons, laundries, car washes, gyms, clinics, tailors, repair shops, vets, travel agents and entertainment (`osm-pk.mjs` → `services/`), plus neighbourhood names for the area picker (`areas.json`). No token needed. |
 | Probe stores (`probe.yml`) | By hand | Checks the candidate stores in `scripts/shopify-candidates.json` for a public product list. Add any that answer as sources. |
 
-Every source respects the site's robots.txt. A daily refresh costs roughly USD 0.02–0.05 in Apify usage.
+Every source respects the site's robots.txt. Pages are fetched directly from GitHub first (free); Apify is used only when a site blocks that or needs a renderer (Carrefour, Naheed, OGRA's PDFs), about 25 pages a day. A daily refresh costs roughly USD 0.02–0.05 in Apify usage.
+
+## Local shops
+
+- `scripts/osm-pk.mjs` lists every named shop on OpenStreetMap by type (the "around you" directory) and saves the kiryana stores, marts, bakeries and pharmacies that list a website or social page to `scripts/local-shops.json`.
+- `scripts/discover-pk.mjs` searches Google (Apify Google Search Scraper, about USD 0.5 a run) for each city's grocery, kiryana, pharmacy, bakery, meat and dry-fruit shops, and saves their websites and Facebook/Instagram pages. It needs paid Apify usage; without it the step skips itself.
+- `scripts/sites-pk.mjs` turns both into store pages, detects shops running Shopify or WooCommerce and reads their offers daily, and reads each site for its social links. Facebook and Instagram themselves are never fetched.
+- Readers: Shopify, WooCommerce, Carrefour Pakistan, METRO, and a general HTML product-card reader (Naheed, DVAGO and similar sites).
 
 ## One-time setup
 
