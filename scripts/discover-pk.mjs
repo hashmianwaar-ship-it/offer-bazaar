@@ -55,8 +55,8 @@ const nameOf = (title, host) => { const n = String(title || '').split(/\s[|\-–
 
 const SET = process.env.DISCOVER_SET || 'all'; // all | local | national | more
 const queries = [];
-if (SET !== 'national') for (const c of CITIES) for (const [cat, type, q] of KINDS) queries.push({ q: `${q} ${c}`, city: c, cat, type });
-if (SET !== 'local') for (const [cat, type, q] of NATIONAL) queries.push({ q, city: 'All', cat, type, pages: 3 });
+if (SET === 'all' || SET === 'local') for (const c of CITIES) for (const [cat, type, q] of KINDS) queries.push({ q: `${q} ${c}`, city: c, cat, type });
+if (SET === 'all' || SET === 'national') for (const [cat, type, q] of NATIONAL) queries.push({ q, city: 'All', cat, type, pages: 3 });
 if (SET === 'all' || SET === 'more') {
   for (const [cat, type, subs] of SUBCATS) subs.forEach((sub, i) => queries.push({ q: `${sub} ${SEGMENTS[i % SEGMENTS.length]}`, city: 'All', cat, type, pages: 2 }));
   for (const c of CITIES) for (const k of CITY_SHOPS) queries.push({ q: `${k} ${c}`, city: c, cat: 'mixed', type: 'other', shops: true });
