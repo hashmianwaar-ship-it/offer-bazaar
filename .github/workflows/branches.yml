@@ -7,6 +7,7 @@ on:
       areas_only: { description: 'Only refresh area names (yes/empty)', required: false, default: '' }
       skip_osm: { description: 'Skip the OpenStreetMap steps (yes/empty)', required: false, default: '' }
       skip_discover: { description: 'Skip the paid search discovery (yes/empty)', required: false, default: '' }
+      discover_set: { description: 'Search set: all, local or national', required: false, default: 'all' }
 permissions:
   contents: write
 concurrency: branches
@@ -36,6 +37,7 @@ jobs:
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           DISCOVER: ${{ vars.DISCOVER }}
+          DISCOVER_SET: ${{ inputs.discover_set || 'all' }}
         run: node scripts/discover-pk.mjs
       - name: Local stores, online shops and social links
         if: ${{ inputs.areas_only == '' }}

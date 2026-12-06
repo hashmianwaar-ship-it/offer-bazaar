@@ -17,18 +17,39 @@ const KINDS = [
   ['fresh', 'super', 'meat shop online delivery'], ['groc', 'super', 'dry fruits shop online'], ['groc', 'super', 'organic food store'],
   ['groc', 'super', 'grocery offers this week facebook'],
 ];
-const SKIP = /(^|\.)(daraz|foodpanda|olx|zameen|google|youtube|wikipedia|tripadvisor|yelp|linkedin|twitter|x\.com|pinterest|tiktok|dawn|tribune|propakistani|brecorder|thenews|geo\.tv|arynews|samaa|bolnews|gov\.pk|yellowpages|pakbiz|hamariweb|justdial|cybo|waze|apple|play\.google|wikimapia|mapcarta|grabon|talabat|careem|bykea|indeed|rozee|glassdoor|quora|reddit|medium|amazon|alibaba|aliexpress|wordpress\.com|blogspot|graana|priceoye|whatmobile|pakwheels|wa\.me|linktr)\b/i;
+// Pakistan-wide online shops by category (3 result pages each): [cat, type, search]
+const NATIONAL = [
+  ['fash', 'fashion', 'online clothing store Pakistan cash on delivery'], ['fash', 'fashion', 'women clothing brand online Pakistan sale'], ['fash', 'fashion', 'men clothing online store Pakistan'],
+  ['fash', 'fashion', 'shoes online store Pakistan'], ['fash', 'fashion', 'bags online shopping Pakistan'], ['fash', 'fashion', 'artificial jewellery online Pakistan'], ['fash', 'fashion', 'watches online store Pakistan'],
+  ['elec', 'elec', 'gadgets online store Pakistan'], ['elec', 'elec', 'mobile accessories online Pakistan'], ['elec', 'elec', 'smart watches earbuds online Pakistan'], ['elec', 'elec', 'electronics online shopping Pakistan cash on delivery'],
+  ['appl', 'elec', 'home appliances online store Pakistan'], ['appl', 'elec', 'kitchen appliances online Pakistan'],
+  ['home', 'home', 'kitchenware online store Pakistan'], ['home', 'home', 'cookware online Pakistan'], ['home', 'home', 'crockery dinner set online Pakistan'], ['home', 'home', 'home decor online store Pakistan'],
+  ['home', 'home', 'bedsheets online Pakistan'], ['home', 'home', 'furniture online store Pakistan'], ['house', 'other', 'household items online store Pakistan'], ['house', 'other', 'cleaning products online Pakistan'],
+  ['groc', 'super', 'online grocery Pakistan delivery'], ['groc', 'super', 'dry fruits online Pakistan'], ['groc', 'super', 'honey online store Pakistan'], ['groc', 'super', 'spices masala online Pakistan'],
+  ['groc', 'super', 'organic food online Pakistan'], ['groc', 'super', 'snacks online store Pakistan'], ['groc', 'super', 'tea coffee online Pakistan'],
+  ['beau', 'pharmacy', 'skincare online store Pakistan'], ['beau', 'pharmacy', 'makeup online store Pakistan'], ['beau', 'pharmacy', 'perfume online Pakistan'],
+  ['kids', 'other', 'toys online store Pakistan'], ['baby', 'other', 'baby products online Pakistan'], ['sports', 'other', 'sports goods online Pakistan'], ['sports', 'other', 'gym fitness equipment online Pakistan'],
+  ['stat', 'other', 'stationery online store Pakistan'], ['pets', 'other', 'pet food online store Pakistan'], ['mixed', 'other', 'online shopping store Pakistan cash on delivery'], ['mixed', 'other', 'gift items online Pakistan'],
+];
+const SKIP = /(^|\.)(daraz|shopify|wix|facebook\.com\/marketplace|instagram\.com\/explore|mashion|tribune|express|nation|urdupoint|hamariweb|mangobaaz|dailypakistan|brandsynario|parhlo|startuppakistan|techjuice|pakistanpoint|foodpanda|olx|zameen|google|youtube|wikipedia|tripadvisor|yelp|linkedin|twitter|x\.com|pinterest|tiktok|dawn|tribune|propakistani|brecorder|thenews|geo\.tv|arynews|samaa|bolnews|gov\.pk|yellowpages|pakbiz|hamariweb|justdial|cybo|waze|apple|play\.google|wikimapia|mapcarta|grabon|talabat|careem|bykea|indeed|rozee|glassdoor|quora|reddit|medium|amazon|alibaba|aliexpress|wordpress\.com|blogspot|graana|priceoye|whatmobile|pakwheels|wa\.me|linktr)\b/i;
 const KEYWORDS = /grocer|kiryana|karyana|mart|super ?market|store|pharma|chemist|medic|bak(e|ery)|sweet|mithai|meat|butcher|dry ?fruit|organic|cash ?& ?carry|bazaar|bazar|shop/i;
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 const nameOf = (title, host) => { const n = String(title || '').split(/\s[|\-–—:]\s|\s·\s/)[0].replace(/\b(home|official( site| page)?|online shopping|welcome to)\b/gi, '').replace(/\s+/g, ' ').trim(); return n.length >= 3 && n.length <= 50 ? n : host.replace(/^www\./, '').split('.')[0]; };
 
-const queries = []; for (const c of CITIES) for (const [cat, type, q] of KINDS) queries.push({ q: `${q} ${c}`, city: c, cat, type });
-const r = await fetch(`https://api.apify.com/v2/acts/apify~google-search-scraper/run-sync-get-dataset-items?token=${TOKEN}&timeout=1500`, {
-  method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(1600000),
-  body: JSON.stringify({ queries: queries.map((x) => x.q).join('\n'), countryCode: 'pk', languageCode: 'en', resultsPerPage: 10, maxPagesPerQuery: 1, mobileResults: false }),
-});
-if (!r.ok) { console.log('✗ search failed: HTTP ' + r.status + ' ' + (await r.text()).slice(0, 200)); process.exit(0); }
-const items = await r.json();
+const SET = process.env.DISCOVER_SET || 'all'; // all | local | national
+const queries = [];
+if (SET !== 'national') for (const c of CITIES) for (const [cat, type, q] of KINDS) queries.push({ q: `${q} ${c}`, city: c, cat, type });
+if (SET !== 'local') for (const [cat, type, q] of NATIONAL) queries.push({ q, city: 'All', cat, type, pages: 3 });
+async function search(qs, pages) {
+  if (!qs.length) return [];
+  const r = await fetch(`https://api.apify.com/v2/acts/apify~google-search-scraper/run-sync-get-dataset-items?token=${TOKEN}&timeout=1500`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(1600000),
+    body: JSON.stringify({ queries: qs.map((x) => x.q).join('\n'), countryCode: 'pk', languageCode: 'en', resultsPerPage: 10, maxPagesPerQuery: pages, mobileResults: false }),
+  });
+  if (!r.ok) { console.log('✗ search failed: HTTP ' + r.status + ' ' + (await r.text()).slice(0, 200)); return []; }
+  return r.json();
+}
+const items = [...(await search(queries.filter((x) => !x.pages), 1)), ...(await search(queries.filter((x) => x.pages), 3))];
 const known = new Set(Object.values(D.stores).map((s) => { try { return new URL(s.online).host.replace(/^www\./, ''); } catch { return ''; } }).filter(Boolean));
 const knownSoc = new Set(Object.values(D.stores).flatMap((s) => Object.values(s.social || {}).map((v) => String(v).toLowerCase())));
 let prev = []; try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch {}
@@ -39,7 +60,7 @@ for (const it of items) {
   for (const o of it.organicResults || []) {
     let u; try { u = new URL(o.url); } catch { continue; }
     const host = u.host.replace(/^www\.|^m\./, ''), text = `${o.title || ''} ${o.description || ''}`;
-    if (!KEYWORDS.test(text)) continue;
+    if (qq.city !== 'All' && !KEYWORDS.test(text)) continue;
     if (/^(facebook|instagram)\.com$/.test(host)) {
       const handle = u.pathname.split('/').filter(Boolean)[0] || ''; if (!handle || /^(groups|pages|events|watch|reel|p|explore|marketplace|people|profile\.php|share|hashtag|stories|search)$/i.test(handle)) continue;
       const k = host.startsWith('facebook') ? 'fb' : 'ig', key = k + ':' + handle.toLowerCase(); if (knownSoc.has(handle.toLowerCase()) || found.has(key)) continue;
@@ -55,7 +76,8 @@ let added = 0;
 for (const x of found.values()) {
   const id = 'web-' + slug(x.key.replace(/^(web|fb|ig):/, ''));
   const st = D.stores[id] || (added++, D.stores[id] = { name: x.name, cat: x.cat, type: x.type, emirates: [], perm: 'not-asked', online: x.online || '', notes: 'Found through search results.', channels: [], branches: [], local: true, social: {} });
-  if (!st.emirates.includes(x.city)) st.emirates.push(x.city);
+  for (const c of x.city === 'All' ? CITIES : [x.city]) if (!st.emirates.includes(c)) st.emirates.push(c);
+  if (x.city === 'All') st.local = false;
   if (x.social) st.social = Object.assign({}, x.social, st.social || {});
 }
 fs.writeFileSync(OUT, JSON.stringify([...found.values()], null, 0));
