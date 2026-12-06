@@ -47,9 +47,29 @@ let AREAS = {}; try { AREAS = JSON.parse(fs.readFileSync(new URL('areas.json', R
 let LOCAL = []; try { LOCAL = JSON.parse(fs.readFileSync(new URL('scripts/local-shops.json', ROOT), 'utf8')); } catch {}
 const LOCAL_CATS = new Set(['grocery', 'bakery', 'chemist']);
 const clean = (u) => String(u || '').split(';')[0].trim();
+// Emergency places for the SOS page → emergency/em-<ISO>.json = { at, emirate, rows: [[name, type, lat, lng, phone, open24h, area]] }
+fs.mkdirSync(new URL('emergency/', ROOT), { recursive: true });
+const EM_TYPE = (t) => t.amenity === 'hospital' || t.healthcare === 'hospital' ? 'hospital' : ['clinic', 'doctors'].includes(t.amenity) || ['clinic', 'doctor', 'centre'].includes(t.healthcare) ? 'clinic' : t.amenity === 'pharmacy' || t.healthcare === 'pharmacy' ? 'pharmacy'
+  : t.amenity === 'police' ? 'police' : t.amenity === 'fire_station' ? 'fire' : t.emergency === 'ambulance_station' ? 'ambulance' : t.shop === 'tyres' ? 'tyres' : t.shop === 'car_repair' || t.craft === 'car_repair' || t.shop === 'motorcycle_repair' ? 'mechanic' : t.amenity === 'fuel' ? 'fuel' : '';
+const EM_LABEL = { hospital: 'Hospital', clinic: 'Clinic', pharmacy: 'Pharmacy', police: 'Police station', fire: 'Fire station', ambulance: 'Ambulance point', tyres: 'Tyre shop', mechanic: 'Mechanic', fuel: 'Petrol pump' };
+async function emergencyFor(city, iso, bb) {
+  const j = await overpass(`[out:json][timeout:150];(nwr["amenity"~"^(hospital|clinic|doctors|pharmacy|police|fire_station|fuel)$"]${bb};nwr["healthcare"~"^(hospital|clinic|pharmacy)$"]${bb};nwr["emergency"="ambulance_station"]${bb};nwr["shop"~"^(tyres|car_repair|motorcycle_repair)$"]${bb};nwr["craft"="car_repair"]${bb};);out center tags;`);
+  if (!j) { console.log(`✗ ${city}: emergency places not read (Overpass busy)`); return; }
+  const rows = [];
+  for (const el of j.elements || []) {
+    const t = el.tags || {}, ty = EM_TYPE(t), p = pos(el); if (!ty || p[0] == null) continue;
+    const name = (t['name:en'] || t.name || t.brand || (t.operator ? `${t.operator} ${EM_LABEL[ty].toLowerCase()}` : EM_LABEL[ty])).trim().slice(0, 80);
+    rows.push([name, ty, Math.round(p[0] * 1e5) / 1e5, Math.round(p[1] * 1e5) / 1e5, clean(t.phone || t['contact:phone'] || t['emergency:phone'] || ''), t.opening_hours === '24/7' || t.emergency === 'yes' ? 1 : 0, (t['addr:suburb'] || t['addr:street'] || '').slice(0, 50)]);
+  }
+  fs.writeFileSync(new URL(`emergency/em-${iso}.json`, ROOT), JSON.stringify({ at: new Date().toISOString(), emirate: city, rows }));
+  const c = {}; for (const r of rows) c[r[1]] = (c[r[1]] || 0) + 1;
+  console.log(`✓ ${city} emergency: ${Object.entries(c).map(([k, v]) => `${k} ${v}`).join(', ')}`);
+}
 let ok = 0;
 for (const [city, [iso, [s, w, n, e]]] of Object.entries(CITIES)) {
   const bb = `(${s},${w},${n},${e})`;
+  await emergencyFor(city, iso, bb);
+  if (process.env.EMERGENCY_ONLY) { await sleep(5000); continue; }
   const sel = Object.values(CATS).flat().map((kv) => { const [k, v] = kv.split('='); return `nwr["${k}"="${v}"]["name"]${bb};`; }).join('');
   const j = process.env.AREAS_ONLY ? { elements: null } : await overpass(`[out:json][timeout:180];(${sel});out center tags;`);
   const wj = process.env.AREAS_ONLY ? null : await overpass(`[out:json][timeout:120];(nwr["shop"]["website"]${bb};nwr["shop"]["contact:website"]${bb};nwr["craft"]["website"]${bb};);out center tags;`);
@@ -85,6 +105,7 @@ for (const [city, [iso, [s, w, n, e]]] of Object.entries(CITIES)) {
   fs.writeFileSync(new URL('areas.json', ROOT), JSON.stringify({ at: new Date().toISOString(), ems: AREAS }));
   await sleep(8000);
 }
+if (process.env.EMERGENCY_ONLY) process.exit(0);
 fs.writeFileSync(new URL('scripts/local-shops.json', ROOT), JSON.stringify(LOCAL, null, 0));
 console.log(`${LOCAL.length} local shops list a website or social page.`);
 fs.writeFileSync(new URL('areas.json', ROOT), JSON.stringify({ at: new Date().toISOString(), ems: AREAS }));

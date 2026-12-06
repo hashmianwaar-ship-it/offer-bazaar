@@ -16,19 +16,25 @@ const SVC_KEYS = SVC.map((x) => x[0]);
 const REFURB_RE = /\b(refurbished|renewed|open[ -]?box|pre-?owned|certified used|like new)\b/i;
 const isRefurb = (o) => !!o && (o.refurb || storeOf(o.storeId)?.type === 'refurb' || REFURB_RE.test(o.title || ''));
 // Store groups for the Stores page
-const STORE_GROUPS = [
+const STORE_GROUPS = [ // first match wins: special kinds of store, then what the store sells (its category)
   ['expiry', '⏳', (s) => !!s.nearExpiry],
-  ['groc', '🛒', (s) => ['hyper', 'super'].includes(s.type) && !/co-?op/i.test(s.name)],
-  ['coop', '🏪', (s) => /co-?op|cooperative/i.test(s.name)],
-  ['elec', '📱', (s) => s.type === 'elec'],
+  ['coop', '🏪', (s) => /co-?op|cooperative|utility stores/i.test(s.name)],
   ['refurb', '♻️', (s) => s.type === 'refurb'],
-  ['fash', '👗', (s) => s.type === 'fashion'],
-  ['home', '🛋️', (s) => s.type === 'home'],
-  ['health', '💊', (s) => ['pharmacy', 'optical', 'clinic', 'aesthetic'].includes(s.type)],
   ['bulk', '📦', (s) => s.type === 'wholesale'],
   ['ent', '🎬', (s) => s.type === 'ent'],
   ['food', '🍽️', (s) => s.type === 'food'],
-  ['svc', '🛎️', (s) => ['salon', 'laundry', 'carwash', 'gym', 'tailor', 'repair', 'vet', 'fun', 'play', 'travel', 'hotel', 'shop', 'jewel'].includes(s.type)],
+  ['svc', '🛎️', (s) => ['salon', 'laundry', 'carwash', 'gym', 'tailor', 'repair', 'vet', 'fun', 'play', 'travel', 'hotel'].includes(s.type)],
+  ['groc', '🛒', (s) => ['groc', 'fresh', 'bev'].includes(s.cat) || (['hyper', 'super'].includes(s.type) && !['fash', 'elec', 'appl', 'home', 'beau', 'kids', 'baby', 'sports', 'stat', 'pets', 'house'].includes(s.cat))],
+  ['elec', '📱', (s) => ['elec', 'mobile', 'appl'].includes(s.cat) || s.type === 'elec'],
+  ['fash', '👗', (s) => s.cat === 'fash' || s.type === 'fashion' || s.type === 'jewel'],
+  ['beau', '💄', (s) => s.cat === 'beau'],
+  ['health', '💊', (s) => s.cat === 'health' || ['pharmacy', 'optical', 'clinic', 'aesthetic'].includes(s.type)],
+  ['home', '🛋️', (s) => s.cat === 'home' || s.type === 'home'],
+  ['house', '🧺', (s) => s.cat === 'house'],
+  ['kids', '🧸', (s) => ['kids', 'baby'].includes(s.cat)],
+  ['sports', '🏏', (s) => s.cat === 'sports'],
+  ['stat', '📚', (s) => s.cat === 'stat'],
+  ['pets', '🐾', (s) => s.cat === 'pets'],
   ['other', '🏷️', () => true],
 ];
 const storeGroup = (s) => (STORE_GROUPS.find(([, , f]) => f(s)) || ['other'])[0];
@@ -56,7 +62,8 @@ const okId = (s) => /^[A-Za-z0-9_-]{1,64}$/.test(s || '');
 const pct = (o) => (o.was && o.now && o.was > o.now ? Math.round((1 - o.now / o.was) * 100) : 0);
 // Store logos (taken from each store's own site, see logos/logos.json): an <img> inside the badge, initials when there is none.
 window.STORE_LOGOS = window.STORE_LOGOS || {};
-const mark = (st) => { const f = st && window.STORE_LOGOS[st.id]; return f ? `<img class="slogo" src="${esc(f)}" alt="${esc(st.name || '')}" loading="lazy" onerror="this.replaceWith(document.createTextNode('${initials(st.name).replace(/'/g, '')}'))">` : initials(st?.name); };
+window.LOGO_LIGHT = window.LOGO_LIGHT || new Set(); // white logos: shown on a dark tile
+const mark = (st) => { const f = st && window.STORE_LOGOS[st.id]; return f ? `<img class="slogo${window.LOGO_LIGHT.has(st.id) ? ' ondark' : ''}" src="${esc(f)}" alt="${esc(st.name || '')}" loading="lazy" onerror="this.replaceWith(document.createTextNode('${initials(st.name).replace(/'/g, '')}'))">` : initials(st?.name); };
 // store name with its small logo in front (plain name when there is no logo)
 const lname = (st) => { if (!st) return ''; const f = window.STORE_LOGOS[st.id]; return `<span class="lname">${f ? `<img class="ilogo" src="${esc(f)}" alt="" loading="lazy" onerror="this.remove()">` : ''}${esc(st.name || '')}</span>`; };
 const initials = (n) => esc(String(n || '?').split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase());
@@ -287,7 +294,7 @@ function ean13Svg(raw) {
 }
 
 // ---------- routing ----------
-const SHOP_ROUTES = ['home', 'refurb', 'cards', 'services', 'near', 'more', 'credits', 'deals', 'bulk', 'expiry', 'flyers', 'stores', 'coupons', 'events', 'list', 'wallet', 'inbox', 'trending', 'new', 'partner', 'terms', 'compare', 'report', 'fuel'];
+const SHOP_ROUTES = ['home', 'emergency', 'refurb', 'cards', 'services', 'near', 'more', 'credits', 'deals', 'bulk', 'expiry', 'flyers', 'stores', 'coupons', 'events', 'list', 'wallet', 'inbox', 'trending', 'new', 'partner', 'terms', 'compare', 'report', 'fuel'];
 const CON_ROUTES = ['c-today', 'c-flyers', 'c-stores', 'c-reports', 'c-coupons', 'c-events', 'c-sources', 'c-subs'];
 function parseHash() {
   const h = decodeURIComponent(location.hash.slice(1));

@@ -19,7 +19,7 @@ function render(force) {
   } else {
     const ln = ME.list.filter((i) => !i.done).length, un = unread();
     $('#nav').innerHTML = L('home', t('offers'), ['home', 'trending', 'new', 'emirate', 'campaign'].includes(cur)) + L('flyers', t('flyers'), cur === 'flyers' || cur === 'fly') + L('deals', t('nav_deals'), SEG_OF[cur] === 'deals' || cur === 'offer') + L('compare', t('nav_compare'), cur === 'compare') + L('services', t('services'), SEG_OF[cur] === 'services') + L('stores', t('stores'), cur === 'stores' || cur === 'store' || cur === 'near') + L('coupons', t('coupons'), cur === 'coupons' || cur === 'events') + (team() ? L('c-today', t('team'), false, 'alt') : '');
-    $('#cityw').innerHTML = `<label class="cityp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9" r="2.5" fill="currentColor"/></svg><select id="city" aria-label="${esc(t('my_emirate'))}"><option value="">${esc(t('all_uae'))}</option>${EM.map((e) => `<option ${S.pf.em === e ? 'selected' : ''}>${esc(e)}</option>`).join('')}</select>${S.pf.em && (window.AREAS[S.pf.em] || []).length ? `<select id="area" class="areas" aria-label="${esc(t('area_pick'))}"><option value="">${esc(t('area_all', { e: S.pf.em }))}</option>${[...window.AREAS[S.pf.em]].sort((a, b) => areaLabel(a).localeCompare(areaLabel(b))).map((a) => `<option value="${esc(a[0])}" ${areaOf() === a[0] ? 'selected' : ''}>${esc(areaLabel(a))}</option>`).join('')}</select>` : ''}</label><button type="button" class="nearb${S.loc && !S.loc.area ? ' on' : ''}" id="nearbtn" aria-pressed="${!!(S.loc && !S.loc.area)}" aria-label="${esc(t(S.loc && !S.loc.area ? 'near_off' : 'near_me'))}" title="${esc(t(S.loc && !S.loc.area ? 'near_off' : 'near_me'))}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="3.5" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3" stroke="currentColor" stroke-width="2"/></svg><span>${esc(t('near_me'))}</span></button>`;
+    $('#cityw').innerHTML = `<label class="cityp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9" r="2.5" fill="currentColor"/></svg><select id="city" aria-label="${esc(t('my_emirate'))}"><option value="">${esc(t('all_uae'))}</option>${EM.map((e) => `<option ${S.pf.em === e ? 'selected' : ''}>${esc(e)}</option>`).join('')}</select>${S.pf.em && (window.AREAS[S.pf.em] || []).length ? `<select id="area" class="areas" aria-label="${esc(t('area_pick'))}"><option value="">${esc(t('area_all', { e: S.pf.em }))}</option>${[...window.AREAS[S.pf.em]].sort((a, b) => areaLabel(a).localeCompare(areaLabel(b))).map((a) => `<option value="${esc(a[0])}" ${areaOf() === a[0] ? 'selected' : ''}>${esc(areaLabel(a))}</option>`).join('')}</select>` : ''}</label><button type="button" class="nearb${S.loc && !S.loc.area ? ' on' : ''}" id="nearbtn" aria-pressed="${!!(S.loc && !S.loc.area)}" aria-label="${esc(t(S.loc && !S.loc.area ? 'near_off' : 'near_me'))}" title="${esc(t(S.loc && !S.loc.area ? 'near_off' : 'near_me'))}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="3.5" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3" stroke="currentColor" stroke-width="2"/></svg><span>${esc(t('near_me'))}</span></button><a id="sosbtn" class="sos" href="#emergency" aria-label="${esc(t('em_title'))}">SOS</a>`;
     const gq = $('#gq'); if (gq && document.activeElement !== gq) { gq.value = S.pf.q; gq.placeholder = t('search_ph'); }
     const sug = [...new Set(liveOffers().flatMap((o) => [o.title, o.brand, storeOf(o.storeId)?.name]).filter(Boolean))].slice(0, 300);
     if ($('#sugg').childElementCount !== sug.length) $('#sugg').innerHTML = sug.map((x) => `<option value="${esc(x)}">`).join('');
@@ -39,7 +39,7 @@ function render(force) {
   $('#foottext').innerHTML = `${esc(t('footer'))} <a href="#partner">${esc(t('p_footer'))}</a> · <a href="#credits">${esc(t('credits'))}</a> · <a href="#terms">${esc(t('terms'))}</a> · <a href="#report">${esc(t('rp_link'))}</a><div class="fdisc">${esc(t('disc_short'))} © 2026 Offer Bazaar. ${esc(t('rights'))}</div>`;
   if (con && S.ready && !team()) { $('#view').innerHTML = `<div class="pagehead"><h1>The console is for the content team</h1><p class="sub">Ask the owner for Contributor or Editor access.</p><p><a class="btn" href="#home">Back to offers</a></p></div>`; return; }
   const V = {
-    home: vHome, browse: vBrowse, refurb: vRefurb, cards: vCards, services: vServices, svc: vSvc, near: vNear, more: vMore, credits: vCredits, terms: vTerms, report: vReport, fuel: vFuel, compare: vCompare, deals: vDeals, bulk: vBulk, expiry: vExpiry, trending: vTrending, new: vNew, flyers: vFlyers, fly: vFly, stores: vStores, store: vStore, emirate: vEmirate, category: vCategory, campaign: vCampaign, offer: vOffer,
+    home: vHome, browse: vBrowse, emergency: vEmergency, refurb: vRefurb, cards: vCards, services: vServices, svc: vSvc, near: vNear, more: vMore, credits: vCredits, terms: vTerms, report: vReport, fuel: vFuel, compare: vCompare, deals: vDeals, bulk: vBulk, expiry: vExpiry, trending: vTrending, new: vNew, flyers: vFlyers, fly: vFly, stores: vStores, store: vStore, emirate: vEmirate, category: vCategory, campaign: vCampaign, offer: vOffer,
     coupons: vCoupons, events: vEvents, list: vList, wallet: vHome, inbox: vInbox, partner: vPartner,
     'c-today': cToday, 'c-flyers': cFlyers, 'c-flyer': cFlyer, 'c-stores': cStores, 'c-store': cEditStore, 'c-reports': cReports, 'c-coupons': cCoupons, 'c-events': cEvents, 'c-sources': cSources, 'c-subs': cSubs,
   }[cur] || vHome;
@@ -446,11 +446,13 @@ function vStores() {
   const withOffers = shown.filter((s) => cnt.get(s.id)).length;
   const row = (s) => { const n = cnt.get(s.id) || 0; return `<div class="sto"><a href="#store-${esc(s.id)}" class="grow" style="display:flex;gap:12px;align-items:center;text-decoration:none"><span class="mono" style="--k:${CATCOLOR[catKey(s.cat)]}">${mark(s)}</span><span><b>${esc(s.name)}</b>${S.loc && nearestBranch(s) ? ` <span class="kmb">${esc(kmTxt(nearestBranch(s).km))}</span>` : ''}<span>${n ? esc(t('live_offers', { n })) : esc((s.branches || []).length ? t('local_store', { n: s.branches.length }) : t('svc_soon'))} · ${esc(STYPES[s.type] || catName(s.cat))}${branchesIn(s, S.pf.em) ? ' · ' + esc(t(branchesIn(s, S.pf.em) === 1 ? 'br_near1' : 'br_near', { n: branchesIn(s, S.pf.em), e: S.pf.em })) : ''}</span></span></a><button class="small ${isFav(s.id) ? 'on' : ''}" data-act="fav" data-s="${esc(s.id)}" aria-pressed="${isFav(s.id)}">${esc(isFav(s.id) ? t('following') : t('follow'))}</button></div>`; };
   const body = g ? `<div class="stores">${list.map(row).join('')}</div>` : groups.map(([k, ic]) => { const l = list.filter((s) => storeGroup(s) === k); return l.length ? `<section class="sec"><div class="sech"><h2>${ic} ${esc(t('sg_' + k))} <span class="note">${l.length}</span></h2></div><div class="stores">${l.map(row).join('')}</div></section>` : ''; }).join('');
-  const live = g ? [] : shown.filter((s) => cnt.get(s.id)).sort((a, b) => (S.loc ? nk(a) - nk(b) : 0) || cnt.get(b.id) - cnt.get(a.id));
+  const live = shown.filter((s) => cnt.get(s.id) && (!g || storeGroup(s) === g)).sort((a, b) => (S.loc ? nk(a) - nk(b) : 0) || cnt.get(b.id) - cnt.get(a.id));
   const tile = (s) => `<a class="stile" href="#store-${esc(s.id)}"><span class="stl">${mark(s)}</span><b>${esc(s.name)}</b><span>${esc(t('live_offers', { n: cnt.get(s.id) }))}${S.loc && nearestBranch(s) ? ' · ' + esc(kmTxt(nearestBranch(s).km)) : ''}</span></a>`;
   const top = live.length ? `<section class="sec"><div class="sech"><h2>${esc(t('st_live'))} <span class="note">${live.length}</span></h2></div><div class="stiles">${live.map(tile).join('')}</div></section><div class="sech" style="margin-top:28px"><h2>${esc(t('st_dir'))} <span class="note">${shown.length}</span></h2></div><p class="note" style="margin:-6px 0 12px">${esc(t('st_dir_note'))}</p>` : '';
-  return `<div class="pagehead"><h1>${esc(t('stores'))}</h1>${hl([[shown.length, 'hl_stores'], [withOffers, 'hl_with_offers'], [groups.length, 'hl_cats']])}</div>${top}
+  return `<div class="pagehead"><h1>${esc(t('stores'))}</h1>${hl([[shown.length, 'hl_stores'], [withOffers, 'hl_with_offers'], [groups.length, 'hl_cats']])}</div>
+    <div class="catpick"><label class="note" for="sgrpSel">${esc(t('st_pick'))}</label> <select id="sgrpSel" data-act="sgrpsel"><option value="">${esc(t('all'))} (${shown.length})</option>${groups.map(([k, ic, l]) => `<option value="${esc(k)}"${g === k ? ' selected' : ''}>${ic} ${esc(t('sg_' + k))} (${l.length})</option>`).join('')}</select></div>
     <div class="chips" role="group" aria-label="${esc(t('category'))}">${chip('', esc(t('all')), shown.length, !g)}${groups.map(([k, ic, l]) => chip(k, `${ic} ${esc(t('sg_' + k))}`, l.length, g === k)).join('')}</div>
+    ${top}
     ${body || `<div class="empty"><b>${esc(t('no_match'))}</b></div>`}`;
 }
 function branchesBox(s) {
@@ -476,6 +478,32 @@ function contactLinks(s) {
   const wa = String(c.whatsapp || '').replace(/[^\d]/g, '').replace(/^0(?=3)/, '92'); if (wa.length >= 10) out.push(`<a class="btn" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">${esc(t('whatsapp'))}</a>`);
   if (/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(c.email || '')) out.push(`<a class="btn" href="mailto:${esc(c.email)}">${esc(c.email)}</a>`);
   return out.join('');
+}
+// Emergency: one-tap calls and the nearest hospitals, police, fire stations, tyre shops, mechanics… (OpenStreetMap, weekly)
+const EM_NUMBERS = [['1122', 'em_n_rescue'], ['15', 'em_n_police'], ['16', 'em_n_fire'], ['115', 'em_n_edhi'], ['130', 'em_n_motorway']];
+const EM_TYPES = [['hospital', '🏥'], ['clinic', '🩺'], ['pharmacy', '💊'], ['police', '🚓'], ['fire', '🚒'], ['ambulance', '🚑'], ['mechanic', '🔧'], ['tyres', '🛞'], ['fuel', '⛽']];
+const EM_CITY = { Karachi: ['PK-KHI', 24.92, 67.08], Lahore: ['PK-LHE', 31.52, 74.35], Islamabad: ['PK-ISB', 33.70, 73.05], Rawalpindi: ['PK-RWP', 33.58, 73.06], Faisalabad: ['PK-FSD', 31.42, 73.09], Multan: ['PK-MUX', 30.20, 71.47], Peshawar: ['PK-PEW', 34.01, 71.54], Quetta: ['PK-UET', 30.19, 67.01], Hyderabad: ['PK-HDD', 25.39, 68.37], Sialkot: ['PK-SKT', 32.49, 74.53], Gujranwala: ['PK-GRW', 32.16, 74.19] };
+const EMC = {};
+function emCity() {
+  if (S.loc) return Object.entries(EM_CITY).map(([c, v]) => [c, kmBetween(S.loc, { lat: v[1], lng: v[2] })]).sort((a, b) => a[1] - b[1])[0][0];
+  return EM_CITY[S.pf.em] ? S.pf.em : 'Karachi';
+}
+function vEmergency() {
+  const city = emCity(), iso = EM_CITY[city][0], type = S.emType || 'hospital';
+  if (!EMC[iso]) { EMC[iso] = 'loading'; fetch(`emergency/em-${iso}.json`).then((r) => r.ok ? r.json() : { rows: [] }).catch(() => ({ rows: [] })).then((j) => { EMC[iso] = j.rows || []; if (S.route.name === 'emergency') render(true); }); }
+  const rows = Array.isArray(EMC[iso]) ? EMC[iso].filter((r) => r[1] === type) : [];
+  const here = S.loc || { lat: EM_CITY[city][1], lng: EM_CITY[city][2] };
+  const list = rows.map((r) => ({ r, km: kmBetween(here, { lat: r[2], lng: r[3] }) })).sort((a, b) => a.km - b.km).slice(0, 12);
+  const tel = (n) => String(n || '').split(/[;,/]/)[0].replace(/[^\d+]/g, '');
+  const item = ({ r, km }) => `<li class="emrow"><div class="grow"><b>${esc(r[0])}</b>${r[5] ? ` <span class="badge ok">${esc(t('fu_24h'))}</span>` : ''}<div class="note">${esc([r[6], kmTxt(km)].filter(Boolean).join(' · '))}</div></div>
+    ${tel(r[4]).length >= 3 ? `<a class="btn small" href="tel:${esc(tel(r[4]))}">${esc(t('call'))}</a>` : ''}<a class="btn small pri" href="https://www.google.com/maps/dir/?api=1&destination=${r[2]},${r[3]}" target="_blank" rel="noopener">${esc(t('em_dir'))}</a></li>`;
+  return `<div class="pagehead"><h1>🆘 ${esc(t('em_title'))}</h1><p class="note">${esc(t('em_sub'))}</p></div>
+  <section class="emnums">${EM_NUMBERS.map(([n, k]) => `<a class="emcall" href="tel:${n}"><b>${n}</b><span>${esc(t(k))}</span></a>`).join('')}</section>
+  <section class="panel" style="margin-top:14px"><div class="sech"><h2>${esc(t('em_nearest'))}</h2>${S.loc ? `<span class="note">${esc(t('em_from_you', { c: city }))}</span>` : `<button class="pri" data-act="emloc">📍 ${esc(t('em_locate'))}</button>`}</div>
+  ${S.loc ? '' : `<p class="note">${esc(t('em_center', { c: city }))}</p>`}${S.emErr ? `<p class="note" style="color:var(--redt)">${esc(S.emErr)}</p>` : ''}
+  <div class="chips" role="group">${EM_TYPES.map(([k, ic]) => `<button class="chip${type === k ? ' on' : ''}" data-act="emtype" data-v="${k}" aria-pressed="${type === k}">${ic} ${esc(t('em_t_' + k))}</button>`).join('')}</div>
+  ${EMC[iso] === 'loading' ? `<p class="note">…</p>` : list.length ? `<ul class="list emlist">${list.map(item).join('')}</ul>` : `<p class="empty">${esc(t('em_none'))}</p>`}
+  <p class="note" style="margin-top:10px">${esc(t('em_note'))} <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></p></section>`;
 }
 // The store's own website (or one product page) inside Offer Bazaar, under our header. Sites that refuse to be framed
 // (X-Frame-Options / CSP frame-ancestors, checked weekly: store.embed === false) get a clear open-in-new-tab panel instead.
@@ -636,6 +664,7 @@ async function shopSubmit(e) {
   return false;
 }
 function shopChange(t0) {
+  if (t0.id === 'sgrpSel') { S.sgrp = t0.value; render(true); return true; }
   if (t0.id === 'lang') { LANG = t0.value; setMe({ lang: LANG }); render(true); return true; }
   if (t0.id === 'fcat') { S.pf.cat = t0.value; render(true); return true; }
   if (t0.id === 'fem') { S.pf.em = t0.value; setArea(''); setMe({ em: t0.value, area: '' }); render(true); return true; }
@@ -653,6 +682,8 @@ async function shopClick(a, b) {
   if (a === 'nearme') { askLocation(); return true; }
   if (a === 'cbank') { S.cardBank = b.dataset.v; S.cardKind = ''; render(true); return true; }
   if (a === 'sgrp') { S.sgrp = b.dataset.v; render(true); return true; }
+  if (a === 'emtype') { S.emType = b.dataset.v; render(true); return true; }
+  if (a === 'emloc') { if (!navigator.geolocation) { S.emErr = t('near_err'); render(true); return true; } navigator.geolocation.getCurrentPosition((p) => { S.loc = { lat: Math.round(p.coords.latitude * 1e4) / 1e4, lng: Math.round(p.coords.longitude * 1e4) / 1e4 }; S.emErr = ''; nearestCache.clear(); render(true); }, () => { S.emErr = t('near_err'); render(true); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }); return true; }
   if (a === 'rkind') { S.refKind = b.dataset.v; render(true); return true; }
   if (a === 'ckind') { S.cardKind = b.dataset.v; render(true); return true; }
   if (a === 'nearoff') { if (S.loc && S.loc.area) setMe({ area: '' }); S.loc = null; nearestCache.clear(); render(true); return true; }

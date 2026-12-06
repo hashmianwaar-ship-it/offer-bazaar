@@ -1,7 +1,9 @@
 """Store logos from each store's own website → logos/<storeId>.png|svg and logos/logos.json (read by the app).
 Order of preference: the logo the site declares (JSON-LD "logo"), an <img> marked as the logo in the header, then the
 largest app icon (apple-touch-icon, 120 px or more). robots.txt is respected; direct requests only (no Apify).
-Stores that already have a logo are skipped unless RELOGO=1. scripts/logo-sources.json can pin a URL or skip a store."""
+Stores that already have a logo are skipped unless RELOGO=1. When a site blocks direct requests its home page is read
+through Apify (a few cents for all of them); as a last resort the site's icon from Google's favicon service is used.
+Logos that are white or very light are marked "light" so the app shows them on a dark tile. scripts/logo-sources.json can pin a URL or skip a store."""
 import json, os, re, io, time, urllib.request, urllib.parse, urllib.robotparser, concurrent.futures as cf
 from PIL import Image
 UA = 'Mozilla/5.0 (compatible; OfferBazaarBot/1.0; +https://hashmianwaar-ship-it.github.io/offer-bazaar/)'
@@ -35,28 +37,49 @@ def candidates(html, base):
         size = int(sz.group(1)) if sz else (180 if 'apple' in m.group(1).lower() else 32)
         if h and size >= 120: icons.append((size, urllib.parse.urljoin(base, h.group(1))))
     return out + [u for _, u in sorted(icons, reverse=True)]
-def save(sid, url):
+TOKEN = os.environ.get('APIFY_TOKEN', '')
+def via_apify(url):
+    q = urllib.parse.urlencode({'url': url, 'formats': 'html', 'unwrap': 'true'})
+    req = urllib.request.Request('https://apify--web-fetch.apify.actor/?' + q, headers={'Authorization': 'Bearer ' + TOKEN})
+    with urllib.request.urlopen(req, timeout=120) as r: return r.read().decode('utf-8', 'replace')
+def is_light(im):  # a light logo on a transparent background (invisible on a white tile)
+    allpx = list(im.convert('RGBA').resize((48, 24)).getdata())
+    px = [p for p in allpx if p[3] > 40]
+    if len(px) < 20 or len(px) > 0.85 * len(allpx): return False
+    lum = sum((0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 for r, g, b, a in px) / len(px)
+    return lum > 0.86
+def save(sid, url, favicon=False):
     data, ct, _ = get(url)
     if len(data) < 200: raise Exception('image too small')
     if 'svg' in ct or url.lower().split('?')[0].endswith('.svg'):
         if b'<svg' not in data[:2000].lower(): raise Exception('not an svg')
-        dst = f'logos/{sid}.svg'; open(dst, 'wb').write(data); return dst
+        dst = f'logos/{sid}.svg'; open(dst, 'wb').write(data); return dst, False
     im = Image.open(io.BytesIO(data)); im.load(); im = im.convert('RGBA')
-    if im.width < 24 or im.height < 12: raise Exception('image too small')
+    if im.width < (64 if favicon else 24) or im.height < (64 if favicon else 12): raise Exception('image too small')
     bb = im.getbbox();  im = im.crop(bb) if bb else im
-    im.thumbnail((320, 160)); dst = f'logos/{sid}.png'; im.save(dst, optimize=True); return dst
+    im.thumbnail((320, 160)); dst = f'logos/{sid}.png'; im.save(dst, optimize=True); return dst, is_light(im)
 def one(sid, site, pin):
     if time.time() > DEADLINE: return sid, None, 'time budget used'
     try:
         urls = [pin] if pin else []
         if not urls:
             if not allowed(site): return sid, None, 'robots.txt'
-            body, _, final = get(site); urls = candidates(body.decode('utf-8', 'replace'), final)
+            try: body, _, final = get(site); html = body.decode('utf-8', 'replace')
+            except Exception:
+                html, final = (via_apify(site), site) if TOKEN else ('', site)
+            urls = candidates(html, final)
         for u in urls[:4]:
             try:
                 if not allowed(u): continue
-                return sid, {'file': save(sid, u), 'from': u}, 'ok'
+                f, light = save(sid, u)
+                return sid, {'file': f, 'from': u, **({'light': True} if light else {})}, 'ok'
             except Exception: continue
+        host = urllib.parse.urlparse(site).netloc
+        if host:
+            try:
+                f, light = save(sid, f'https://www.google.com/s2/favicons?domain={host}&sz=128', favicon=True)
+                return sid, {'file': f, 'from': 'site icon', **({'light': True} if light else {})}, 'ok'
+            except Exception: pass
         return sid, None, 'no logo found'
     except Exception as e: return sid, None, str(e)[:60]
 def main():
@@ -75,6 +98,11 @@ def main():
         for sid, res, why in ex.map(lambda j: one(*j), jobs):
             if res: old[sid] = res; ok += 1
             else: fail += 1
+    for k, v in old.items():  # light (white) logos already saved
+        if v['file'].endswith('.png') and 'light' not in v and os.path.exists(v['file']):
+            try:
+                if is_light(Image.open(v['file'])): v['light'] = True
+            except Exception: pass
     for k in pins.get('skip', []): old.pop(k, None)
     old = {k: v for k, v in old.items() if k in D['stores'] and os.path.exists(v['file'])}
     json.dump(old, open('logos/logos.json', 'w'), indent=1)

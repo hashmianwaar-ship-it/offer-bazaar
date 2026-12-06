@@ -8,6 +8,7 @@ on:
       skip_osm: { description: 'Skip the OpenStreetMap steps (yes/empty)', required: false, default: '' }
       skip_discover: { description: 'Skip the paid search discovery (yes/empty)', required: false, default: '' }
       discover_set: { description: 'Search set: all, local or national', required: false, default: 'all' }
+      emergency_only: { description: 'Only refresh the emergency places (yes/empty)', required: false, default: '' }
       recheck: { description: 'Re-check every store website once (yes/empty)', required: false, default: '' }
 permissions:
   contents: write
@@ -22,7 +23,7 @@ jobs:
         with:
           node-version: 20
       - name: Read branches from OpenStreetMap
-        if: ${{ inputs.areas_only == '' && inputs.skip_osm == '' }}
+        if: ${{ inputs.areas_only == '' && inputs.skip_osm == '' && inputs.emergency_only == '' }}
         run: node scripts/branches-pk.mjs
       - name: Local businesses and areas from OpenStreetMap
         if: ${{ inputs.skip_osm == '' }}
@@ -30,9 +31,10 @@ jobs:
         timeout-minutes: 60
         env:
           AREAS_ONLY: ${{ inputs.areas_only }}
+          EMERGENCY_ONLY: ${{ inputs.emergency_only }}
         run: node scripts/osm-pk.mjs
       - name: Find local shops' websites and social pages in search results
-        if: ${{ inputs.areas_only == '' && inputs.skip_discover == '' }}
+        if: ${{ inputs.areas_only == '' && inputs.skip_discover == '' && inputs.emergency_only == '' }}
         continue-on-error: true
         timeout-minutes: 60
         env:
@@ -41,7 +43,7 @@ jobs:
           DISCOVER_SET: ${{ inputs.discover_set || 'all' }}
         run: node scripts/discover-pk.mjs
       - name: Local stores, online shops and social links
-        if: ${{ inputs.areas_only == '' }}
+        if: ${{ inputs.areas_only == '' && inputs.emergency_only == '' }}
         continue-on-error: true
         timeout-minutes: 60
         env:
@@ -54,6 +56,8 @@ jobs:
         if: ${{ inputs.areas_only == '' }}
         continue-on-error: true
         timeout-minutes: 30
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
         run: |
           pip install --quiet pillow
           python3 scripts/logos-pk.py
@@ -61,7 +65,7 @@ jobs:
         run: |
           git config user.name "offer-bazaar-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A data.json services areas.json scripts/*.json logos
+          git add -A data.json services areas.json emergency scripts/*.json logos
           git diff --cached --quiet || git commit -m "Branches $(date -u +%F)"
           git pull --rebase --autostash -X theirs || git pull --rebase --autostash
           git push

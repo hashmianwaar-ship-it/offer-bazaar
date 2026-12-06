@@ -94,7 +94,7 @@ route();
   // Neighbourhood chains and branch locations (OpenStreetMap) ship as a file with the app and are merged into the store list.
   fetch('stores-extra.json').then((r) => (r.ok ? r.json() : null)).then((j) => { if (j) { window.EXTRA_STORES = j; mergeExtraStores(); render(true); } }).catch(() => {});
   fetch('areas.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.ems) { window.AREAS = j.ems; if (ME.area && !S.loc) setArea(ME.area); render(true); } }).catch(() => {});
-  fetch('logos/logos.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j) { for (const [k, v] of Object.entries(j)) window.STORE_LOGOS[k] = (window.LOGO_PACK && window.LOGO_PACK[k]) || v.file; render(true); } }).catch(() => {});
+  fetch('logos/logos.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j) { for (const [k, v] of Object.entries(j)) { if (v.light) window.LOGO_LIGHT.add(k); } for (const [k, v] of Object.entries(j)) window.STORE_LOGOS[k] = (window.LOGO_PACK && window.LOGO_PACK[k]) || v.file; render(true); } }).catch(() => {});
   // In the app, logos come bundled in logos-pack-*.json (keeps it under its file limit); the site uses the files.
   if (!window.__STATIC) Promise.all([1, 2].map((n) => fetch('logos-pack-' + n + '.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})))).then((ps) => { const k = Object.assign({}, ...ps); if (Object.keys(k).length) { window.LOGO_PACK = k; Object.assign(window.STORE_LOGOS, k); render(true); } });
   fetch('fuel.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.prices) { window.FUEL = j; render(true); } }).catch(() => {});
