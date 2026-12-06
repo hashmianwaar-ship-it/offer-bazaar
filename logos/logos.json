@@ -5027,5 +5027,22 @@
  "web-catchnpack-pk": {
   "file": "logos/web-catchnpack-pk.png",
   "from": "site icon"
+ },
+ "naheed": {
+  "file": "logos/naheed.png",
+  "from": "https://media.naheed.pk/logo/stores/1/websitelogo_comp.png",
+  "light": true
+ },
+ "web-metro-pk": {
+  "file": "logos/web-metro-pk.png",
+  "from": "site icon"
+ },
+ "web-meato-pk": {
+  "file": "logos/web-meato-pk.png",
+  "from": "site icon"
+ },
+ "web-alfalahelectronics-com": {
+  "file": "logos/web-alfalahelectronics-com.png",
+  "from": "site icon"
  }
 }
