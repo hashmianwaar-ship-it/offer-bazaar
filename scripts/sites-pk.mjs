@@ -22,7 +22,7 @@ const socialOf = (v, k) => { if (!v) return ''; const m = { fb: /facebook\.com\/
 const BAD_SOC = /^(sharer|share|tr|plugins|dialog|login|groups\/?$|pages\/?$|p|explore|reel|watch|hashtag|intent|profile\.php)$/i;
 
 // 1. local shops → store pages
-let L = []; try { L = JSON.parse(fs.readFileSync(new URL('scripts/local-shops.json', import.meta.url), 'utf8')); } catch {}
+let L = []; try { L = JSON.parse(fs.readFileSync(new URL('local-shops.json', import.meta.url), 'utf8')); } catch {}
 const groups = new Map();
 for (const x of L) { const k = norm(x.name) || slug(x.name); if (!k) continue; (groups.get(k) || groups.set(k, []).get(k)).push(x); }
 let addedLocal = 0;

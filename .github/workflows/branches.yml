@@ -5,40 +5,50 @@ on:
   workflow_dispatch:
     inputs:
       areas_only: { description: 'Only refresh area names (yes/empty)', required: false, default: '' }
+      skip_osm: { description: 'Skip the OpenStreetMap steps (yes/empty)', required: false, default: '' }
 permissions:
   contents: write
 concurrency: branches
 jobs:
   branches:
     runs-on: ubuntu-latest
-    timeout-minutes: 100
+    timeout-minutes: 170
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
       - name: Read branches from OpenStreetMap
-        if: ${{ inputs.areas_only == '' }}
+        if: ${{ inputs.areas_only == '' && inputs.skip_osm == '' }}
         run: node scripts/branches-pk.mjs
       - name: Local businesses and areas from OpenStreetMap
+        if: ${{ inputs.skip_osm == '' }}
         continue-on-error: true
         timeout-minutes: 40
         env:
           AREAS_ONLY: ${{ inputs.areas_only }}
         run: node scripts/osm-pk.mjs
-      - name: Local stores, online shops and social links
+      - name: Find local shops' websites and social pages in search results
         if: ${{ inputs.areas_only == '' }}
         continue-on-error: true
         timeout-minutes: 30
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: node scripts/discover-pk.mjs
+      - name: Local stores, online shops and social links
+        if: ${{ inputs.areas_only == '' }}
+        continue-on-error: true
+        timeout-minutes: 45
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          MAX_SITES: 500
         run: node scripts/sites-pk.mjs
       - name: Save
         run: |
           git config user.name "offer-bazaar-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data.json
-          git add services areas.json scripts/local-shops.json 2>/dev/null || true
+          git add services areas.json scripts/local-shops.json scripts/discovered.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Branches $(date -u +%F)"
           git pull --rebase -X theirs || git pull --rebase
           git push
