@@ -1,0 +1,371 @@
+{
+ "note": "Bank card discounts read from each bank's own offer pages. Pay with that bank's card; the bank's terms apply.",
+ "banks": {
+  "habibmetro": {
+   "name": "HabibMetro",
+   "url": "https://www.habibmetro.com/offers/"
+  },
+  "bahl": {
+   "name": "Bank AL Habib",
+   "url": "https://www.bankalhabib.com/"
+  }
+ },
+ "stores": {
+  "card-taipan-pearl-continental": {
+   "name": "Taipan (Pearl Continental)",
+   "type": "food",
+   "cat": "food",
+   "emirates": [
+    "Islamabad",
+    "Rawalpindi"
+   ],
+   "branches": [],
+   "online": "",
+   "perm": "not-asked",
+   "cardOffer": "HabibMetro"
+  },
+  "card-marcopolo-pearl-continental": {
+   "name": "Marcopolo (Pearl Continental)",
+   "type": "food",
+   "cat": "food",
+   "emirates": [
+    "Islamabad",
+    "Rawalpindi"
+   ],
+   "branches": [],
+   "online": "",
+   "perm": "not-asked",
+   "cardOffer": "HabibMetro"
+  },
+  "card-jason-steak-house-pearl-continental": {
+   "name": "Jason Steak House (Pearl Continental)",
+   "type": "food",
+   "cat": "food",
+   "emirates": [
+    "Islamabad",
+    "Rawalpindi"
+   ],
+   "branches": [],
+   "online": "",
+   "perm": "not-asked",
+   "cardOffer": "HabibMetro"
+  },
+  "card-bakers-boutique-pearl-continental": {
+   "name": "Bakers Boutique (Pearl Continental)",
+   "type": "food",
+   "cat": "food",
+   "emirates": [
+    "Islamabad",
+    "Rawalpindi"
+   ],
+   "branches": [],
+   "online": "",
+   "perm": "not-asked",
+   "cardOffer": "HabibMetro"
+  },
+  "card-bukhara-pearl-continental": {
+   "name": "Bukhara (Pearl Continental)",
+   "type": "food",
+   "cat": "food",
+   "emirates": [
+    "Islamabad",
+    "Rawalpindi"
+   ],
+   "branches": [],
+   "online": "",
+   "perm": "not-asked",
+   "cardOffer": "HabibMetro"
+  },
+  "card-frontpage-pearl-continental": {
+   "name": "Frontpage (Pearl Continental)",
+   "type": "food",
+   "cat": "food",
+   "emirates": [
+    "Islamabad",
+    "Rawalpindi"
+   ],
+   "branches": [],
+   "online": "",
+   "perm": "not-asked",
+   "cardOffer": "HabibMetro"
+  },
+  "card-bar-b-q-tonight": {
+   "name": "Bar B Q Tonight",
+   "type": "food",
+   "cat": "food",
+   "emirates": [
+    "Islamabad",
+    "Rawalpindi"
+   ],
+   "branches": [],
+   "online": "",
+   "perm": "not-asked",
+   "cardOffer": "HabibMetro"
+  },
+  "card-steak-by-cfu": {
+   "name": "Steak by CFU",
+   "type": "food",
+   "cat": "food",
+   "emirates": [
+    "Karachi"
+   ],
+   "branches": [],
+   "online": "",
+   "perm": "not-asked",
+   "cardOffer": "Bank AL Habib"
+  },
+  "card-bar-bq-tonight": {
+   "name": "Bar BQ Tonight",
+   "type": "food",
+   "cat": "food",
+   "emirates": [
+    "Karachi"
+   ],
+   "branches": [],
+   "online": "",
+   "perm": "not-asked",
+   "cardOffer": "Bank AL Habib"
+  }
+ },
+ "flyers": {
+  "card-habibmetro": {
+   "storeId": "card-bar-b-q-tonight",
+   "storeName": "HabibMetro",
+   "title": "HabibMetro card offers",
+   "sourceUrl": "https://www.habibmetro.com/offers/",
+   "status": "published",
+   "start": "2026-12-06",
+   "end": "2027-12-06",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi",
+    "Faisalabad",
+    "Multan",
+    "Peshawar",
+    "Quetta",
+    "Hyderabad",
+    "Sialkot",
+    "Gujranwala"
+   ],
+   "pages": [],
+   "count": 7,
+   "card": true
+  },
+  "card-bahl": {
+   "storeId": "card-bar-bq-tonight",
+   "storeName": "Bank AL Habib",
+   "title": "Bank AL Habib card offers",
+   "sourceUrl": "https://www.bankalhabib.com/",
+   "status": "published",
+   "start": "2026-12-06",
+   "end": "2027-12-06",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi",
+    "Faisalabad",
+    "Multan",
+    "Peshawar",
+    "Quetta",
+    "Hyderabad",
+    "Sialkot",
+    "Gujranwala"
+   ],
+   "pages": [],
+   "count": 2,
+   "card": true
+  }
+ },
+ "offers": {
+  "card-habibmetro-taipan-pearl-continental-islamabad-rawalpindi": {
+   "flyerId": "card-habibmetro",
+   "storeId": "card-taipan-pearl-continental",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Islamabad",
+    "Rawalpindi"
+   ],
+   "card": "HabibMetro",
+   "bank": "habibmetro",
+   "auto": true,
+   "svc": "food",
+   "title": "40% off with HabibMetro Platinum cards",
+   "promo": "40% OFF · HabibMetro card",
+   "unit": "Platinum cards: 40% off or Rs.8000, whichever is lower; Gold & Premium cards: 30% off or Rs.4500, whichever is lower (Min Spend of Rs.2000)",
+   "end": "2026-12-13",
+   "url": "https://www.habibmetro.com/offer-city/islamabad/rawalpindi/"
+  },
+  "card-habibmetro-marcopolo-pearl-continental-islamabad-rawalpindi": {
+   "flyerId": "card-habibmetro",
+   "storeId": "card-marcopolo-pearl-continental",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Islamabad",
+    "Rawalpindi"
+   ],
+   "card": "HabibMetro",
+   "bank": "habibmetro",
+   "auto": true,
+   "svc": "food",
+   "title": "40% off with HabibMetro Platinum cards",
+   "promo": "40% OFF · HabibMetro card",
+   "unit": "Platinum cards: 40% off or Rs.8000, whichever is lower; Gold & Premium cards: 30% off or Rs.4500, whichever is lower (Min Spend of Rs.2000)",
+   "end": "2026-12-13",
+   "url": "https://www.habibmetro.com/offer-city/islamabad/rawalpindi/"
+  },
+  "card-habibmetro-jason-steak-house-pearl-continental-islamabad-rawalpindi": {
+   "flyerId": "card-habibmetro",
+   "storeId": "card-jason-steak-house-pearl-continental",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Islamabad",
+    "Rawalpindi"
+   ],
+   "card": "HabibMetro",
+   "bank": "habibmetro",
+   "auto": true,
+   "svc": "food",
+   "title": "40% off with HabibMetro Platinum cards",
+   "promo": "40% OFF · HabibMetro card",
+   "unit": "Platinum cards: 40% off or Rs.8000, whichever is lower; Gold & Premium cards: 30% off or Rs.4500, whichever is lower (Min Spend of Rs.2000)",
+   "end": "2026-12-13",
+   "url": "https://www.habibmetro.com/offer-city/islamabad/rawalpindi/"
+  },
+  "card-habibmetro-bakers-boutique-pearl-continental-islamabad-rawalpindi": {
+   "flyerId": "card-habibmetro",
+   "storeId": "card-bakers-boutique-pearl-continental",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Islamabad",
+    "Rawalpindi"
+   ],
+   "card": "HabibMetro",
+   "bank": "habibmetro",
+   "auto": true,
+   "svc": "food",
+   "title": "40% off with HabibMetro Platinum cards",
+   "promo": "40% OFF · HabibMetro card",
+   "unit": "Platinum cards: 40% off or Rs.8000, whichever is lower; Gold & Premium cards: 30% off or Rs.4500, whichever is lower (Min Spend of Rs.2000)",
+   "end": "2026-12-13",
+   "url": "https://www.habibmetro.com/offer-city/islamabad/rawalpindi/"
+  },
+  "card-habibmetro-bukhara-pearl-continental-islamabad-rawalpindi": {
+   "flyerId": "card-habibmetro",
+   "storeId": "card-bukhara-pearl-continental",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Islamabad",
+    "Rawalpindi"
+   ],
+   "card": "HabibMetro",
+   "bank": "habibmetro",
+   "auto": true,
+   "svc": "food",
+   "title": "40% off with HabibMetro Platinum cards",
+   "promo": "40% OFF · HabibMetro card",
+   "unit": "Platinum cards: 40% off or Rs.8000, whichever is lower; Gold & Premium cards: 30% off or Rs.4500, whichever is lower (Min Spend of Rs.2000)",
+   "end": "2026-12-13",
+   "url": "https://www.habibmetro.com/offer-city/islamabad/rawalpindi/"
+  },
+  "card-habibmetro-frontpage-pearl-continental-islamabad-rawalpindi": {
+   "flyerId": "card-habibmetro",
+   "storeId": "card-frontpage-pearl-continental",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Islamabad",
+    "Rawalpindi"
+   ],
+   "card": "HabibMetro",
+   "bank": "habibmetro",
+   "auto": true,
+   "svc": "food",
+   "title": "40% off with HabibMetro Platinum cards",
+   "promo": "40% OFF · HabibMetro card",
+   "unit": "Platinum cards: 40% off or Rs.8000, whichever is lower; Gold & Premium cards: 30% off or Rs.4500, whichever is lower (Min Spend of Rs.2000)",
+   "end": "2026-12-13",
+   "url": "https://www.habibmetro.com/offer-city/islamabad/rawalpindi/"
+  },
+  "card-habibmetro-bar-b-q-tonight-islamabad-rawalpindi": {
+   "flyerId": "card-habibmetro",
+   "storeId": "card-bar-b-q-tonight",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Islamabad",
+    "Rawalpindi"
+   ],
+   "card": "HabibMetro",
+   "bank": "habibmetro",
+   "auto": true,
+   "svc": "food",
+   "title": "35% off with HabibMetro Platinum cards",
+   "promo": "35% OFF · HabibMetro card",
+   "unit": "Platinum cards: 35% off or Rs.3000, whichever is lower (Fridays & Saturdays); Gold cards: 25% off or Rs.2000, whichever is lower (Fridays & Saturdays)",
+   "end": "2026-12-13",
+   "url": "https://www.habibmetro.com/offer-city/islamabad/rawalpindi/"
+  },
+  "card-bahl-steak-by-cfu-karachi": {
+   "flyerId": "card-bahl",
+   "storeId": "card-steak-by-cfu",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Karachi"
+   ],
+   "card": "Bank AL Habib",
+   "bank": "bahl",
+   "auto": true,
+   "svc": "food",
+   "title": "30% off with Bank AL Habib cards",
+   "promo": "30% OFF · Bank AL Habib card",
+   "unit": "Up to Rs 3,000 off; Bank AL Habib Visa Debit Platinum only; one transaction per card per day; up to 4 transactions in the campaign",
+   "end": "2027-02-28",
+   "url": "https://www.bankalhabib.com/discounts-platinum/steak_by_cfu"
+  },
+  "card-bahl-bar-bq-tonight-karachi": {
+   "flyerId": "card-bahl",
+   "storeId": "card-bar-bq-tonight",
+   "cat": "food",
+   "was": null,
+   "now": null,
+   "start": "2026-12-06",
+   "emirates": [
+    "Karachi"
+   ],
+   "card": "Bank AL Habib",
+   "bank": "bahl",
+   "auto": true,
+   "svc": "food",
+   "title": "15% off with Bank AL Habib cards",
+   "promo": "15% OFF · Bank AL Habib card",
+   "unit": "Up to Rs 1,500 off; Platinum debit card; POS transactions only; one transaction per card per day",
+   "end": "2027-01-31",
+   "url": "https://www.bankalhabib.com/discounts-platinum/bar_bq_tonight"
+  }
+ }
+}

@@ -1,0 +1,1004 @@
+{
+ "stores": {
+  "carrefour-pk": {
+   "name": "Carrefour",
+   "cat": "groc",
+   "type": "hyper",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi",
+    "Faisalabad"
+   ],
+   "perm": "not-asked",
+   "online": "https://www.carrefour.pk",
+   "notes": "Online prices read daily from carrefour.pk deal pages.",
+   "channels": [
+    {
+     "id": "web",
+     "type": "website",
+     "url": "https://www.carrefour.pk",
+     "cadence": "daily",
+     "last": ""
+    }
+   ],
+   "branches": []
+  },
+  "alfatah": {
+   "name": "Al-Fatah",
+   "cat": "groc",
+   "type": "hyper",
+   "emirates": [
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi"
+   ],
+   "perm": "not-asked",
+   "online": "https://alfatah.pk",
+   "notes": "Online prices read daily from alfatah.pk sale collections.",
+   "channels": [
+    {
+     "id": "web",
+     "type": "website",
+     "url": "https://alfatah.pk",
+     "cadence": "daily",
+     "last": ""
+    }
+   ],
+   "branches": []
+  },
+  "imtiaz": {
+   "name": "Imtiaz",
+   "cat": "groc",
+   "type": "hyper",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Hyderabad",
+    "Gujranwala",
+    "Sialkot",
+    "Faisalabad"
+   ],
+   "perm": "not-asked",
+   "online": "https://imtiaz.com.pk",
+   "notes": "",
+   "channels": [
+    {
+     "id": "web",
+     "type": "website",
+     "url": "https://imtiaz.com.pk",
+     "cadence": "daily",
+     "last": ""
+    }
+   ],
+   "branches": []
+  },
+  "naheed": {
+   "name": "Naheed",
+   "cat": "groc",
+   "type": "super",
+   "emirates": [
+    "Karachi"
+   ],
+   "perm": "not-asked",
+   "online": "https://www.naheed.pk",
+   "notes": "",
+   "channels": [
+    {
+     "id": "web",
+     "type": "website",
+     "url": "https://www.naheed.pk",
+     "cadence": "daily",
+     "last": ""
+    }
+   ],
+   "branches": []
+  },
+  "metro-pk": {
+   "name": "METRO",
+   "cat": "groc",
+   "type": "wholesale",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Faisalabad",
+    "Multan"
+   ],
+   "perm": "not-asked",
+   "online": "https://www.metro.pk",
+   "notes": "",
+   "channels": [
+    {
+     "id": "web",
+     "type": "website",
+     "url": "https://www.metro.pk",
+     "cadence": "daily",
+     "last": ""
+    }
+   ],
+   "branches": []
+  },
+  "chaseup": {
+   "name": "Chase Up",
+   "cat": "groc",
+   "type": "hyper",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Faisalabad",
+    "Multan"
+   ],
+   "perm": "not-asked",
+   "online": "",
+   "notes": "",
+   "channels": [],
+   "branches": []
+  },
+  "jalalsons": {
+   "name": "Jalal Sons",
+   "cat": "groc",
+   "type": "super",
+   "emirates": [
+    "Lahore"
+   ],
+   "perm": "not-asked",
+   "online": "",
+   "notes": "",
+   "channels": [],
+   "branches": []
+  },
+  "greenvalley": {
+   "name": "Green Valley",
+   "cat": "groc",
+   "type": "super",
+   "emirates": [
+    "Islamabad",
+    "Rawalpindi"
+   ],
+   "perm": "not-asked",
+   "online": "",
+   "notes": "",
+   "channels": [],
+   "branches": []
+  },
+  "pso": {
+   "name": "PSO",
+   "cat": "fuel",
+   "type": "fuel",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi",
+    "Faisalabad",
+    "Multan",
+    "Peshawar",
+    "Quetta",
+    "Hyderabad",
+    "Sialkot",
+    "Gujranwala"
+   ],
+   "perm": "not-asked",
+   "online": "https://psopk.com",
+   "notes": "",
+   "channels": [
+    {
+     "id": "web",
+     "type": "website",
+     "url": "https://psopk.com",
+     "cadence": "daily",
+     "last": ""
+    }
+   ],
+   "branches": []
+  },
+  "shell-pk": {
+   "name": "Shell",
+   "cat": "fuel",
+   "type": "fuel",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi",
+    "Faisalabad",
+    "Multan",
+    "Peshawar",
+    "Quetta",
+    "Hyderabad",
+    "Sialkot",
+    "Gujranwala"
+   ],
+   "perm": "not-asked",
+   "online": "https://www.shell.com.pk",
+   "notes": "",
+   "channels": [
+    {
+     "id": "web",
+     "type": "website",
+     "url": "https://www.shell.com.pk",
+     "cadence": "daily",
+     "last": ""
+    }
+   ],
+   "branches": []
+  },
+  "totalparco": {
+   "name": "TotalEnergies PARCO",
+   "cat": "fuel",
+   "type": "fuel",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi",
+    "Faisalabad",
+    "Multan",
+    "Peshawar",
+    "Quetta",
+    "Hyderabad",
+    "Sialkot",
+    "Gujranwala"
+   ],
+   "perm": "not-asked",
+   "online": "",
+   "notes": "",
+   "channels": [],
+   "branches": []
+  },
+  "attock": {
+   "name": "Attock Petroleum",
+   "cat": "fuel",
+   "type": "fuel",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi",
+    "Faisalabad",
+    "Multan",
+    "Peshawar",
+    "Quetta",
+    "Hyderabad",
+    "Sialkot",
+    "Gujranwala"
+   ],
+   "perm": "not-asked",
+   "online": "https://www.apl.com.pk",
+   "notes": "",
+   "channels": [
+    {
+     "id": "web",
+     "type": "website",
+     "url": "https://www.apl.com.pk",
+     "cadence": "daily",
+     "last": ""
+    }
+   ],
+   "branches": []
+  },
+  "go-pk": {
+   "name": "GO",
+   "cat": "fuel",
+   "type": "fuel",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi",
+    "Faisalabad",
+    "Multan",
+    "Peshawar",
+    "Quetta",
+    "Hyderabad",
+    "Sialkot",
+    "Gujranwala"
+   ],
+   "perm": "not-asked",
+   "online": "",
+   "notes": "",
+   "channels": [],
+   "branches": []
+  }
+ },
+ "flyers": {
+  "crfpk-deals": {
+   "storeId": "carrefour-pk",
+   "storeName": "Carrefour",
+   "title": "Carrefour online deals",
+   "sourceUrl": "https://www.carrefour.pk/mafpak/en/c/deals",
+   "status": "published",
+   "auto": true,
+   "seen": "2026-12-06",
+   "start": "2026-12-06",
+   "end": "2026-12-09",
+   "count": 18,
+   "campaign": "",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi",
+    "Faisalabad"
+   ],
+   "pages": [],
+   "draft": [],
+   "publishedAt": 1796530660094,
+   "createdAt": 1796530660094,
+   "featured": false
+  }
+ },
+ "offers": {
+  "ay99njy": {
+   "flyerId": "crfpk-deals",
+   "storeId": "carrefour-pk",
+   "title": "Brooke Bond Supreme 900 gr",
+   "refurb": false,
+   "brand": "Brooke Bond",
+   "cat": "bev",
+   "was": 1850,
+   "now": 1699,
+   "unit": "900 gr",
+   "promo": "8% OFF",
+   "deal": "",
+   "bb": "",
+   "per": "",
+   "start": "2026-12-06",
+   "end": "2026-12-09",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi",
+    "Faisalabad"
+   ],
+   "campaign": "",
+   "url": "https://www.carrefour.pk/mafpak/en/black-loose/brooke-bond-supreme-900g/p/42722",
+   "img": "",
+   "auto": true,
+   "createdAt": 1796530660092
+  },
+  "a1ilk296": {
+   "flyerId": "crfpk-deals",
+   "storeId": "carrefour-pk",
+   "title": "Olive Guard Canolive Premium Canola Oil, Sunflower Oil with Oilve Extract Pouch 1 lt (Pack of 5)",
+   "refurb": false,
+   "brand": "Olive Guard",
+   "cat": "groc",
+   "was": 3600,
+   "now": 3279,
+   "unit": "1 lt",
+   "promo": "9% OFF",
+   "deal": "",
+   "bb": "",
+   "per": "",
+   "start": "2026-12-06",
+   "end": "2026-12-09",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi",
+    "Faisalabad"
+   ],
+   "campaign": "",
+   "url": "https://www.carrefour.pk/mafpak/en/flavored-special-oils/canolive-pb-1ltrx5/p/56997",
+   "img": "",
+   "auto": true,
+   "createdAt": 1796530660092
+  },
+  "abcsyv6": {
+   "flyerId": "crfpk-deals",
+   "storeId": "carrefour-pk",
+   "title": "Dalda Fortified Cholesterol Free Canola Oil 1Litre (Pack of 5)",
+   "refurb": false,
+   "brand": "Dalda",
+   "cat": "groc",
+   "was": 3175,
+   "now": 3025,
+   "unit": "1Litre",
+   "promo": "5% OFF",
+   "deal": "",
+   "bb": "",
+   "per": "",
+   "start": "2026-12-06",
+   "end": "2026-12-09",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi",
+    "Faisalabad"
+   ],
+   "campaign": "",
+   "url": "https://www.carrefour.pk/mafpak/en/canola-oil/dalda-canola-oil-1ltrx5/p/36465",
+   "img": "",
+   "auto": true,
+   "createdAt": 1796530660092
+  },
+  "as06g2k": {
+   "flyerId": "crfpk-deals",
+   "storeId": "carrefour-pk",
+   "title": "Dalda Fortified Cooking Oil 4.5litre",
+   "refurb": false,
+   "brand": "Dalda",
+   "cat": "groc",
+   "was": 2965,
+   "now": 2825,
+   "unit": "4.5litre",
+   "promo": "5% OFF",
+   "deal": "",
+   "bb": "",
+   "per": "",
+   "start": "2026-12-06",
+   "end": "2026-12-09",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi",
+    "Faisalabad"
+   ],
+   "campaign": "",
+   "url": "https://www.carrefour.pk/mafpak/en/frying-oil/dalda-cooking-oil-bottle-4-5ltr/p/36447",
+   "img": "",
+   "auto": true,
+   "createdAt": 1796530660092
+  },
+  "a1qj4fz5": {
+   "flyerId": "crfpk-deals",
+   "storeId": "carrefour-pk",
+   "title": "Dalda Fortified Corn Oil Cholesterol Free 100% Pure 3 lts",
+   "refurb": false,
+   "brand": "Dalda",
+   "cat": "groc",
+   "was": 2330,
+   "now": 2135,
+   "unit": "3 lts",
+   "promo": "8% OFF",
+   "deal": "",
+   "bb": "",
+   "per": "",
+   "start": "2026-12-06",
+   "end": "2026-12-09",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi",
+    "Faisalabad"
+   ],
+   "campaign": "",
+   "url": "https://www.carrefour.pk/mafpak/en/corn-oil/dalda-corn-oil-bottle-fortified-3l/p/224956",
+   "img": "",
+   "auto": true,
+   "createdAt": 1796530660093
+  },
+  "a1gtxmy4": {
+   "flyerId": "crfpk-deals",
+   "storeId": "carrefour-pk",
+   "title": "Lipton Yellow Label Black Tea 900 gr",
+   "refurb": false,
+   "brand": "Lipton",
+   "cat": "bev",
+   "was": 1999,
+   "now": 1799,
+   "unit": "900 gr",
+   "promo": "10% OFF",
+   "deal": "",
+   "bb": "",
+   "per": "",
+   "start": "2026-12-06",
+   "end": "2026-12-09",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi",
+    "Faisalabad"
+   ],
+   "campaign": "",
+   "url": "https://www.carrefour.pk/mafpak/en/black-loose/lipton-yl-blk-tea-pouch-900g/p/286639",
+   "img": "",
+   "auto": true,
+   "createdAt": 1796530660093
+  },
+  "a1bbvleb": {
+   "flyerId": "crfpk-deals",
+   "storeId": "carrefour-pk",
+   "title": "MilkFields Full Cream Milk 1 lt",
+   "refurb": false,
+   "brand": "MilkFields",
+   "cat": "bev",
+   "was": 375,
+   "now": 335,
+   "unit": "1 lt",
+   "promo": "11% OFF",
+   "deal": "",
+   "bb": "",
+   "per": "",
+   "start": "2026-12-06",
+   "end": "2026-12-09",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi",
+    "Faisalabad"
+   ],
+   "campaign": "",
+   "url": "https://www.carrefour.pk/mafpak/en/uht-milk-full-fat/milkfields-uht-milk-1000ml/p/247310",
+   "img": "",
+   "auto": true,
+   "createdAt": 1796530660093
+  },
+  "a1unvzt9": {
+   "flyerId": "crfpk-deals",
+   "storeId": "carrefour-pk",
+   "title": "Milk Fields Full Cream Milk 1 lt (Pack of 12)",
+   "refurb": false,
+   "brand": "Milk Fields",
+   "cat": "bev",
+   "was": 4500,
+   "now": 4015,
+   "unit": "1 lt",
+   "promo": "11% OFF",
+   "deal": "",
+   "bb": "",
+   "per": "",
+   "start": "2026-12-06",
+   "end": "2026-12-09",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi",
+    "Faisalabad"
+   ],
+   "campaign": "",
+   "url": "https://www.carrefour.pk/mafpak/en/uht-milk-full-fat/milkfields-uht-milk-1000mlx12/p/247311",
+   "img": "",
+   "auto": true,
+   "createdAt": 1796530660093
+  },
+  "a1262pjv": {
+   "flyerId": "crfpk-deals",
+   "storeId": "carrefour-pk",
+   "title": "Nestle Bunyad powder milk 900 gr",
+   "refurb": false,
+   "brand": "Nestle",
+   "cat": "bev",
+   "was": 1860,
+   "now": 1649,
+   "unit": "900 gr",
+   "promo": "11% OFF",
+   "deal": "",
+   "bb": "",
+   "per": "",
+   "start": "2026-12-06",
+   "end": "2026-12-09",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi",
+    "Faisalabad"
+   ],
+   "campaign": "",
+   "url": "https://www.carrefour.pk/mafpak/en/powdered-milk/nestle-bunyad-powder-milk-910gm/p/160556",
+   "img": "",
+   "auto": true,
+   "createdAt": 1796530660093
+  },
+  "aowrvv0": {
+   "flyerId": "crfpk-deals",
+   "storeId": "carrefour-pk",
+   "title": "Nestle Everyday Powder Tea Whitener 850 gr",
+   "refurb": false,
+   "brand": "Nestle",
+   "cat": "bev",
+   "was": 1840,
+   "now": 1649,
+   "unit": "850 gr",
+   "promo": "10% OFF",
+   "deal": "",
+   "bb": "",
+   "per": "",
+   "start": "2026-12-06",
+   "end": "2026-12-09",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi",
+    "Faisalabad"
+   ],
+   "campaign": "",
+   "url": "https://www.carrefour.pk/mafpak/en/evaporated-plain-milk/nestle-everyday-850g/p/38355",
+   "img": "",
+   "auto": true,
+   "createdAt": 1796530660093
+  },
+  "a1p5g0fa": {
+   "flyerId": "crfpk-deals",
+   "storeId": "carrefour-pk",
+   "title": "Nestle Nido Growth 900 gr",
+   "refurb": false,
+   "brand": "Nestle",
+   "cat": "groc",
+   "was": 2500,
+   "now": 2189,
+   "unit": "900 gr",
+   "promo": "12% OFF",
+   "deal": "",
+   "bb": "",
+   "per": "",
+   "start": "2026-12-06",
+   "end": "2026-12-09",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi",
+    "Faisalabad"
+   ],
+   "campaign": "",
+   "url": "https://www.carrefour.pk/mafpak/en/powdered-milk/nestle-nido-fortigrow-900gm/p/178653",
+   "img": "",
+   "auto": true,
+   "createdAt": 1796530660093
+  },
+  "a1nii8tq": {
+   "flyerId": "crfpk-deals",
+   "storeId": "carrefour-pk",
+   "title": "Olper's Uht Milk 1.5 lt (Pack of 8)",
+   "refurb": false,
+   "brand": "Olper's",
+   "cat": "bev",
+   "was": 4480,
+   "now": 4199,
+   "unit": "1.5 lt",
+   "promo": "6% OFF",
+   "deal": "",
+   "bb": "",
+   "per": "",
+   "start": "2026-12-06",
+   "end": "2026-12-09",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi",
+    "Faisalabad"
+   ],
+   "campaign": "",
+   "url": "https://www.carrefour.pk/mafpak/en/uht-milk-full-fat/olpers-uht-milk-1-5ltrx8/p/33576",
+   "img": "",
+   "auto": true,
+   "createdAt": 1796530660093
+  },
+  "a1uw00k9": {
+   "flyerId": "crfpk-deals",
+   "storeId": "carrefour-pk",
+   "title": "Tapal Danedar Round Tea Bags (Pack of 80)",
+   "refurb": false,
+   "brand": "Tapal",
+   "cat": "bev",
+   "was": 1100,
+   "now": 935,
+   "unit": "",
+   "promo": "15% OFF",
+   "deal": "",
+   "bb": "",
+   "per": "",
+   "start": "2026-12-06",
+   "end": "2026-12-09",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi",
+    "Faisalabad"
+   ],
+   "campaign": "",
+   "url": "https://www.carrefour.pk/mafpak/en/black-bags/tapal-danedar-round-t-b-200gm/p/55435",
+   "img": "",
+   "auto": true,
+   "createdAt": 1796530660093
+  },
+  "algypy4": {
+   "flyerId": "crfpk-deals",
+   "storeId": "carrefour-pk",
+   "title": "Tapal Danedar Tea Zip Pouch 430 gr",
+   "refurb": false,
+   "brand": "Tapal",
+   "cat": "bev",
+   "was": 950,
+   "now": 889,
+   "unit": "430 gr",
+   "promo": "6% OFF",
+   "deal": "",
+   "bb": "",
+   "per": "",
+   "start": "2026-12-06",
+   "end": "2026-12-09",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi",
+    "Faisalabad"
+   ],
+   "campaign": "",
+   "url": "https://www.carrefour.pk/mafpak/en/black-loose/tapal-danedar-zip-pouch-430g/p/198399",
+   "img": "",
+   "auto": true,
+   "createdAt": 1796530660093
+  },
+  "a1c57jw2": {
+   "flyerId": "crfpk-deals",
+   "storeId": "carrefour-pk",
+   "title": "Crispo Hot'n Sour Noodles 250 gr",
+   "refurb": false,
+   "brand": "Crispo",
+   "cat": "groc",
+   "was": 165,
+   "now": 155,
+   "unit": "250 gr",
+   "promo": "6% OFF",
+   "deal": "",
+   "bb": "",
+   "per": "",
+   "start": "2026-12-06",
+   "end": "2026-12-09",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi",
+    "Faisalabad"
+   ],
+   "campaign": "",
+   "url": "https://www.carrefour.pk/mafpak/en/packet-noodles/crispo-hot-n-sour-noodles-250g/p/157843",
+   "img": "",
+   "auto": true,
+   "createdAt": 1796530660093
+  },
+  "a1toawih": {
+   "flyerId": "crfpk-deals",
+   "storeId": "carrefour-pk",
+   "title": "Dalda Olive Oil Pomace Tin 3 lt",
+   "refurb": false,
+   "brand": "Dalda",
+   "cat": "groc",
+   "was": 7500,
+   "now": 6899,
+   "unit": "3 lt",
+   "promo": "8% OFF",
+   "deal": "",
+   "bb": "",
+   "per": "",
+   "start": "2026-12-06",
+   "end": "2026-12-09",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi",
+    "Faisalabad"
+   ],
+   "campaign": "",
+   "url": "https://www.carrefour.pk/mafpak/en/olive-oil/dalda-pomace-olive-oil-tin-3ltr/p/36470",
+   "img": "",
+   "auto": true,
+   "createdAt": 1796530660093
+  },
+  "a1n1phhl": {
+   "flyerId": "crfpk-deals",
+   "storeId": "carrefour-pk",
+   "title": "Heinz Tomato Ketchup Bottle 295g",
+   "refurb": false,
+   "brand": "Heinz",
+   "cat": "groc",
+   "was": 695,
+   "now": 625,
+   "unit": "295g",
+   "promo": "10% OFF",
+   "deal": "",
+   "bb": "",
+   "per": "",
+   "start": "2026-12-06",
+   "end": "2026-12-09",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi",
+    "Faisalabad"
+   ],
+   "campaign": "",
+   "url": "https://www.carrefour.pk/mafpak/en/ketchup/heinz-tomato-ketchup-295g/p/313622",
+   "img": "",
+   "auto": true,
+   "createdAt": 1796530660093
+  },
+  "afki16j": {
+   "flyerId": "crfpk-deals",
+   "storeId": "carrefour-pk",
+   "title": "Knorr Chinese Hot & Sour Soup 51 gr",
+   "refurb": false,
+   "brand": "Knorr",
+   "cat": "groc",
+   "was": 169,
+   "now": 155,
+   "unit": "51 gr",
+   "promo": "8% OFF",
+   "deal": "",
+   "bb": "",
+   "per": "",
+   "start": "2026-12-06",
+   "end": "2026-12-09",
+   "emirates": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi",
+    "Faisalabad"
+   ],
+   "campaign": "",
+   "url": "https://www.carrefour.pk/mafpak/en/cup-noodles/knorr-dry-soup-hot-n-sour-51g/p/42762",
+   "img": "",
+   "auto": true,
+   "createdAt": 1796530660093
+  }
+ },
+ "coupons": {},
+ "events": {},
+ "sources": {
+  "crfpk-deals": {
+   "storeId": "carrefour-pk",
+   "title": "Carrefour online deals",
+   "url": "https://www.carrefour.pk/mafpak/en/c/deals",
+   "cat": "groc"
+  },
+  "crfpk-deals-p2": {
+   "storeId": "carrefour-pk",
+   "title": "Carrefour online deals (page 2)",
+   "url": "https://www.carrefour.pk/mafpak/en/c/deals?currentPage=1",
+   "cat": "groc"
+  },
+  "crfpk-deals-p3": {
+   "storeId": "carrefour-pk",
+   "title": "Carrefour online deals (page 3)",
+   "url": "https://www.carrefour.pk/mafpak/en/c/deals?currentPage=2",
+   "cat": "groc"
+  },
+  "crfpk-fresh-sixer": {
+   "storeId": "carrefour-pk",
+   "title": "Carrefour Fresh Sixer",
+   "url": "https://www.carrefour.pk/mafpak/en/c/promo-Fresh-Sixer",
+   "cat": "fresh"
+  },
+  "crfpk-lhh": {
+   "storeId": "carrefour-pk",
+   "title": "Carrefour offers",
+   "url": "https://www.carrefour.pk/mafpak/en/c/promo-LHH-Offers",
+   "cat": "mixed"
+  },
+  "af-pink-friday": {
+   "storeId": "alfatah",
+   "title": "Al-Fatah Pink Friday",
+   "url": "https://alfatah.pk/collections/pink-friday/products.json?limit=250",
+   "cat": "mixed",
+   "campaign": "white-friday"
+  },
+  "af-highlife": {
+   "storeId": "alfatah",
+   "title": "Al-Fatah Highlife sale",
+   "url": "https://alfatah.pk/collections/highlife-sale-1/products.json?limit=250",
+   "cat": "beau"
+  },
+  "af-remington": {
+   "storeId": "alfatah",
+   "title": "Al-Fatah Remington sale",
+   "url": "https://alfatah.pk/collections/remington-sale/products.json?limit=250",
+   "cat": "elec"
+  },
+  "af-oil-ghee": {
+   "storeId": "alfatah",
+   "title": "Al-Fatah oil & ghee",
+   "url": "https://alfatah.pk/collections/oil-ghee/products.json?limit=250",
+   "cat": "groc"
+  },
+  "af-tea-coffee": {
+   "storeId": "alfatah",
+   "title": "Al-Fatah tea & coffee",
+   "url": "https://alfatah.pk/collections/tea-coffee/products.json?limit=250",
+   "cat": "bev"
+  },
+  "af-milk": {
+   "storeId": "alfatah",
+   "title": "Al-Fatah milk & dairy drinks",
+   "url": "https://alfatah.pk/collections/milk-dairy-drinks/products.json?limit=250",
+   "cat": "bev"
+  },
+  "af-rice": {
+   "storeId": "alfatah",
+   "title": "Al-Fatah rice",
+   "url": "https://alfatah.pk/collections/rice-price-in-pakistan/products.json?limit=250",
+   "cat": "groc"
+  },
+  "af-pulses": {
+   "storeId": "alfatah",
+   "title": "Al-Fatah pulses",
+   "url": "https://alfatah.pk/collections/pulses/products.json?limit=250",
+   "cat": "groc"
+  },
+  "af-flour": {
+   "storeId": "alfatah",
+   "title": "Al-Fatah flour",
+   "url": "https://alfatah.pk/collections/flour-price-in-pakistan/products.json?limit=250",
+   "cat": "groc"
+  },
+  "af-cleaning": {
+   "storeId": "alfatah",
+   "title": "Al-Fatah cleaning",
+   "url": "https://alfatah.pk/collections/cleaning-products/products.json?limit=250",
+   "cat": "house"
+  },
+  "af-laundry": {
+   "storeId": "alfatah",
+   "title": "Al-Fatah laundry",
+   "url": "https://alfatah.pk/collections/laundry-fabric-care/products.json?limit=250",
+   "cat": "house"
+  },
+  "af-shampoo": {
+   "storeId": "alfatah",
+   "title": "Al-Fatah shampoo & conditioner",
+   "url": "https://alfatah.pk/collections/shampoo-conditioner/products.json?limit=250",
+   "cat": "beau"
+  },
+  "af-diapers": {
+   "storeId": "alfatah",
+   "title": "Al-Fatah diapers & wipes",
+   "url": "https://alfatah.pk/collections/diapers-wipes/products.json?limit=250",
+   "cat": "baby"
+  },
+  "af-kettles": {
+   "storeId": "alfatah",
+   "title": "Al-Fatah kettles & coffee makers",
+   "url": "https://alfatah.pk/collections/kettles-and-coffee-makers/products.json?limit=250",
+   "cat": "home"
+  },
+  "af-blenders": {
+   "storeId": "alfatah",
+   "title": "Al-Fatah juicers & blenders",
+   "url": "https://alfatah.pk/collections/juicer-blender-grinder/products.json?limit=250",
+   "cat": "home"
+  },
+  "af-electronics": {
+   "storeId": "alfatah",
+   "title": "Al-Fatah electronics",
+   "url": "https://alfatah.pk/collections/electronics-in-pakistan/products.json?limit=250",
+   "cat": "elec"
+  }
+ },
+ "meta": {
+  "updated": "2026-12-06",
+  "ranAt": "2026-12-06T04:17:40.095Z",
+  "runs": [
+   {
+    "id": "crfpk-deals",
+    "title": "Carrefour online deals",
+    "ok": true,
+    "found": 18,
+    "added": 18,
+    "changed": 0,
+    "drops": 0,
+    "gone": 0
+   }
+  ]
+ }
+}

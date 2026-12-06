@@ -1,0 +1,51 @@
+name: Refresh offers
+on:
+  schedule:
+    - cron: '23 1 * * *'   # every day at 06:23 Pakistan time
+  workflow_dispatch:       # "Run workflow" button for a manual refresh
+    inputs:
+      only: { description: 'Only these source ids (comma-separated prefixes); empty = all', required: false, default: '' }
+permissions:
+  contents: write
+concurrency: refresh
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Collect offers from store websites (Carrefour, Al-Fatah)
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          ONLY: ${{ inputs.only }}
+        timeout-minutes: 45
+        run: node scripts/collect.mjs
+      - name: Bank card offers
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: node scripts/card-collect-pk.mjs
+      - name: Petrol and diesel prices (OGRA, daily)
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: node scripts/fuel-pk.mjs
+      - name: Match grocery offers to Open Food Facts photos
+        continue-on-error: true
+        timeout-minutes: 14
+        run: node scripts/off-photos.mjs
+      - name: Rebuild the site and save
+        run: |
+          cp prices.json fuel.json card-offers.json app/
+          python3 scripts/build_site.py
+          git config user.name "offer-bazaar-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data.json card-offers.json prices.json fuel.json app/prices.json app/fuel.json app/card-offers.json index.html
+          git diff --cached --quiet || git commit -m "Refresh offers $(date -u +%F)"
+          git pull --rebase -X theirs || git pull --rebase
+          git push
