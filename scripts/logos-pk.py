@@ -21,22 +21,26 @@ def allowed(u):
         _rp[b] = rp
     return _rp[b].can_fetch('*', u)
 BAD = re.compile(r'footer|payment|visa|mastercard|partner|app-?store|google-?play|whatsapp|banner|slide|hero|loader|placeholder|icon-?(cart|search|user)', re.I)
-def candidates(html, base):
+def candidates(html, base, name=''):
     out = []
     for m in re.finditer(r'"logo"\s*:\s*(?:\{[^}]*?"url"\s*:\s*)?"([^"]+)"', html):
         out.append(urllib.parse.urljoin(base, m.group(1).replace('\\/', '/')))
     head = html[:max(html.lower().find('</header>'), 0) or 60000]
     for m in re.finditer(r'<img[^>]+>', head, re.I):
         tag = m.group(0)
-        if not re.search(r'logo', tag, re.I) or BAD.search(tag): continue
+        alt = (re.search(r'''alt=["']([^"']*)''', tag, re.I) or [None, ''])[1].lower()
+        named = len(name) > 2 and alt and (name.lower()[:12] in alt or alt in name.lower())
+        if not (re.search(r'logo|brand', tag, re.I) or named) or BAD.search(tag): continue
         src = re.search(r'''(?:data-src|srcset|src)=["']([^"'\s,]+)''', tag)
         if src and not src.group(1).startswith('data:'): out.append(urllib.parse.urljoin(base, src.group(1).replace('{width}', '400')))
     icons = []
     for m in re.finditer(r'''<link[^>]+rel=["'][^"']*(apple-touch-icon|icon)[^"']*["'][^>]*>''', html, re.I):
         h = re.search(r'''href=["']([^"']+)["']''', m.group(0)); sz = re.search(r'''sizes=["'](\d+)''', m.group(0))
         size = int(sz.group(1)) if sz else (180 if 'apple' in m.group(1).lower() else 32)
-        if h and size >= 120: icons.append((size, urllib.parse.urljoin(base, h.group(1))))
-    return out + [u for _, u in sorted(icons, reverse=True)]
+        if h and size >= 96: icons.append((size, urllib.parse.urljoin(base, h.group(1))))
+    og = re.search(r'''<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)''', html, re.I) or re.search(r'''<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image''', html, re.I)
+    ogs = ['OG:' + urllib.parse.urljoin(base, og.group(1))] if og else []
+    return out + [u for _, u in sorted(icons, reverse=True)] + ogs
 TOKEN = os.environ.get('APIFY_TOKEN', '')
 def via_apify(url):
     q = urllib.parse.urlencode({'url': url, 'formats': 'html', 'unwrap': 'true'})
@@ -53,6 +57,7 @@ def get_raw_apify(url):
     req = urllib.request.Request('https://apify--web-fetch.apify.actor/?' + q, headers={'Authorization': 'Bearer ' + TOKEN})
     with urllib.request.urlopen(req, timeout=120) as r: return r.read(), r.headers.get('Content-Type', ''), url
 def save(sid, url, favicon=False, pinned=False):
+    og = url.startswith('OG:'); url = url[3:] if og else url
     try: data, ct, _ = get(url)
     except Exception:
         if not (pinned and TOKEN): raise
@@ -63,9 +68,13 @@ def save(sid, url, favicon=False, pinned=False):
         dst = f'logos/{sid}.svg'; open(dst, 'wb').write(data); return dst, False
     im = Image.open(io.BytesIO(data)); im.load(); im = im.convert('RGBA')
     if im.width < (64 if favicon else 24) or im.height < (64 if favicon else 12): raise Exception('image too small')
+    if og:  # a sharing picture is a logo only if it is small-ish, not photo-like, and not a 1200x630 banner
+        colours = len(set(im.convert('RGB').resize((64, 64)).getdata()))
+        if im.width >= 1000 or not (0.7 <= im.width / im.height <= 4) or colours > 900: raise Exception('looks like a banner')
     bb = im.getbbox();  im = im.crop(bb) if bb else im
     im.thumbnail((320, 160)); dst = f'logos/{sid}.png'; im.save(dst, optimize=True); return dst, is_light(im)
-def one(sid, site, pin):
+APIFY_LEFT = [int(os.environ.get('LOGO_APIFY_MAX', '80'))]
+def one(sid, site, pin, name='', paid=False):
     if time.time() > DEADLINE: return sid, None, 'time budget used'
     try:
         urls = [pin] if pin else []
@@ -74,7 +83,11 @@ def one(sid, site, pin):
             try: body, _, final = get(site); html = body.decode('utf-8', 'replace')
             except Exception:
                 html, final = (via_apify(site), site) if TOKEN else ('', site)
-            urls = candidates(html, final)
+            urls = candidates(html, final, name)
+            if not urls and paid and TOKEN and APIFY_LEFT[0] > 0:  # blocked or script-built page: read it once through Apify
+                APIFY_LEFT[0] -= 1
+                try: html = via_apify(site); urls = candidates(html, site, name)
+                except Exception: pass
         for u in urls[:4]:
             try:
                 if not pin and not allowed(u): continue
@@ -87,6 +100,10 @@ def one(sid, site, pin):
                 f, light = save(sid, f'https://www.google.com/s2/favicons?domain={host}&sz=128', favicon=True)
                 return sid, {'file': f, 'from': 'site icon', **({'light': True} if light else {})}, 'ok'
             except Exception: pass
+            try:
+                f, light = save(sid, f'https://icons.duckduckgo.com/ip3/{host}.ico', favicon=True)
+                return sid, {'file': f, 'from': 'site icon', **({'light': True} if light else {})}, 'ok'
+            except Exception: pass
         return sid, None, 'no logo found'
     except Exception as e: return sid, None, str(e)[:60]
 def main():
@@ -94,16 +111,22 @@ def main():
     pins = json.load(open('scripts/logo-sources.json')) if os.path.exists('scripts/logo-sources.json') else {}
     old = json.load(open('logos/logos.json')) if os.path.exists('logos/logos.json') else {}
     relogo = os.environ.get('RELOGO') in ('1', 'yes', 'true')
+    small = os.environ.get('RELOGO_SMALL') in ('1', 'yes', 'true')
+    offers = D['offers'].values() if isinstance(D['offers'], dict) else D['offers']
+    dealers = {o.get('storeId') for o in offers}
     jobs = []
     for sid, s in D['stores'].items():
         site = (s.get('online') or '').strip()
         if sid in pins.get('skip', []) or (not site and sid not in pins.get('logos', {})): continue
-        if sid in old and os.path.exists(old[sid]['file']) and (not relogo or old[sid].get('from') == 'supplied'): continue  # supplied logos are never replaced
-        jobs.append((sid, site, pins.get('logos', {}).get(sid)))
+        have = sid in old and os.path.exists(old[sid]['file'])
+        if have and old[sid].get('from') == 'supplied': continue  # supplied logos are never replaced
+        if have and not relogo and not (small and old[sid].get('from') == 'site icon'): continue
+        jobs.append((sid, site, pins.get('logos', {}).get(sid), s.get('name', ''), sid in dealers))
+    jobs.sort(key=lambda j: not j[4])  # stores with live deals first
     ok = fail = 0
     with cf.ThreadPoolExecutor(12) as ex:
         for sid, res, why in ex.map(lambda j: one(*j), jobs):
-            if res: old[sid] = res; ok += 1
+            if res and not (sid in old and res.get('from') == 'site icon' and old[sid].get('from') != 'site icon'): old[sid] = res; ok += 1
             else: fail += 1
     for k, v in old.items():  # light (white) logos already saved
         if v['file'].endswith('.png') and 'light' not in v and os.path.exists(v['file']):

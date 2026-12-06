@@ -10,6 +10,8 @@ on:
       discover_set: { description: 'Search set: all, local or national', required: false, default: 'all' }
       emergency_only: { description: 'Only refresh the emergency places (yes/empty)', required: false, default: '' }
       recheck: { description: 'Re-check every store website once (yes/empty)', required: false, default: '' }
+      links_only: { description: 'Only check store links and logos (yes/empty)', required: false, default: '' }
+      relogo: { description: 'Look again for logos of stores that have only a small icon (yes/empty)', required: false, default: '' }
 permissions:
   contents: write
 concurrency: branches
@@ -23,10 +25,10 @@ jobs:
         with:
           node-version: 20
       - name: Read branches from OpenStreetMap
-        if: ${{ inputs.areas_only == '' && inputs.skip_osm == '' && inputs.emergency_only == '' }}
+        if: ${{ inputs.areas_only == '' && inputs.skip_osm == '' && inputs.emergency_only == '' && inputs.links_only == '' }}
         run: node scripts/branches-pk.mjs
       - name: Local businesses and areas from OpenStreetMap
-        if: ${{ inputs.skip_osm == '' }}
+        if: ${{ inputs.skip_osm == '' && inputs.links_only == '' }}
         continue-on-error: true
         timeout-minutes: 60
         env:
@@ -34,7 +36,7 @@ jobs:
           EMERGENCY_ONLY: ${{ inputs.emergency_only }}
         run: node scripts/osm-pk.mjs
       - name: Find local shops' websites and social pages in search results
-        if: ${{ inputs.areas_only == '' && inputs.skip_discover == '' && inputs.emergency_only == '' }}
+        if: ${{ inputs.areas_only == '' && inputs.skip_discover == '' && inputs.emergency_only == '' && inputs.links_only == '' }}
         continue-on-error: true
         timeout-minutes: 60
         env:
@@ -43,7 +45,7 @@ jobs:
           DISCOVER_SET: ${{ inputs.discover_set || 'all' }}
         run: node scripts/discover-pk.mjs
       - name: Local stores, online shops and social links
-        if: ${{ inputs.areas_only == '' && inputs.emergency_only == '' }}
+        if: ${{ inputs.areas_only == '' && inputs.emergency_only == '' && inputs.links_only == '' }}
         continue-on-error: true
         timeout-minutes: 60
         env:
@@ -52,12 +54,18 @@ jobs:
           SITES_MINUTES: ${{ inputs.recheck == 'yes' && '55' || '40' }}
           RECHECK: ${{ inputs.recheck }}
         run: node scripts/sites-pk.mjs
+      - name: Check that every store's website link works
+        if: ${{ inputs.areas_only == '' && inputs.emergency_only == '' }}
+        continue-on-error: true
+        timeout-minutes: 35
+        run: node scripts/links-pk.mjs
       - name: Store logos from each store's own website
         if: ${{ inputs.areas_only == '' }}
         continue-on-error: true
         timeout-minutes: 30
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          RELOGO_SMALL: ${{ inputs.relogo }}
         run: |
           pip install --quiet pillow
           python3 scripts/logos-pk.py
@@ -65,7 +73,7 @@ jobs:
         run: |
           git config user.name "offer-bazaar-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A data.json services areas.json emergency scripts/*.json logos
+          git add -A data.json services areas.json emergency scripts logos
           git diff --cached --quiet || git commit -m "Branches $(date -u +%F)"
           git pull --rebase --autostash -X theirs || git pull --rebase --autostash
           git push
