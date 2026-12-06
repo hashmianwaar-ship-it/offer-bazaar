@@ -125,7 +125,7 @@ await Promise.all(Array.from({ length: 6 }, async () => {
       const cat = shopCategory(titles);
       if (cat && !s.catLocked && !['fuel', 'food'].includes(s.type)) { if (cat !== s.cat) log.recat++; s.cat = cat; if (!s.local || s.type === 'other') s.type = TYPE_OF_CAT[cat] || s.type; }
       // the shop's real name (search titles are often a page heading such as "Cookware" or "Your Shopping Cart")
-      const GENERIC = /^(untitled|home|products?|shop|store|online store|your shopping cart|cart|collections?|mobiles?|cookware|geyser|kitchen appliances|hand bags|camping\/hunting|a to z item|welcome)$|best .* in pakistan|buy .* online|^(buy|shop) /i;
+      const GENERIC = /^(untitled|home|products?|shop|store|online store|your shopping cart|cart|collections?|mobiles?|cookware|geyser|kitchen appliances|hand bags|camping\/hunting|a to z item|welcome)$|best .* in pakistan|buy .* online|^(buy|shop) |pakistan|\bonline\b|\bbest\b|\bprice\b|largest|no\.? ?1|^.{29,}$/i;
       if (!s.nameFixed && (id.startsWith('web-') || id.startsWith('shop-') || GENERIC.test(s.name || ''))) {
         let nm = '';
         if (s.platform === 'shopify') { try { nm = JSON.parse((await get(origin + '/meta.json', 'text')).text.replace(/^[^{]*/, '')).name || ''; } catch {} }
