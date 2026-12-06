@@ -292,8 +292,47 @@ function parseWoo(txt) {
   }
   return out;
 }
-const PARSERS = { woo: { fmt: 'text', fn: parseWoo }, mafpk: { fmt: 'markdown', fn: parseMafPk }, yateem: { fmt: 'markdown', fn: parseYateem }, shopify: { fmt: 'text', fn: parseShopify }, listing: { fmt: 'markdown', fn: parseListing }, sdg: { fmt: 'text', fn: parseSdgText }, danube: { fmt: 'markdown', fn: parseDanube }, life: { fmt: 'markdown', fn: parseLife }, jumbo: { fmt: 'markdown', fn: parseJumbo }, tmn: { fmt: 'markdown', fn: parseTmn }, crfbulk: { fmt: 'markdown', fn: parseCrfBulk }, tradeling: { fmt: 'markdown', fn: parseTradeling }, virgin: { fmt: 'markdown', fn: parseVirgin }, scs: { fmt: 'markdown', fn: parseScs }, magrabi: { fmt: 'markdown', fn: parseMagrabi }, eyewa: { fmt: 'markdown', fn: parseEyewa }, choithrams: { fmt: 'markdown', fn: parseChoithrams } };
-const parserFor = (url) => (/\/wp-json\/wc\/store\//i.test(url) ? 'woo' : /carrefour\.pk\//i.test(url) ? 'mafpk' : /\/products\.json/i.test(url) ? 'shopify' : /sharafdg\.com/i.test(url) ? 'sdg' : /danubehome\.com/i.test(url) ? 'danube' : /lifepharmacy\.com/i.test(url) ? 'life' : /jumbo\.ae/i.test(url) ? 'jumbo' : /sharjahcoop\.ae/i.test(url) ? 'scs' : /virginmegastore\.ae/i.test(url) ? 'virgin' : /tradeling\.com/i.test(url) ? 'tradeling' : /throwmenot\.ae/i.test(url) ? 'tmn' : /carrefouruae\.com\/.*\/c\/bulk-buys/i.test(url) ? 'crfbulk' : 'listing');
+// Plain HTML product cards (direct fetch, no renderer): "<a href=product>Name</a> … Rs. 1,452 … Rs. 1,708" (sale, then regular).
+// Works for many Pakistani shop sites (Magento such as Naheed, Next.js shops such as DVAGO, WooCommerce themes).
+const PRICE_RE = /(?:Rs\.?|PKR|₨)\s*([\d,]+(?:\.\d{1,2})?)/gi;
+function cardsFromHtml(html, url) {
+  const base = url || 'https://example.com/';
+  const h = String(html).replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|noscript|svg|header|footer|nav)\b[\s\S]*?<\/\1>/gi, ' ');
+  const parts = []; const re = /<a\b[^>]*href=["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi; let m, last = 0;
+  while ((m = re.exec(h))) {
+    parts.push({ t: h.slice(last, m.index) });
+    const text = m[2].replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#0?39;|&#8217;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+    let href = ''; try { href = new URL(m[1].replace(/&amp;/g, '&'), base).href; } catch {}
+    parts.push({ a: href, text }); last = re.lastIndex;
+  }
+  parts.push({ t: h.slice(last) });
+  const host = new URL(base).host, out = new Map();
+  for (let i = 0; i < parts.length; i++) {
+    const p = parts[i]; if (!p.a || p.text.length < 4 || p.text.length > 160 || out.has(p.a)) continue;
+    let u; try { u = new URL(p.a); } catch { continue; } if (u.host !== host || u.pathname.length < 3 || /\/(cart|checkout|account|login|wishlist|compare|category|categories|collections?|brands?|pages?|blog|search|c|cat)\/?$/i.test(u.pathname)) continue;
+    let seg = ''; for (let j = i + 1; j < parts.length && seg.length < 4000; j++) { if (parts[j].a && parts[j].text.length >= 4 && parts[j].a !== p.a) break; seg += (parts[j].t || '') + ' '; }
+    const prices = [...seg.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').matchAll(PRICE_RE)].map((x) => n2(x[1])).filter((x) => x > 0).slice(0, 2);
+    if (!prices.length) continue;
+    const now = prices[0], was = prices[1] && prices[1] > now ? prices[1] : null;
+    out.set(p.a, { title: p.text, url: p.a, now, was, img: '' });
+  }
+  return [...out.values()];
+}
+// METRO Pakistan (metro-online.pk): product data embedded in the page ("hydratedProducts"); in_promotion marks offers.
+function parseMetro(html, url) {
+  const h = String(html).replace(/\\"/g, '"'), out = new Map();
+  for (const o of h.match(/\{"store_variant_id":\d+[^{}]*?"in_promotion":(?:true|false)[^{}]*\}/g) || []) {
+    const g = (k) => { const m = new RegExp(`"${k}":("?)([^,"}]*)\\1`).exec(o); return m ? m[2] : ''; };
+    const name = g('product_name') || g('variant_name'); if (!name) continue;
+    const now = Number(g('effective_price')) || Number(g('sell_price')), reg = Number(g('sale_price'));
+    if (!now) continue;
+    const was = g('in_promotion') === 'true' && reg > now * 1.01 ? reg : null;
+    out.set(name, { title: name, now, was, url: url || 'https://www.metro-online.pk/', img: '' });
+  }
+  return [...out.values()];
+}
+const PARSERS = { cards: { fmt: 'html', fn: cardsFromHtml }, metro: { fmt: 'html', fn: parseMetro }, woo: { fmt: 'text', fn: parseWoo }, mafpk: { fmt: 'markdown', fn: parseMafPk }, yateem: { fmt: 'markdown', fn: parseYateem }, shopify: { fmt: 'text', fn: parseShopify }, listing: { fmt: 'markdown', fn: parseListing }, sdg: { fmt: 'text', fn: parseSdgText }, danube: { fmt: 'markdown', fn: parseDanube }, life: { fmt: 'markdown', fn: parseLife }, jumbo: { fmt: 'markdown', fn: parseJumbo }, tmn: { fmt: 'markdown', fn: parseTmn }, crfbulk: { fmt: 'markdown', fn: parseCrfBulk }, tradeling: { fmt: 'markdown', fn: parseTradeling }, virgin: { fmt: 'markdown', fn: parseVirgin }, scs: { fmt: 'markdown', fn: parseScs }, magrabi: { fmt: 'markdown', fn: parseMagrabi }, eyewa: { fmt: 'markdown', fn: parseEyewa }, choithrams: { fmt: 'markdown', fn: parseChoithrams } };
+const parserFor = (url) => (/metro-online\.pk/i.test(url) ? 'metro' : /naheed\.pk|dvago\.pk|eurostores\.com\.pk/i.test(url) ? 'cards' : /\/wp-json\/wc\/store\//i.test(url) ? 'woo' : /carrefour\.pk\//i.test(url) ? 'mafpk' : /\/products\.json/i.test(url) ? 'shopify' : /sharafdg\.com/i.test(url) ? 'sdg' : /danubehome\.com/i.test(url) ? 'danube' : /lifepharmacy\.com/i.test(url) ? 'life' : /jumbo\.ae/i.test(url) ? 'jumbo' : /sharjahcoop\.ae/i.test(url) ? 'scs' : /virginmegastore\.ae/i.test(url) ? 'virgin' : /tradeling\.com/i.test(url) ? 'tradeling' : /throwmenot\.ae/i.test(url) ? 'tmn' : /carrefouruae\.com\/.*\/c\/bulk-buys/i.test(url) ? 'crfbulk' : 'listing');
 
 // ---------- categories ----------
 function catFor(title, def) {
@@ -328,4 +367,4 @@ const brandOf = (t0) => { const w = String(t0).split(/\s+/); return (['Al', 'Pur
 function hashId(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return 'a' + (h >>> 0).toString(36); }
 
 
-export { parseWoo, parseMafPk, parseHabibMetro, parseYateem, parseShopify, robotsRules, robotsAllows, parseListing, parseSdgText, parseDanube, parseLife, parseJumbo, parseTmn, parseCrfBulk, parseTradeling, parseVirgin, parseScs, PARSERS, parserFor, catFor, unitOf, brandOf, hashId };
+export { cardsFromHtml, parseMetro, parseWoo, parseMafPk, parseHabibMetro, parseYateem, parseShopify, robotsRules, robotsAllows, parseListing, parseSdgText, parseDanube, parseLife, parseJumbo, parseTmn, parseCrfBulk, parseTradeling, parseVirgin, parseScs, PARSERS, parserFor, catFor, unitOf, brandOf, hashId };
