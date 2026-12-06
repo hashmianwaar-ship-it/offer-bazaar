@@ -48,7 +48,11 @@ async function doSource(id, src) {
       if (reg.length || src.prices) PR.items[id] = { storeId: src.storeId, seen: T, list: reg.map((x) => ({ t: x.title, now: x.now, unit: unitOf(x.title), url: x.url || '' })) };
     }
     if (src.prices) { Object.assign(row, { ok: true, found: 0, prices: (PR.items[id]?.list || []).length, added: 0, changed: 0, drops: 0, gone: 0 }); console.log(`✓ ${row.title}: ${row.prices} shelf prices`); results.push(row); return; }
-    const items = all.filter((x) => (x.was && x.was > x.now) || x.pct > 0).slice(0, 120);
+    // auto-found shops: their best "max" deals (biggest discounts first) of at least "minPct" % off, to keep the site light
+    let items = all.filter((x) => (x.was && x.was > x.now) || x.pct > 0);
+    if (src.minPct) items = items.filter((x) => x.pct >= src.minPct || (x.was && (1 - x.now / x.was) * 100 >= src.minPct));
+    if (src.max) items = items.sort((a, b) => (b.was ? 1 - b.now / b.was : b.pct / 100) - (a.was ? 1 - a.now / a.was : a.pct / 100));
+    items = items.slice(0, src.max || 120);
     if (!items.length) throw new Error(`read ${all.length} products, none on offer`);
     const mine = Object.entries(D.offers).filter(([, o]) => o.flyerId === id);
     const byUrl = new Map(Object.entries(D.offers).filter(([, o]) => o.url && o.storeId === src.storeId).map(([k, o]) => [o.url, k]));
@@ -80,7 +84,7 @@ const dayNo = Math.floor(Date.parse(T) / 864e5);
 const queue = Object.entries(D.sources || {}).filter(([id, src]) => src.on !== false && (!ONLY.length || ONLY.some((p) => id.startsWith(p))) && (ONLY.length || !(src.every > 1) || (dayNo + id.length) % src.every === 0));
 await Promise.all(Array.from({ length: 6 }, async () => { while (queue.length) { const [id, src] = queue.shift(); await doSource(id, src); } }));
 // Drop offers that ended more than 30 days ago to keep the file small.
-for (const [k, o] of Object.entries(D.offers)) if (o.end && o.end < addDays(T, -30)) delete D.offers[k];
+for (const [k, o] of Object.entries(D.offers)) if (o.end && o.end < addDays(T, o.gone ? -7 : -30)) delete D.offers[k]; // ended offers kept a week (for price history), others a month
 const ok = results.filter((r) => r.ok).length;
 for (const [k, v] of Object.entries(PR.items)) if (!v.seen || v.seen < addDays(T, -7) || !(D.sources || {})[k]) delete PR.items[k]; // drop prices not seen for a week
 PR.updated = T; fs.writeFileSync(PFILE, JSON.stringify(PR));

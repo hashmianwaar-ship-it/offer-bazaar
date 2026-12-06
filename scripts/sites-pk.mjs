@@ -96,7 +96,7 @@ await Promise.all(Array.from({ length: 6 }, async () => {
           if (ps.length) {
             s.platform = 'shopify';
             const sale = ps.filter((p) => (p.variants || []).some((v) => Number(v.compare_at_price) > Number(v.price))).length;
-            D.sources['site-' + slug(id)] = { storeId: id, title: s.name + ' online', url: origin + '/products.json?limit=250', cat: s.cat === 'health' ? 'health' : 'mixed', auto: true };
+            D.sources['site-' + slug(id)] = { storeId: id, title: s.name + ' online', url: origin + '/products.json?limit=250', cat: s.cat === 'health' ? 'health' : 'mixed', auto: true, max: 40, minPct: 10 };
             log.shopify.push(`${s.name} (${ps.length} products, ${sale} on offer)`);
           }
         }
@@ -105,7 +105,7 @@ await Promise.all(Array.from({ length: 6 }, async () => {
           let ps = null; try { ps = JSON.parse(r.text.replace(/^[^[{]*/, '')); } catch {}
           if (Array.isArray(ps)) {
             s.platform = 'woocommerce';
-            D.sources['site-' + slug(id)] = { storeId: id, title: s.name + ' online', url: origin + '/wp-json/wc/store/v1/products?on_sale=true&per_page=100', cat: s.cat === 'health' ? 'health' : 'mixed', auto: true };
+            D.sources['site-' + slug(id)] = { storeId: id, title: s.name + ' online', url: origin + '/wp-json/wc/store/v1/products?on_sale=true&per_page=100', cat: s.cat === 'health' ? 'health' : 'mixed', auto: true, max: 40, minPct: 10 };
             log.woo.push(`${s.name} (${ps.length} on offer)`);
           }
         }
@@ -119,6 +119,10 @@ await Promise.all(Array.from({ length: 6 }, async () => {
     } catch { log.fail++; }
   }
 }));
+// shops found through Pakistan-wide search that turned out not to be online shops (blogs, lists, brand pages) are removed
+let removedSearch = 0;
+for (const [id, st] of Object.entries(D.stores)) if (id.startsWith('web-') && st.local === false && st.siteChecked && !st.platform && !Object.values(D.offers).some((o) => o.storeId === id)) { delete D.stores[id]; removedSearch++; }
+if (removedSearch) console.log(`${removedSearch} search results without an online shop removed.`);
 let kept = 0; for (const id of tempIds) { const st = D.stores[id]; if (st.platform) { kept++; continue; } if (st.siteChecked) CHK[st.online] = T; delete D.stores[id]; }
 console.log(`${CANDIDATES.length} other shops with a website on OpenStreetMap; ${kept} sell online and were kept.`);
 fs.writeFileSync(FILE, JSON.stringify(D, null, 1));
