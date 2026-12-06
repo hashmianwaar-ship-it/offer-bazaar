@@ -78,5 +78,5 @@ for (const [id, st] of Object.entries(D.stores)) {
   st.branches = Object.values(byCity).flat().concat(kept);
   for (const c of Object.keys(byCity)) if (!st.emirates.includes(c)) st.emirates.push(c);
 }
-fs.writeFileSync(FILE, JSON.stringify(D, null, 1));
+fs.writeFileSync(FILE, JSON.stringify(D));
 console.log(`${okCities} of ${Object.keys(CITIES).length} cities read.`);

@@ -89,6 +89,6 @@ const ok = results.filter((r) => r.ok).length;
 for (const [k, v] of Object.entries(PR.items)) if (!v.seen || v.seen < addDays(T, -7) || !(D.sources || {})[k]) delete PR.items[k]; // drop prices not seen for a week
 PR.updated = T; fs.writeFileSync(PFILE, JSON.stringify(PR));
 D.meta = { updated: ok ? T : (D.meta?.updated || T), ranAt: new Date().toISOString(), runs: results };
-fs.writeFileSync(FILE, JSON.stringify(D, null, 1));
+fs.writeFileSync(FILE, JSON.stringify(D));
 console.log(`${ok} of ${results.length} sources refreshed (${stats.direct} pages read directly, ${stats.apify} through Apify).`);
 if (!ok) process.exit(1);

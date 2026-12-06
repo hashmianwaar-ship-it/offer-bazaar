@@ -97,7 +97,7 @@ await Promise.all(Array.from({ length: 6 }, async () => {
           if (ps.length) {
             s.platform = 'shopify';
             const sale = ps.filter((p) => (p.variants || []).some((v) => Number(v.compare_at_price) > Number(v.price))).length;
-            D.sources['site-' + slug(id)] = { storeId: id, title: s.name + ' online', url: origin + '/products.json?limit=250', cat: s.cat === 'health' ? 'health' : 'mixed', auto: true, max: 40, minPct: 10 };
+            D.sources['site-' + slug(id)] = { storeId: id, title: s.name + ' online', url: origin + '/products.json?limit=250', cat: s.cat === 'health' ? 'health' : 'mixed', auto: true, max: 20, minPct: 15 };
             log.shopify.push(`${s.name} (${ps.length} products, ${sale} on offer)`);
           }
         }
@@ -106,7 +106,7 @@ await Promise.all(Array.from({ length: 6 }, async () => {
           let ps = null; try { ps = JSON.parse(r.text.replace(/^[^[{]*/, '')); } catch {}
           if (Array.isArray(ps)) {
             s.platform = 'woocommerce';
-            D.sources['site-' + slug(id)] = { storeId: id, title: s.name + ' online', url: origin + '/wp-json/wc/store/v1/products?on_sale=true&per_page=100', cat: s.cat === 'health' ? 'health' : 'mixed', auto: true, max: 40, minPct: 10 };
+            D.sources['site-' + slug(id)] = { storeId: id, title: s.name + ' online', url: origin + '/wp-json/wc/store/v1/products?on_sale=true&per_page=100', cat: s.cat === 'health' ? 'health' : 'mixed', auto: true, max: 20, minPct: 15 };
             log.woo.push(`${s.name} (${ps.length} on offer)`);
           }
         }
@@ -125,6 +125,7 @@ await Promise.all(Array.from({ length: 6 }, async () => {
       const cat = shopCategory(titles);
       if (cat && !s.catLocked && !['fuel', 'food'].includes(s.type)) { if (cat !== s.cat) log.recat++; s.cat = cat; if (!s.local || s.type === 'other') s.type = TYPE_OF_CAT[cat] || s.type; }
       s.checkV = 2;
+      if (s.cat === 'mixed') s.cat = 'house'; // general stores: listed under Household
       if (!s.platform) log.none++;
     } catch { log.fail++; }
   }
@@ -135,5 +136,5 @@ for (const [id, st] of Object.entries(D.stores)) if (id.startsWith('web-') && st
 if (removedSearch) console.log(`${removedSearch} search results without an online shop removed.`);
 let kept = 0; for (const id of tempIds) { const st = D.stores[id]; if (st.platform) { kept++; continue; } if (st.siteChecked) CHK[st.online] = T; delete D.stores[id]; }
 console.log(`${CANDIDATES.length} other shops with a website on OpenStreetMap; ${kept} sell online and were kept.`);
-fs.writeFileSync(FILE, JSON.stringify(D, null, 1));
+fs.writeFileSync(FILE, JSON.stringify(D));
 console.log(`Shopify stores added: ${log.shopify.length}\n  ${log.shopify.join('\n  ')}\nWooCommerce stores added: ${log.woo.length}\n  ${log.woo.join('\n  ')}\nSocial links found: ${log.social}; no online shop: ${log.none}; unreachable: ${log.fail}; pages read directly ${stats.direct}, through Apify ${stats.apify}\nRe-categorised from what they sell: ${log.recat}; can be shown in our page: ${log.frame.yes}, open separately: ${log.frame.no}`);

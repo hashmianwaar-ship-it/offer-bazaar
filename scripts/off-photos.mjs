@@ -72,5 +72,5 @@ for (const o of Object.values(D.offers)) {
   const c = cache[query(o.title)];
   if (c && !c.miss && back(o.title, c.name) >= 0.85) { o.ofi = { img: c.img, code: c.code, name: c.name }; applied++; } else if (o.ofi) delete o.ofi;
 }
-fs.writeFileSync(FILE, JSON.stringify(D, null, 1));
+fs.writeFileSync(FILE, JSON.stringify(D));
 console.log(`Open Food Facts: checked ${n} titles, ${hit} matched; ${applied} offers have a product photo; ${todo.size - n} titles left for later runs.`);

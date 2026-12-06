@@ -123,5 +123,5 @@ for (const x of found.values()) {
   if (x.social) st.social = Object.assign({}, x.social, st.social || {});
 }
 fs.writeFileSync(OUT, JSON.stringify([...found.values()], null, 0));
-fs.writeFileSync(FILE, JSON.stringify(D, null, 1));
+fs.writeFileSync(FILE, JSON.stringify(D));
 console.log(`${queries.length} searches: ${web} new shop websites, ${soc} new Facebook/Instagram pages; ${added} stores added (${found.size} found so far).`);
