@@ -335,7 +335,8 @@ const PARSERS = { cards: { fmt: 'html', fn: cardsFromHtml }, metro: { fmt: 'html
 const parserFor = (url) => (/metro-online\.pk/i.test(url) ? 'metro' : /naheed\.pk|dvago\.pk|eurostores\.com\.pk/i.test(url) ? 'cards' : /\/wp-json\/wc\/store\//i.test(url) ? 'woo' : /carrefour\.pk\//i.test(url) ? 'mafpk' : /\/products\.json/i.test(url) ? 'shopify' : /sharafdg\.com/i.test(url) ? 'sdg' : /danubehome\.com/i.test(url) ? 'danube' : /lifepharmacy\.com/i.test(url) ? 'life' : /jumbo\.ae/i.test(url) ? 'jumbo' : /sharjahcoop\.ae/i.test(url) ? 'scs' : /virginmegastore\.ae/i.test(url) ? 'virgin' : /tradeling\.com/i.test(url) ? 'tradeling' : /throwmenot\.ae/i.test(url) ? 'tmn' : /carrefouruae\.com\/.*\/c\/bulk-buys/i.test(url) ? 'crfbulk' : 'listing');
 
 // ---------- categories ----------
-function catFor(title, def) {
+function catFor(title, def, storeCat) {
+  if (def === 'mixed' && storeCat && CATKEYS.includes(storeCat) && storeCat !== 'groc') def = storeCat; // an online shop's store-wide page: the shop's own category decides unrecognised items
   if (def === 'eye') return 'eye'; // eyewear shops: everything is eyewear
   if (['fash', 'kids', 'sports', 'pets', 'stat', 'baby'].includes(def)) return def; // single-category shops and collections (a 'tea pink kurta' is fashion, not tea)
   const t0 = String(title).toLowerCase();
@@ -347,15 +348,15 @@ function catFor(title, def) {
     ['house', /\b(clean|detergent|toilet|tissue|softener|bleach|wipes|laundry|dishwash|harpic|dettol|persil|ariel|fairy|garbage bag)\b/],
     ['bev', /\b(juice|water|cola|pepsi|coffee|tea|teabags|drink|soda|milk|tapal|lipton|brooke bond|olper'?s|nestle milk|tea whitener|rooh afza|jam-e-shirin)\b/],
     ['fresh', /\b(fruit|vegetable|apple|banana|tomato|onion|potato|lettuce|mushroom|lime|lemon|orange|grape|avocado|pumpkin|carrot|chicken|beef|mutton|lamb|fish|prawn|egg|cheese|yogh?urt|labneh|laban|cream|butter|bread|bakery|nugget|ice cream|dessert)\b/],
-    ['beau', /\b(shampoo|soap|lotion|toothpaste|deodorant|perfume|razor|hair|skin|body wash|airwrap|makeup)\b/],
+    ['beau', /\b(shampoo|soap|lotion|toothpaste|deodorant|perfume|razor|hair|skin|body wash|airwrap|makeup|serum|niacinamide|retinol|glycolic|hyaluronic|sunscreen|sunblock|face ?wash|cleanser|moisturi[sz]er|nail|lipstick|lip|foundation|mascara|eyeliner|attar|fragrance|body spray|mist)\b/],
     ['baby', /\b(diaper|nappy|baby|pampers|huggies)\b/],
-    ['home', /\b(cookware|frypan|pan|wok|dinner set|plate|bedsheet|pillow|towel|curtain|sofa|chair|table|lamp|pressure cooker|storage box)\b/],
+    ['home', /\b(cookware|frypan|pan|wok|dinner set|plate|bed ?sheets?|pillow|towel|curtain|sofa|chair|table|lamp|pressure cooker|storage box|quilt|comforter|duvet|cushion|rug|carpet|vase|decor|wall art|frame|mug|glass(es)?|jar|cutlery|spoon|knife|tray|bowl|kitchen|bed|mattress|wardrobe|shelf|candle)\b/],
     ['eye', /\b(eyeglass|eyewear|spectacle|optical frame|contact lens|reading glasses)\b/],
-    ['fash', /\b(sunglass|shirt|dress|abaya|shoe|sneaker|handbag|jeans)\b/],
+    ['fash', /\b(sunglass|shirt|dress|abaya|shoe|sneaker|handbag|jeans|kurta|kurti|lawn|shalwar|kameez|unstitched|stitched|dupatta|trouser|pants?|suit|clutch|bag|wallet|ring|earrings?|necklace|bracelet|bangles?|jewell?ery|pendant|heels|sandals?|slippers?|chappal|khussa|hoodie|jacket|sweater|cardigan|shawl|scarf|hijab|abaya|polo|tee|t-shirt|socks|cap)\b/],
   ];
   if (def === 'mixed') { // a store-wide sale page: classify by title, electronics if nothing matches
     const X = [['kids', /\b(toys?|lego|ride-on|doll|puzzle|plush|kids)\b/], ['stat', /\b(book|novel|paperback|hardcover|stationery)\b/]];
-    for (const [k, re] of [...R, ...X]) if (re.test(t0)) return k; return 'elec';
+    for (const [k, re] of [...R, ...X]) if (re.test(t0)) return k; return 'home'; // general store item
   }
   if (def === 'health' || def === 'beau') { for (const [k, re] of R) if ((k === 'beau' || k === 'baby') && re.test(t0)) return k; return def; }
   if (def === 'elec' || def === 'home') { for (const [k, re] of R) if ((k === 'elec' || k === 'mobile' || k === 'appl' || k === 'home' || k === 'fash') && re.test(t0)) return k; return def; }

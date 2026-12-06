@@ -31,7 +31,7 @@ jobs:
         run: node scripts/card-collect-pk.mjs
       - name: Petrol and diesel prices (OGRA, daily)
         continue-on-error: true
-        timeout-minutes: 5
+        timeout-minutes: 12
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
         run: node scripts/fuel-pk.mjs

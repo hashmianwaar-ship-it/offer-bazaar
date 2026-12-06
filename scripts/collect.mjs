@@ -68,7 +68,7 @@ async function doSource(id, src) {
         o.flyerId = id; o.auto = true; o.end = end; o.promo = promoOf(it);
       } else {
         k = hashId(id + '|' + (it.url || it.title)); seen.add(k); added++;
-        D.offers[k] = { flyerId: id, storeId: src.storeId, title: it.title, refurb: !!src.refurb, brand: brandOf(it.title), cat: catFor(it.title, src.cat), was: it.was, now: it.now, unit: unitOf(it.title), promo: promoOf(it), deal: src.deal || '', bb: it.bb || '', per: it.per || '', start: T, end, emirates: st.emirates, campaign: src.campaign || '', url: it.url || '', img: it.img || '', auto: true, createdAt: Date.now() };
+        D.offers[k] = { flyerId: id, storeId: src.storeId, title: it.title, refurb: !!src.refurb, brand: brandOf(it.title), cat: catFor(it.title, src.cat, (D.stores[src.storeId] || {}).cat), was: it.was, now: it.now, unit: unitOf(it.title), promo: promoOf(it), deal: src.deal || '', bb: it.bb || '', per: it.per || '', start: T, end, emirates: st.emirates, campaign: src.campaign || '', url: it.url || '', img: it.img || '', auto: true, createdAt: Date.now() };
       }
     }
     for (const [k, o] of mine) if (!seen.has(k) && !o.gone && o.end >= T) { o.gone = true; o.end = addDays(T, -1); gone++; }
