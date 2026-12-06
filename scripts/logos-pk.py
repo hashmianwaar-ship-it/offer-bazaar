@@ -70,7 +70,7 @@ def one(sid, site, pin):
             urls = candidates(html, final)
         for u in urls[:4]:
             try:
-                if not allowed(u): continue
+                if not pin and not allowed(u): continue
                 f, light = save(sid, u)
                 return sid, {'file': f, 'from': u, **({'light': True} if light else {})}, 'ok'
             except Exception: continue

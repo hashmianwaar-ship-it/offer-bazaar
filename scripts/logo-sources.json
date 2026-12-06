@@ -1,0 +1,9 @@
+{
+ "note": "Pinned logo URLs for stores whose sites block automated reading; 'skip' lists stores that should show initials.",
+ "logos": {
+  "alfatah": "https://alfatah.pk/cdn/shop/t/39/assets/logo.png",
+  "naheed": "https://media.naheed.pk/logo/stores/1/websitelogo_comp.png",
+  "carrefour-pk": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Carrefour_logo.svg"
+ },
+ "skip": []
+}

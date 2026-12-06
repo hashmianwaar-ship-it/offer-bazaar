@@ -83,7 +83,7 @@ const get = async (url, format) => { try { return { ok: true, text: await fetchP
 const DEADLINE = Date.now() + Number(process.env.SITES_MINUTES || 25) * 60e3;
 const hasSource = new Set(Object.values(D.sources).map((s) => s.storeId));
 const RECHECK = /^(1|yes|true)$/i.test(process.env.RECHECK || ''); // re-check every store once for frame permission, category and links
-const todo = Object.entries(D.stores).filter(([id, s]) => s.online && !s.hidden && s.cat !== 'fuel' && (daysSince(s.siteChecked) > 28 || (RECHECK && s.checkV !== 2))).sort((a, b) => (b[1].platform ? 1 : 0) - (a[1].platform ? 1 : 0)).slice(0, MAX);
+const todo = Object.entries(D.stores).filter(([id, s]) => s.online && !s.hidden && s.cat !== 'fuel' && (daysSince(s.siteChecked) > 28 || (RECHECK && s.checkV !== 3))).sort((a, b) => (b[1].platform ? 1 : 0) - (a[1].platform ? 1 : 0)).slice(0, MAX);
 const log = { shopify: [], woo: [], social: 0, none: 0, fail: 0, recat: 0, frame: { yes: 0, no: 0 } };
 await Promise.all(Array.from({ length: 6 }, async () => {
   while (todo.length && Date.now() < DEADLINE) {
@@ -124,7 +124,19 @@ await Promise.all(Array.from({ length: 6 }, async () => {
       }
       const cat = shopCategory(titles);
       if (cat && !s.catLocked && !['fuel', 'food'].includes(s.type)) { if (cat !== s.cat) log.recat++; s.cat = cat; if (!s.local || s.type === 'other') s.type = TYPE_OF_CAT[cat] || s.type; }
-      s.checkV = 2;
+      // the shop's real name (search titles are often a page heading such as "Cookware" or "Your Shopping Cart")
+      const GENERIC = /^(untitled|home|products?|shop|store|online store|your shopping cart|cart|collections?|mobiles?|cookware|geyser|kitchen appliances|hand bags|camping\/hunting|a to z item|welcome)$|best .* in pakistan|buy .* online|^(buy|shop) /i;
+      if (!s.nameFixed && (id.startsWith('web-') || id.startsWith('shop-') || GENERIC.test(s.name || ''))) {
+        let nm = '';
+        if (s.platform === 'shopify') { try { nm = JSON.parse((await get(origin + '/meta.json', 'text')).text.replace(/^[^{]*/, '')).name || ''; } catch {} }
+        if (!nm && s.platform === 'woocommerce') { try { nm = JSON.parse((await get(origin + '/wp-json', 'text')).text.replace(/^[^{]*/, '')).name || ''; } catch {} }
+        if (!nm && titles.length) { const og = /property=["']og:site_name["'][^>]*content=["']([^"']{2,60})/i.exec(titles.join(' ')); if (og) nm = og[1]; }
+        nm = String(nm).replace(/&amp;/g, '&').replace(/&#0?39;|&#8217;/g, "'").replace(/\s*[|\-–:].*$/, '').trim();
+        if (!nm || GENERIC.test(nm) || nm.length > 40) { const h = new URL(origin).host.replace(/^www\.|^shop\.|^pk\./, '').split('.')[0]; nm = h.charAt(0).toUpperCase() + h.slice(1); }
+        if (nm && nm !== s.name) { s.name = nm; log.renamed = (log.renamed || 0) + 1; }
+        s.nameFixed = true;
+      }
+      s.checkV = 3;
       if (s.cat === 'mixed') s.cat = 'house'; // general stores: listed under Household
       if (!s.platform) log.none++;
     } catch { log.fail++; }
@@ -137,4 +149,4 @@ if (removedSearch) console.log(`${removedSearch} search results without an onlin
 let kept = 0; for (const id of tempIds) { const st = D.stores[id]; if (st.platform) { kept++; continue; } if (st.siteChecked) CHK[st.online] = T; delete D.stores[id]; }
 console.log(`${CANDIDATES.length} other shops with a website on OpenStreetMap; ${kept} sell online and were kept.`);
 fs.writeFileSync(FILE, JSON.stringify(D));
-console.log(`Shopify stores added: ${log.shopify.length}\n  ${log.shopify.join('\n  ')}\nWooCommerce stores added: ${log.woo.length}\n  ${log.woo.join('\n  ')}\nSocial links found: ${log.social}; no online shop: ${log.none}; unreachable: ${log.fail}; pages read directly ${stats.direct}, through Apify ${stats.apify}\nRe-categorised from what they sell: ${log.recat}; can be shown in our page: ${log.frame.yes}, open separately: ${log.frame.no}`);
+console.log(`Shopify stores added: ${log.shopify.length}\n  ${log.shopify.join('\n  ')}\nWooCommerce stores added: ${log.woo.length}\n  ${log.woo.join('\n  ')}\nSocial links found: ${log.social}; no online shop: ${log.none}; unreachable: ${log.fail}; pages read directly ${stats.direct}, through Apify ${stats.apify}\nRenamed to their real shop name: ${log.renamed || 0}; re-categorised from what they sell: ${log.recat}; can be shown in our page: ${log.frame.yes}, open separately: ${log.frame.no}`);
