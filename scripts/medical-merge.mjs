@@ -13,7 +13,7 @@ export function mergeMedical(iso, city) {
   const osmRows = (osm.rows || []).filter((r) => r[11] !== 'g');
   const byName = new Map(); for (const r of g.rows) { const k = norm(r[0]); if (k) (byName.get(k) || byName.set(k, []).get(k)).push(r); }
   const kept = osmRows.filter((r) => !(byName.get(norm(r[0])) || []).some((x) => km(r, x) < 0.15));
-  const rows = [...g.rows, ...kept];
+  const rows = [...g.rows.map((r) => { const x = r.slice(); x[12] = 0; return x; }), ...kept];  // Google's place id stays in g-<ISO>.json only
   fs.writeFileSync(new URL(`medical/med-${iso}.json`, ROOT), JSON.stringify({ at: new Date().toISOString(), emirate: city, rows }));
   return { osm: osmRows.length, google: g.rows.length, total: rows.length };
 }
