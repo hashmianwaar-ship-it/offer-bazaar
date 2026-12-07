@@ -7,6 +7,7 @@ on:
       gmaps_cities: { description: 'Add Google Maps places for these cities (comma list, paid)', required: false, default: '' }
       gmaps_max_usd: { description: 'Spend cap for the Google Maps run, USD', required: false, default: '2' }
       gmaps_areas: { description: 'Big cities: number of areas to search one by one (0 = whole city)', required: false, default: '0' }
+      gmaps_terms: { description: 'Only these Google Maps searches (comma list); results are added', required: false, default: '' }
       gmaps_new_only: { description: 'Only places not seen before (yes/empty)', required: false, default: '' }
       skip_osm: { description: 'Skip the free OpenStreetMap refresh (yes/empty)', required: false, default: '' }
 permissions:
@@ -32,6 +33,7 @@ jobs:
           GMAPS_MAX_USD: ${{ inputs.gmaps_max_usd }}
           GMAPS_NEW_ONLY: ${{ inputs.gmaps_new_only }}
           GMAPS_AREAS: ${{ inputs.gmaps_areas }}
+          GMAPS_TERMS: ${{ inputs.gmaps_terms }}
         run: node scripts/medical-gmaps.mjs
       - name: Save
         run: |
