@@ -1,7 +1,8 @@
 name: Medical care directory
 on:
   schedule:
-    - cron: '17 21 * * 3'  # Thursdays 02:17 Pakistan time
+    - cron: '17 21 * * 3'  # Thursdays 02:17 Pakistan time: free OpenStreetMap refresh
+    - cron: '23 20 3 * *'  # 3rd of each month 01:23 Pakistan time: new Google Maps places in all cities (paid, capped)
   workflow_dispatch:
     inputs:
       gmaps_cities: { description: 'Add Google Maps places for these cities (comma list, paid)', required: false, default: '' }
@@ -23,16 +24,16 @@ jobs:
         with:
           node-version: 20
       - name: Hospitals, clinics, labs, pharmacies and medical shops from OpenStreetMap
-        if: ${{ inputs.skip_osm == '' }}
+        if: ${{ inputs.skip_osm == '' && github.event.schedule != '23 20 3 * *' }}
         run: node scripts/medical-pk.mjs
       - name: Google Maps medical places (paid, capped)
-        if: ${{ inputs.gmaps_cities != '' }}
+        if: ${{ inputs.gmaps_cities != '' || github.event.schedule == '23 20 3 * *' }}
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
-          GMAPS_CITIES: ${{ inputs.gmaps_cities }}
-          GMAPS_MAX_USD: ${{ inputs.gmaps_max_usd }}
-          GMAPS_NEW_ONLY: ${{ inputs.gmaps_new_only }}
-          GMAPS_AREAS: ${{ inputs.gmaps_areas }}
+          GMAPS_CITIES: ${{ inputs.gmaps_cities || (github.event.schedule == '23 20 3 * *' && 'all') || '' }}
+          GMAPS_MAX_USD: ${{ inputs.gmaps_max_usd || '15' }}
+          GMAPS_NEW_ONLY: ${{ inputs.gmaps_new_only || (github.event.schedule == '23 20 3 * *' && 'yes') || '' }}
+          GMAPS_AREAS: ${{ inputs.gmaps_areas || (github.event.schedule == '23 20 3 * *' && '10') || '0' }}
           GMAPS_TERMS: ${{ inputs.gmaps_terms }}
         run: node scripts/medical-gmaps.mjs
       - name: Save
