@@ -583,6 +583,7 @@ img, svg, .tile, .vwsc { -webkit-user-drag: none; user-select: none; -webkit-use
 .terms { max-width: 760px; } .terms h2 { font-size: 15px; font-weight: 600; margin: 18px 0 6px; } .terms h2:first-child { margin-top: 0; } .terms p { margin: 0 0 8px; font-size: 14px; line-height: 1.6; }
 .bbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0}.bbar .bname{font-weight:600;text-decoration:none;color:inherit}.bhost{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bnote{margin:0 0 6px}.bframe{width:100%;height:calc(100vh - 190px);min-height:520px;border:1px solid var(--line,#ddd);border-radius:12px;background:#fff}
 .sos{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:36px;padding:0 12px;border-radius:999px;background:#d7141a;color:#fff!important;font-weight:700;text-decoration:none;margin-inline-start:6px;letter-spacing:.5px}.sos:hover{background:#b30f14}
+.gridmore{text-align:center;margin:18px 0}
 .medsos{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}.medsos .emcall{flex:0 1 180px}.medsos .btn{align-self:center}
 .medbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}.medbar input[type=search]{flex:1 1 240px}
 .medspec .chip{font-size:13px}.chip small{opacity:.7;margin-inline-start:4px}
@@ -1297,7 +1298,8 @@ const STR = {
   "sg_solar": "Solar & energy",
   "sg_mobile": "Mobiles & tablets",
   "sg_comp": "Computers & gaming",
-  "all_stores": "All stores"
+  "all_stores": "All stores",
+  "show_more": "Show more ({n} left)"
  },
  "ur": {
   "bk_title": "میرے قریب بہترین ٹوکری",
@@ -1949,7 +1951,8 @@ const STR = {
   "sg_solar": "سولر اور توانائی",
   "sg_mobile": "موبائل و ٹیبلٹ",
   "sg_comp": "کمپیوٹر اور گیمنگ",
-  "all_stores": "تمام اسٹورز"
+  "all_stores": "تمام اسٹورز",
+  "show_more": "مزید دکھائیں ({n} باقی)"
  }
 };
 const CAT_NAMES = {
@@ -3004,7 +3007,16 @@ function card(o) {
 function grid(list, empty) {
   if (!S.ready) return `<div class="grid"><div class="empty"><b>…</b></div></div>`;
   list = localFirst(list);
-  return `<div class="grid">${list.length ? list.map(card).join('') : `<div class="empty"><b>${esc(t('no_match'))}</b>${esc(empty || t('try_other'))}</div>`}</div>`;
+  // Shown 60 at a time (a page of 17,000 cards is too heavy for phones); more load as the shopper scrolls or taps
+  const key = location.hash + '|' + JSON.stringify(S.pf) + '|' + list.length; if (S.gridKey !== key) { S.gridKey = key; S.gridN = GRID_PAGE; }
+  const shown = list.slice(0, S.gridN), left = list.length - shown.length;
+  return `<div class="grid">${list.length ? shown.map(card).join('') : `<div class="empty"><b>${esc(t('no_match'))}</b>${esc(empty || t('try_other'))}</div>`}</div>${left > 0 ? `<p class="gridmore"><button data-act="gridmore">${esc(t('show_more', { n: nfmt(left) }))}</button></p>` : ''}`;
+}
+const GRID_PAGE = 60;
+// load the next page when the "Show more" button comes into view
+if (typeof IntersectionObserver !== 'undefined') {
+  const gio = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting && !S.gridBusy) { S.gridBusy = true; S.gridN += GRID_PAGE; render(true); setTimeout(() => { S.gridBusy = false; }, 300); } }, { rootMargin: '600px' });
+  new MutationObserver(() => { gio.disconnect(); const b = document.querySelector('.gridmore button'); if (b) gio.observe(b); }).observe(document.getElementById('view') || document.body, { childList: true });
 }
 function localRow() {
   const nk = (x) => { const r = nearestBranch(x); return r ? r.km : 1e9; };
@@ -3491,6 +3503,7 @@ async function shopClick(a, b) {
   if (a === 'nearme') { askLocation(); return true; }
   if (a === 'cbank') { S.cardBank = b.dataset.v; S.cardKind = ''; render(true); return true; }
   if (a === 'sgrp') { S.sgrp = b.dataset.v; render(true); return true; }
+  if (a === 'gridmore') { S.gridN = (S.gridN || GRID_PAGE) + GRID_PAGE * 2; render(true); return true; }
   if (typeof medAct === 'function' && medAct(a, b)) return true;
   if (a === 'emtype') { S.emType = b.dataset.v; render(true); return true; }
   if (a === 'emloc') { if (!navigator.geolocation) { S.emErr = t('near_err'); render(true); return true; } navigator.geolocation.getCurrentPosition((p) => { S.loc = { lat: Math.round(p.coords.latitude * 1e4) / 1e4, lng: Math.round(p.coords.longitude * 1e4) / 1e4 }; S.emErr = ''; nearestCache.clear(); render(true); }, () => { S.emErr = t('near_err'); render(true); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }); return true; }

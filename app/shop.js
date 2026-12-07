@@ -198,7 +198,16 @@ function card(o) {
 function grid(list, empty) {
   if (!S.ready) return `<div class="grid"><div class="empty"><b>…</b></div></div>`;
   list = localFirst(list);
-  return `<div class="grid">${list.length ? list.map(card).join('') : `<div class="empty"><b>${esc(t('no_match'))}</b>${esc(empty || t('try_other'))}</div>`}</div>`;
+  // Shown 60 at a time (a page of 17,000 cards is too heavy for phones); more load as the shopper scrolls or taps
+  const key = location.hash + '|' + JSON.stringify(S.pf) + '|' + list.length; if (S.gridKey !== key) { S.gridKey = key; S.gridN = GRID_PAGE; }
+  const shown = list.slice(0, S.gridN), left = list.length - shown.length;
+  return `<div class="grid">${list.length ? shown.map(card).join('') : `<div class="empty"><b>${esc(t('no_match'))}</b>${esc(empty || t('try_other'))}</div>`}</div>${left > 0 ? `<p class="gridmore"><button data-act="gridmore">${esc(t('show_more', { n: nfmt(left) }))}</button></p>` : ''}`;
+}
+const GRID_PAGE = 60;
+// load the next page when the "Show more" button comes into view
+if (typeof IntersectionObserver !== 'undefined') {
+  const gio = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting && !S.gridBusy) { S.gridBusy = true; S.gridN += GRID_PAGE; render(true); setTimeout(() => { S.gridBusy = false; }, 300); } }, { rootMargin: '600px' });
+  new MutationObserver(() => { gio.disconnect(); const b = document.querySelector('.gridmore button'); if (b) gio.observe(b); }).observe(document.getElementById('view') || document.body, { childList: true });
 }
 function localRow() {
   const nk = (x) => { const r = nearestBranch(x); return r ? r.km : 1e9; };
@@ -685,6 +694,7 @@ async function shopClick(a, b) {
   if (a === 'nearme') { askLocation(); return true; }
   if (a === 'cbank') { S.cardBank = b.dataset.v; S.cardKind = ''; render(true); return true; }
   if (a === 'sgrp') { S.sgrp = b.dataset.v; render(true); return true; }
+  if (a === 'gridmore') { S.gridN = (S.gridN || GRID_PAGE) + GRID_PAGE * 2; render(true); return true; }
   if (typeof medAct === 'function' && medAct(a, b)) return true;
   if (a === 'emtype') { S.emType = b.dataset.v; render(true); return true; }
   if (a === 'emloc') { if (!navigator.geolocation) { S.emErr = t('near_err'); render(true); return true; } navigator.geolocation.getCurrentPosition((p) => { S.loc = { lat: Math.round(p.coords.latitude * 1e4) / 1e4, lng: Math.round(p.coords.longitude * 1e4) / 1e4 }; S.emErr = ''; nearestCache.clear(); render(true); }, () => { S.emErr = t('near_err'); render(true); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }); return true; }

@@ -92,4 +92,5 @@ EN = {
  'sg_comp': 'Computers & gaming',
  'sg_elec': 'Electronics & appliances',
  'all_stores': 'All stores',
+ 'show_more': 'Show more ({n} left)',
 }
