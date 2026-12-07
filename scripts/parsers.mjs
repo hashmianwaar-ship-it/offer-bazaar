@@ -309,12 +309,22 @@ function cardsFromHtml(html, url) {
   const host = new URL(base).host, out = new Map();
   for (let i = 0; i < parts.length; i++) {
     const p = parts[i]; if (!p.a || p.text.length < 4 || p.text.length > 160 || out.has(p.a)) continue;
+    if (/^(-?\d+\s*%|save\b|sale\b|new\b|hot\b|sold out|add to (cart|bag)|buy now|quick view|out of stock)/i.test(p.text)) continue;  // a badge or button, not the product's name
     let u; try { u = new URL(p.a); } catch { continue; } if (u.host !== host || u.pathname.length < 3 || /\/(cart|checkout|account|login|wishlist|compare|category|categories|collections?|brands?|pages?|blog|search|c|cat)\/?$/i.test(u.pathname)) continue;
     let seg = ''; for (let j = i + 1; j < parts.length && seg.length < 4000; j++) { if (parts[j].a && parts[j].text.length >= 4 && parts[j].a !== p.a) break; seg += (parts[j].t || '') + ' '; }
     const prices = [...seg.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').matchAll(PRICE_RE)].map((x) => n2(x[1])).filter((x) => x > 0).slice(0, 2);
     if (!prices.length) continue;
     const now = prices[0], was = prices[1] && prices[1] > now ? prices[1] : null;
     out.set(p.a, { title: p.text, url: p.a, now, was, img: '' });
+  }
+  return [...out.values()];
+}
+// PriceOye (priceoye.pk): product cards carry the name in data-product-name, the price and the 'retail' (was) price.
+function parsePriceOye(html, url) {
+  const out = new Map(), re = /<a class="product-card" href="([^"]+)"[^>]*data-product-name="([^"]+)"[\s\S]*?<img src="([^"]+)"[\s\S]*?class="price-box[^"]*">(?:<sup>Rs<\/sup>)?\s*([\d,]+)\s*<\/div>(?:\s*<div class="price-diff">\s*<div class="price-diff-retail">(?:<sup>Rs<\/sup>)?\s*([\d,]+))?/g;
+  let m; while ((m = re.exec(html))) {
+    const now = n2(m[4]), was = m[5] ? n2(m[5]) : null, link = new URL(m[1], url || 'https://priceoye.pk/').href;
+    if (now > 0 && !out.has(link)) out.set(link, { title: m[2].replace(/&amp;/g, '&').replace(/&quot;/g, '"').trim(), url: link, now, was: was && was > now ? was : null, img: m[3] });
   }
   return [...out.values()];
 }
@@ -331,8 +341,8 @@ function parseMetro(html, url) {
   }
   return [...out.values()];
 }
-const PARSERS = { cards: { fmt: 'html', fn: cardsFromHtml }, metro: { fmt: 'html', fn: parseMetro }, woo: { fmt: 'text', fn: parseWoo }, mafpk: { fmt: 'markdown', fn: parseMafPk }, yateem: { fmt: 'markdown', fn: parseYateem }, shopify: { fmt: 'text', fn: parseShopify }, listing: { fmt: 'markdown', fn: parseListing }, sdg: { fmt: 'text', fn: parseSdgText }, danube: { fmt: 'markdown', fn: parseDanube }, life: { fmt: 'markdown', fn: parseLife }, jumbo: { fmt: 'markdown', fn: parseJumbo }, tmn: { fmt: 'markdown', fn: parseTmn }, crfbulk: { fmt: 'markdown', fn: parseCrfBulk }, tradeling: { fmt: 'markdown', fn: parseTradeling }, virgin: { fmt: 'markdown', fn: parseVirgin }, scs: { fmt: 'markdown', fn: parseScs }, magrabi: { fmt: 'markdown', fn: parseMagrabi }, eyewa: { fmt: 'markdown', fn: parseEyewa }, choithrams: { fmt: 'markdown', fn: parseChoithrams } };
-const parserFor = (url) => (/metro-online\.pk/i.test(url) ? 'metro' : /naheed\.pk|dvago\.pk|eurostores\.com\.pk/i.test(url) ? 'cards' : /\/wp-json\/wc\/store\//i.test(url) ? 'woo' : /carrefour\.pk\//i.test(url) ? 'mafpk' : /\/products\.json/i.test(url) ? 'shopify' : /sharafdg\.com/i.test(url) ? 'sdg' : /danubehome\.com/i.test(url) ? 'danube' : /lifepharmacy\.com/i.test(url) ? 'life' : /jumbo\.ae/i.test(url) ? 'jumbo' : /sharjahcoop\.ae/i.test(url) ? 'scs' : /virginmegastore\.ae/i.test(url) ? 'virgin' : /tradeling\.com/i.test(url) ? 'tradeling' : /throwmenot\.ae/i.test(url) ? 'tmn' : /carrefouruae\.com\/.*\/c\/bulk-buys/i.test(url) ? 'crfbulk' : 'listing');
+const PARSERS = { cards: { fmt: 'html', fn: cardsFromHtml }, priceoye: { fmt: 'html', fn: parsePriceOye }, metro: { fmt: 'html', fn: parseMetro }, woo: { fmt: 'text', fn: parseWoo }, mafpk: { fmt: 'markdown', fn: parseMafPk }, yateem: { fmt: 'markdown', fn: parseYateem }, shopify: { fmt: 'text', fn: parseShopify }, listing: { fmt: 'markdown', fn: parseListing }, sdg: { fmt: 'text', fn: parseSdgText }, danube: { fmt: 'markdown', fn: parseDanube }, life: { fmt: 'markdown', fn: parseLife }, jumbo: { fmt: 'markdown', fn: parseJumbo }, tmn: { fmt: 'markdown', fn: parseTmn }, crfbulk: { fmt: 'markdown', fn: parseCrfBulk }, tradeling: { fmt: 'markdown', fn: parseTradeling }, virgin: { fmt: 'markdown', fn: parseVirgin }, scs: { fmt: 'markdown', fn: parseScs }, magrabi: { fmt: 'markdown', fn: parseMagrabi }, eyewa: { fmt: 'markdown', fn: parseEyewa }, choithrams: { fmt: 'markdown', fn: parseChoithrams } };
+const parserFor = (url) => (/metro-online\.pk/i.test(url) ? 'metro' : /priceoye\.pk/i.test(url) ? 'priceoye' : /naheed\.pk|dvago\.pk|eurostores\.com\.pk|dawaai\.pk|ishopping\.pk|shophive\.com|homeshopping\.pk|galaxy\.pk|sehat\.com\.pk/i.test(url) ? 'cards' : /\/wp-json\/wc\/store\//i.test(url) ? 'woo' : /carrefour\.pk\//i.test(url) ? 'mafpk' : /\/products\.json/i.test(url) ? 'shopify' : /sharafdg\.com/i.test(url) ? 'sdg' : /danubehome\.com/i.test(url) ? 'danube' : /lifepharmacy\.com/i.test(url) ? 'life' : /jumbo\.ae/i.test(url) ? 'jumbo' : /sharjahcoop\.ae/i.test(url) ? 'scs' : /virginmegastore\.ae/i.test(url) ? 'virgin' : /tradeling\.com/i.test(url) ? 'tradeling' : /throwmenot\.ae/i.test(url) ? 'tmn' : /carrefouruae\.com\/.*\/c\/bulk-buys/i.test(url) ? 'crfbulk' : 'listing');
 
 // ---------- categories ----------
 function catFor(title, def, storeCat) {
@@ -382,4 +392,4 @@ const brandOf = (t0) => { const w = String(t0).split(/\s+/); return (['Al', 'Pur
 function hashId(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return 'a' + (h >>> 0).toString(36); }
 
 
-export { shopCategory, TYPE_OF_CAT, cardsFromHtml, parseMetro, parseWoo, parseMafPk, parseHabibMetro, parseYateem, parseShopify, robotsRules, robotsAllows, parseListing, parseSdgText, parseDanube, parseLife, parseJumbo, parseTmn, parseCrfBulk, parseTradeling, parseVirgin, parseScs, PARSERS, parserFor, catFor, unitOf, brandOf, hashId };
+export { parsePriceOye, shopCategory, TYPE_OF_CAT, cardsFromHtml, parseMetro, parseWoo, parseMafPk, parseHabibMetro, parseYateem, parseShopify, robotsRules, robotsAllows, parseListing, parseSdgText, parseDanube, parseLife, parseJumbo, parseTmn, parseCrfBulk, parseTradeling, parseVirgin, parseScs, PARSERS, parserFor, catFor, unitOf, brandOf, hashId };
