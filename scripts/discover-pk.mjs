@@ -45,9 +45,19 @@ const SUBCATS = [
   ['sports', 'other', ['cricket bats', 'cycling bicycles', 'camping gear', 'swimming gear']],
   ['stat', 'other', ['books online', 'art supplies', 'office supplies']],
   ['pets', 'other', ['cat food', 'aquarium fish supplies']],
+  ['mobile', 'elec', ['mobile phones installments', 'used mobile phones', 'mobile covers cases', 'tablets', 'smartphone brand store']],
+  ['comp', 'elec', ['laptops price', 'computer parts', 'gaming pc', 'printers toner', 'networking routers', 'monitors']],
+  ['solar', 'elec', ['solar panels price', 'solar inverter', 'lithium battery solar', 'ups battery', 'solar system installation', 'tubular battery']],
+  ['health', 'pharmacy', ['medicine home delivery', 'surgical items', 'diabetes care products', 'blood pressure monitor', 'adult diapers']],
+  ['house', 'other', ['sanitary fittings', 'paint', 'electrical fittings', 'tiles', 'power tools', 'door locks hardware']],
+  ['mixed', 'other', ['car spare parts', 'bike parts accessories', 'car care products', 'tyres online', 'engine oil']],
+  ['fash', 'fashion', ['gold jewellery', 'silver jewellery', 'watches men', 'watches women']],
+  ['mixed', 'other', ['gifts online', 'flowers delivery', 'cakes delivery', 'gift hampers']],
+  ['eye', 'optical', ['eyeglasses online', 'contact lenses', 'optical frames']],
+  ['stat', 'other', ['urdu books', 'islamic books', 'school books', 'novels']],
 ];
 const SEGMENTS = ['online store Pakistan', 'best price Pakistan sale', 'wholesale Pakistan', 'handmade Pakistan online'];
-const CITY_SHOPS = ['online shopping', 'clothing store', 'electronics store', 'kitchenware store', 'home decor shop', 'cosmetics shop', 'toy shop', 'furniture store', 'mobile shop', 'general store online'];
+const CITY_SHOPS = ['online shopping', 'clothing store', 'electronics store', 'kitchenware store', 'home decor shop', 'cosmetics shop', 'toy shop', 'furniture store', 'mobile shop', 'general store online', 'solar shop', 'computer shop', 'pharmacy delivery', 'hardware store', 'auto parts shop', 'optical shop', 'jewellery shop', 'gift shop'];
 const SKIP = /(^|\.)(daraz|shopify|wix|facebook\.com\/marketplace|instagram\.com\/explore|mashion|tribune|express|nation|urdupoint|hamariweb|mangobaaz|dailypakistan|brandsynario|parhlo|startuppakistan|techjuice|pakistanpoint|foodpanda|olx|zameen|google|youtube|wikipedia|tripadvisor|yelp|linkedin|twitter|x\.com|pinterest|tiktok|dawn|tribune|propakistani|brecorder|thenews|geo\.tv|arynews|samaa|bolnews|gov\.pk|yellowpages|pakbiz|hamariweb|justdial|cybo|waze|apple|play\.google|wikimapia|mapcarta|grabon|talabat|careem|bykea|indeed|rozee|glassdoor|quora|reddit|medium|amazon|alibaba|aliexpress|wordpress\.com|blogspot|graana|priceoye|whatmobile|pakwheels|wa\.me|linktr|yandex|bing|infoisinfo|karobarlist|mustakbil|cbinsights|craft\.co|ebay|etsy|businesslist|pakbizinfo|findglocal|cylex|brownbook|hotfrog|pk\.kompass)\b/i;
 const KEYWORDS = /grocer|kiryana|karyana|mart|super ?market|store|pharma|chemist|medic|bak(e|ery)|sweet|mithai|meat|butcher|dry ?fruit|organic|cash ?& ?carry|bazaar|bazar|shop/i;
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
