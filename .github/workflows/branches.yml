@@ -59,6 +59,13 @@ jobs:
         continue-on-error: true
         timeout-minutes: 35
         run: node scripts/links-pk.mjs
+      - name: Clean-up of stores and deals (duplicates, categories, names, price errors)
+        if: ${{ inputs.areas_only == '' && inputs.emergency_only == '' }}
+        continue-on-error: true
+        run: |
+          node scripts/quality-pk.mjs
+          pip install --quiet wordninja
+          python3 scripts/names-pk.py
       - name: Store logos from each store's own website
         if: ${{ inputs.areas_only == '' }}
         continue-on-error: true

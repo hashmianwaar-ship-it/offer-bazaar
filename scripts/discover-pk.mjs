@@ -108,7 +108,7 @@ for (const it of items) {
       const k = host.startsWith('facebook') ? 'fb' : 'ig', key = k + ':' + handle.toLowerCase(); if (knownSoc.has(handle.toLowerCase()) || found.has(key)) continue;
       found.set(key, { key, name: nameOf(o.title, handle), city: qq.city, cat: qq.cat, type: qq.type, social: { [k]: handle }, at: new Date().toISOString().slice(0, 10) }); soc++;
     } else {
-      if (SKIP.test(host) || known.has(host) || found.has('web:' + host)) continue;
+      if (SKIP.test(host) || /\.(in|ae|uk|sg|us|au|ca|bd|lk|my|sa|co\.in|co\.uk)$|(^|\.)trip\.com$/i.test(host) || known.has(host) || found.has('web:' + host)) continue;
       found.set('web:' + host, { key: 'web:' + host, name: nameOf(o.title, host), city: qq.city, cat: qq.cat, type: qq.type, online: u.origin, at: new Date().toISOString().slice(0, 10) }); web++;
     }
   }

@@ -57,7 +57,10 @@ async function doSource(id, src) {
     const mine = Object.entries(D.offers).filter(([, o]) => o.flyerId === id);
     const byUrl = new Map(Object.entries(D.offers).filter(([, o]) => o.url && o.storeId === src.storeId).map(([k, o]) => [o.url, k]));
     const end = addDays(T, 3), seen = new Set(); let added = 0, changed = 0, drops = 0, gone = 0;
+    const titleSeen = new Set();
     for (const it of items) {
+      if (it.was > 0 && it.now > 0 && (it.was - it.now) / it.was > 0.85) continue;  // more than 85% off: almost always a price error on the site
+      const tk = String(it.title).toLowerCase().trim() + '|' + it.now; if (titleSeen.has(tk)) continue; titleSeen.add(tk);  // the same item listed twice (sizes/colours)
       let k = it.url ? byUrl.get(it.url) : (mine.find(([, o]) => o.title.toLowerCase() === it.title.toLowerCase()) || [])[0];
       if (k) {
         const o = D.offers[k]; seen.add(k);

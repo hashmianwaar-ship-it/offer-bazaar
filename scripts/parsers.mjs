@@ -336,15 +336,15 @@ const parserFor = (url) => (/metro-online\.pk/i.test(url) ? 'metro' : /naheed\.p
 
 // ---------- categories ----------
 function catFor(title, def, storeCat) {
-  if (def === 'mixed' && storeCat && CATKEYS.includes(storeCat) && storeCat !== 'groc') def = storeCat; // an online shop's store-wide page: the shop's own category decides unrecognised items
+  if (def === 'mixed' && storeCat && CATKEYS.includes(storeCat) && !['groc', 'fresh', 'house', 'home', 'mixed'].includes(storeCat)) def = storeCat; // an online shop's store-wide page: the shop's own category decides unrecognised items
   if (def === 'eye') return 'eye'; // eyewear shops: everything is eyewear
   if (['fash', 'kids', 'sports', 'pets', 'stat', 'baby'].includes(def)) return def; // single-category shops and collections (a 'tea pink kurta' is fashion, not tea)
   const t0 = String(title).toLowerCase();
   const R = [
-    ['elec', /\b(tv|television|oled|qled|soundbar|speaker|earbud|earphone|headphone|laptop|notebook|monitor|camera|smartwatch|watch gt|game console|gaming console|playstation|xbox|printer|router|power ?bank)\b/],
+    ['elec', /\b(tv|television|oled|qled|soundbar|speaker|earbud|earphone|headphone|laptop|notebook|monitor|camera|smartwatch|watch gt|game console|gaming console|playstation|xbox|printer|router|power ?bank|solar|inverter|ups|lithium|battery|batteries|charger|cable|usb|mouse|keyboard|ssd|hard drive|graphics card|cctv|led tv|projector|airpods|handsfree)\b/],
     ['mobile', /\b(smartphone|iphone|galaxy [asz]\d|tablet|ipad|pad x|mobile phone)\b/],
     ['appl', /\b(washer|washing machine|fridge|refrigerator|vacuum|air fryer|microwave|kettle|blender|iron\b|oven|dishwasher|air condition|heater|purifier|coffee machine|mixer)\b/],
-    ['groc', /\b(atta|chakki|ghee|banaspati|daal|dal|masoor|moong|chana|basmati|sella|rice|sugar|salt|spices?|masala|ketchup|noodles|pasta|vermicelli|sewaiyan|cooking oil|canola|sunflower oil)\b/],
+    ['groc', /\b(atta|chakki|ghee|banaspati|daal|dal|masoor|moong|chana|basmati|sella|rice|sugar|salt|spices?|masala|ketchup|noodles|pasta|vermicelli|sewaiyan|cooking oil|canola|sunflower oil|almonds?|badam|walnuts?|akhrot|cashews?|kaju|pistachios?|pista|dates|khajoor|khajur|peanuts?|raisins?|kishmish|dry ?fruits?|nuts|oats|seeds|honey|shehad|flour|chill?i|mirch|haldi|turmeric|cumin|zeera|pickle|achar|murabba|rewari|gajak|chikki|halwa|mithai|sweets|biscuits?|cookies|chocolates?|snacks?|chips|nimko|cereal|cornflakes|jam|vinegar|olive oil|desi ghee)\b/],
     ['house', /\b(clean|detergent|toilet|tissue|softener|bleach|wipes|laundry|dishwash|harpic|dettol|persil|ariel|fairy|garbage bag)\b/],
     ['bev', /\b(juice|water|cola|pepsi|coffee|tea|teabags|drink|soda|milk|tapal|lipton|brooke bond|olper'?s|nestle milk|tea whitener|rooh afza|jam-e-shirin)\b/],
     ['fresh', /\b(fruit|vegetable|apple|banana|tomato|onion|potato|lettuce|mushroom|lime|lemon|orange|grape|avocado|pumpkin|carrot|chicken|beef|mutton|lamb|fish|prawn|egg|cheese|yogh?urt|labneh|laban|cream|butter|bread|bakery|nugget|ice cream|dessert)\b/],
@@ -356,7 +356,8 @@ function catFor(title, def, storeCat) {
   ];
   if (def === 'mixed') { // a store-wide sale page: classify by title, electronics if nothing matches
     const X = [['kids', /\b(toys?|lego|ride-on|doll|puzzle|plush|kids)\b/], ['stat', /\b(book|novel|paperback|hardcover|stationery)\b/]];
-    for (const [k, re] of [...R, ...X]) if (re.test(t0)) return k; return 'home'; // general store item
+    for (const [k, re] of [...R, ...X]) if (re.test(t0)) return k;
+    return storeCat && CATKEYS.includes(storeCat) ? storeCat : storeCat === undefined ? 'home' : ''; // unrecognised: the shop's own category
   }
   if (def === 'health' || def === 'beau') { for (const [k, re] of R) if ((k === 'beau' || k === 'baby') && re.test(t0)) return k; return def; }
   if (def === 'elec' || def === 'home') { for (const [k, re] of R) if ((k === 'elec' || k === 'mobile' || k === 'appl' || k === 'home' || k === 'fash') && re.test(t0)) return k; return def; }
