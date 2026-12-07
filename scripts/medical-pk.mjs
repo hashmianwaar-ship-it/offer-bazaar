@@ -4,6 +4,7 @@
 // Source: OpenStreetMap (Overpass API), data © OpenStreetMap contributors, ODbL 1.0. Kind comes from the map tags first,
 // then from the name ("… Dental Clinic", "… Eye Hospital", "… Diagnostic Centre"). Free; no paid requests.
 import fs from 'node:fs';
+import { mergeMedical } from './medical-merge.mjs';
 const ROOT = new URL('../', import.meta.url);
 const UA = 'OfferBazaarDirectory/1.0 (+https://github.com/hashmianwaar-ship-it/offer-bazaar)';
 const HOSTS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
@@ -89,7 +90,8 @@ for (const [city, [iso, [s, w, n, e]]] of Object.entries(CITIES)) {
     const area = [t['addr:suburb'] || t['addr:neighbourhood'] || '', t['addr:street'] || ''].filter(Boolean).join(', ').slice(0, 70);
     rows.push([name, kind, lat, lng, first(t.phone || t['contact:phone'] || t['contact:mobile'] || t['emergency:phone']), t.opening_hours === '24/7' ? 1 : 0, area, site(t), first(t.opening_hours).slice(0, 60), spec, t.emergency === 'yes' ? 1 : 0]);
   }
-  fs.writeFileSync(new URL(`medical/med-${iso}.json`, ROOT), JSON.stringify({ at: new Date().toISOString(), emirate: city, rows }));
+  fs.writeFileSync(new URL(`medical/osm-${iso}.json`, ROOT), JSON.stringify({ at: new Date().toISOString(), emirate: city, rows }));
+  mergeMedical(iso, city);  // adds the Google Maps places, if any
   const c = {}; for (const r of rows) { const k = r[9] ? r[1] + ':' + r[9] : r[1]; c[k] = (c[k] || 0) + 1; total[r[1]] = (total[r[1]] || 0) + 1; }
   console.log(`✓ ${city}: ${rows.length} places — ${Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(', ')}`);
   await sleep(8000);

@@ -646,7 +646,9 @@ const STR = {
   "md_chains": "Chains and online health services",
   "md_pharm": "Pharmacies with deals",
   "md_deals": "Pharmacy and health deals this week",
-  "md_note": "For an emergency call 1122 first. Places, phone numbers and hours come from OpenStreetMap and can be incomplete; call ahead before you go. Offer Bazaar does not give medical advice."
+  "md_note": "For an emergency call 1122 first. Places, phone numbers and hours come from OpenStreetMap and can be incomplete; call ahead before you go. Offer Bazaar does not give medical advice.",
+  "md_today": "today",
+  "md_gcredit": "Some places, ratings and hours from Google Maps."
  },
  "ur": {
   "bk_title": "میرے قریب بہترین ٹوکری",
@@ -1292,7 +1294,9 @@ const STR = {
   "md_chains": "چینز اور آن لائن صحت کی خدمات",
   "md_pharm": "آفرز والی فارمیسیاں",
   "md_deals": "اس ہفتے فارمیسی اور صحت کی آفرز",
-  "md_note": "ایمرجنسی میں پہلے 1122 پر کال کریں۔ جگہیں، فون نمبر اور اوقات اوپن اسٹریٹ میپ سے ہیں اور نامکمل ہو سکتے ہیں؛ جانے سے پہلے فون کر لیں۔ آفر بازار طبی مشورہ نہیں دیتا۔"
+  "md_note": "ایمرجنسی میں پہلے 1122 پر کال کریں۔ جگہیں، فون نمبر اور اوقات اوپن اسٹریٹ میپ سے ہیں اور نامکمل ہو سکتے ہیں؛ جانے سے پہلے فون کر لیں۔ آفر بازار طبی مشورہ نہیں دیتا۔",
+  "md_today": "آج",
+  "md_gcredit": "کچھ جگہیں، ریٹنگ اور اوقات گوگل میپس سے۔"
  }
 };
 const CAT_NAMES = {

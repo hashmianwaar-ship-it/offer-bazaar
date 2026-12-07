@@ -85,4 +85,6 @@ EN = {
  'md_pharm': 'Pharmacies with deals',
  'md_deals': 'Pharmacy and health deals this week',
  'md_note': 'For an emergency call 1122 first. Places, phone numbers and hours come from OpenStreetMap and can be incomplete; call ahead before you go. Offer Bazaar does not give medical advice.',
+ 'md_today': 'today',
+ 'md_gcredit': 'Some places, ratings and hours from Google Maps.',
 }

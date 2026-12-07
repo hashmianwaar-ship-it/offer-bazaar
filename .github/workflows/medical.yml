@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '17 21 * * 3'  # Thursdays 02:17 Pakistan time
   workflow_dispatch:
+    inputs:
+      gmaps_cities: { description: 'Add Google Maps places for these cities (comma list, paid)', required: false, default: '' }
+      gmaps_max_usd: { description: 'Spend cap for the Google Maps run, USD', required: false, default: '2' }
+      gmaps_new_only: { description: 'Only places not seen before (yes/empty)', required: false, default: '' }
+      skip_osm: { description: 'Skip the free OpenStreetMap refresh (yes/empty)', required: false, default: '' }
 permissions:
   contents: write
 concurrency: branches
@@ -16,7 +21,16 @@ jobs:
         with:
           node-version: 20
       - name: Hospitals, clinics, labs, pharmacies and medical shops from OpenStreetMap
+        if: ${{ inputs.skip_osm == '' }}
         run: node scripts/medical-pk.mjs
+      - name: Google Maps medical places (paid, capped)
+        if: ${{ inputs.gmaps_cities != '' }}
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          GMAPS_CITIES: ${{ inputs.gmaps_cities }}
+          GMAPS_MAX_USD: ${{ inputs.gmaps_max_usd }}
+          GMAPS_NEW_ONLY: ${{ inputs.gmaps_new_only }}
+        run: node scripts/medical-gmaps.mjs
       - name: Save
         run: |
           git config user.name "offer-bazaar-bot"
