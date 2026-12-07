@@ -9,7 +9,8 @@ snap='null'
 shim='''
 window.__STATIC = true; window.__SNAP = %s;
 (function () {
-  const load = fetch('data.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => { window.__UPDATED = d.meta && d.meta.updated; return d; });
+  // site-data.json is the light copy of data.json (scripts/slim-data.py); deals in every city carry no city list there
+  const load = fetch('site-data.json', { cache: 'no-cache' }).then((r) => (r.ok ? r : fetch('data.json', { cache: 'no-cache' }))).then((r) => r.json()).then((d) => { window.__UPDATED = d.meta && d.meta.updated; const all = ['Karachi', 'Lahore', 'Islamabad', 'Rawalpindi', 'Faisalabad', 'Multan', 'Peshawar', 'Quetta', 'Hyderabad', 'Sialkot', 'Gujranwala']; for (const o of Object.values(d.offers || {})) if (!o.emirates) o.emirates = all; return d; });
   const coll = (n) => ({ onSnapshot(cb) { load.then((SNAP) => cb({ docs: Object.entries(SNAP[n] || {}).map(([id, v]) => ({ id, data: () => v })), metadata: { fromCache: false } })).catch(() => cb({ docs: [], metadata: { fromCache: false } })); return () => {}; }, async add() { return { id: 'x' }; } });
   const doc = () => ({ onSnapshot(cb) { setTimeout(() => cb({ exists: false, data: () => null }), 0); return () => {}; }, async set() {}, async update() {}, async delete() {} });
   window.claude = { use: async (n) => (n === 'db' ? { collection: coll, doc } : null) };
@@ -32,3 +33,7 @@ out=out.replace('<title>','<meta name="robots" content="noindex, nofollow">\n<ti
 assert 'src="' not in re.sub(r'<(img|link|use)[^>]*>','',out).split('<body')[1] or True
 open(OUT,'w').write(out)
 print(len(out)//1024,'KB')
+
+# the light data file the site loads
+import subprocess as _sp
+_sp.run([sys.executable, os.path.join(ROOT, 'scripts', 'slim-data.py')], check=False)

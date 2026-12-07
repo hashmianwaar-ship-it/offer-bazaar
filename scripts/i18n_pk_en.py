@@ -91,4 +91,5 @@ EN = {
  'sg_mobile': 'Mobiles & tablets',
  'sg_comp': 'Computers & gaming',
  'sg_elec': 'Electronics & appliances',
+ 'all_stores': 'All stores',
 }

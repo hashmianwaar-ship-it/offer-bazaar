@@ -651,7 +651,8 @@ const STR = {
   "md_gcredit": "Some places, ratings and hours from Google Maps.",
   "sg_solar": "Solar & energy",
   "sg_mobile": "Mobiles & tablets",
-  "sg_comp": "Computers & gaming"
+  "sg_comp": "Computers & gaming",
+  "all_stores": "All stores"
  },
  "ur": {
   "bk_title": "میرے قریب بہترین ٹوکری",
@@ -1302,7 +1303,8 @@ const STR = {
   "md_gcredit": "کچھ جگہیں، ریٹنگ اور اوقات گوگل میپس سے۔",
   "sg_solar": "سولر اور توانائی",
   "sg_mobile": "موبائل و ٹیبلٹ",
-  "sg_comp": "کمپیوٹر اور گیمنگ"
+  "sg_comp": "کمپیوٹر اور گیمنگ",
+  "all_stores": "تمام اسٹورز"
  }
 };
 const CAT_NAMES = {

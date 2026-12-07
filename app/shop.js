@@ -241,12 +241,15 @@ function results(extra = {}) {
 // ---------- home ----------
 function storeStrip(active) {
   const lo = liveOffers(), n = new Map(); for (const o of lo) n.set(o.storeId, (n.get(o.storeId) || 0) + 1);
-  const nk = (x) => { const r = nearestBranch(x); return r ? r.km : 1e9; };
-  const list = S.stores.filter((x) => !x.hidden && ((n.get(x.id) || 0) > 0 || x.local)).sort((a, b) =>
-    (S.loc ? nk(a) - nk(b) : 0) || (((n.get(b.id) || 0) > 0) - ((n.get(a.id) || 0) > 0)) || ((branchesIn(b, S.pf.em) > 0) - (branchesIn(a, S.pf.em) > 0)) || (n.get(b.id) || 0) - (n.get(a.id) || 0) || ((b.branches || []).length - (a.branches || []).length) || String(a.name).localeCompare(String(b.name)));
-  if (!list.length) return '';
+  // ranking keys worked out once per store (the old sort recomputed distances and branch counts on every comparison)
+  const key = new Map(), base = S.stores.filter((x) => !x.hidden && ((n.get(x.id) || 0) > 0 || x.local));
+  for (const x of base) { const r = S.loc ? nearestBranch(x) : null; key.set(x.id, [r ? r.km : 1e9, (n.get(x.id) || 0) > 0 ? 1 : 0, branchesIn(x, S.pf.em) > 0 ? 1 : 0, n.get(x.id) || 0, (x.branches || []).length]); }
+  const all = base.sort((a, b) => { const p = key.get(a.id), q = key.get(b.id); return (S.loc ? p[0] - q[0] : 0) || q[1] - p[1] || q[2] - p[2] || q[3] - p[3] || q[4] - p[4] || String(a.name).localeCompare(String(b.name)); });
+  if (!all.length) return '';
+  const MAX = 40, list = all.slice(0, MAX); const cur = active && all.find((x) => x.id === active); if (cur && !list.includes(cur)) list.unshift(cur);
   const sub = (x) => { const c = n.get(x.id) || 0, r = S.loc && nearestBranch(x); return (r ? kmTxt(r.km) + ' · ' : '') + (c ? t('n_offers', { n: c }) : t('n_branches', { n: S.pf.em ? branchesIn(x, S.pf.em) || (x.branches || []).length : (x.branches || []).length })); };
-  return `<section class="strip" aria-label="${esc(t('retailers'))}">${list.map((x) => `<a class="sbub${x.local && !n.get(x.id) ? ' loc' : ''}" href="#store-${esc(x.id)}"${active === x.id ? ' aria-current="page"' : ''}><span class="logo-b" style="--k:${CATCOLOR[catKey(x.cat)]}">${mark(x)}</span><span class="sn">${esc(x.name)}</span><span class="sc">${esc(sub(x))}</span></a>`).join('')}</section>`;
+  const more = all.length > list.length ? `<a class="sbub more" href="#stores"><span class="logo-b">+${all.length - list.length}</span><span class="sn">${esc(t('all_stores'))}</span><span class="sc">›</span></a>` : '';
+  return `<section class="strip" aria-label="${esc(t('retailers'))}">${list.map((x) => `<a class="sbub${x.local && !n.get(x.id) ? ' loc' : ''}" href="#store-${esc(x.id)}"${active === x.id ? ' aria-current="page"' : ''}><span class="logo-b" style="--k:${CATCOLOR[catKey(x.cat)]}">${mark(x)}</span><span class="sn">${esc(x.name)}</span><span class="sc">${esc(sub(x))}</span></a>`).join('')}${more}</section>`;
 }
 function sideCats(active) {
   const lo = filterOffers(liveOffers(), { em: S.pf.em }), n = new Map(); for (const o of lo) n.set(catKey(o.cat), (n.get(catKey(o.cat)) || 0) + 1);
