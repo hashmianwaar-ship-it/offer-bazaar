@@ -108,6 +108,7 @@ await Promise.all(chains.map(async (c) => {
       if (r.ok || [401, 403, 429, 503].includes(r.status)) { const f = new URL(r.url); out.push({ ...c, url: r.ok && !/^(us|int|usa|uk)\./.test(f.host) ? f.origin : new URL(u).origin }); return; }
     } catch {}
   }
+  if (c.keep) { out.push(c); console.log('… kept (known site that blocks automated checks):', c.name); return; }
   console.log('✗ chain link not answering:', c.name, c.url);
 }));
 out.sort((a, b) => chains.findIndex((c) => c.name === a.name) - chains.findIndex((c) => c.name === b.name));
