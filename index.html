@@ -583,6 +583,10 @@ img, svg, .tile, .vwsc { -webkit-user-drag: none; user-select: none; -webkit-use
 .terms { max-width: 760px; } .terms h2 { font-size: 15px; font-weight: 600; margin: 18px 0 6px; } .terms h2:first-child { margin-top: 0; } .terms p { margin: 0 0 8px; font-size: 14px; line-height: 1.6; }
 .bbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0}.bbar .bname{font-weight:600;text-decoration:none;color:inherit}.bhost{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bnote{margin:0 0 6px}.bframe{width:100%;height:calc(100vh - 190px);min-height:520px;border:1px solid var(--line,#ddd);border-radius:12px;background:#fff}
 .sos{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:36px;padding:0 12px;border-radius:999px;background:#d7141a;color:#fff!important;font-weight:700;text-decoration:none;margin-inline-start:6px;letter-spacing:.5px}.sos:hover{background:#b30f14}
+.medsos{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}.medsos .emcall{flex:0 1 180px}.medsos .btn{align-self:center}
+.medbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}.medbar input[type=search]{flex:1 1 240px}
+.medspec .chip{font-size:13px}.chip small{opacity:.7;margin-inline-start:4px}
+.medchains{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.medchain{display:grid;gap:4px;text-decoration:none}.medchain:hover{border-color:var(--red)}
 .emnums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.emcall{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:14px;background:#fdecec;color:#8a0c10;text-decoration:none;border:1px solid #f5c2c4}.emcall b{font-size:28px;line-height:1.1}.emcall span{font-size:14px}
 @media (prefers-color-scheme:dark){.emcall{background:#3a1416;color:#ffb3b5;border-color:#5a2225}}.emrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line,#e5e5e5)}.catpick{margin:4px 0 10px}.catpick select{min-height:40px;font-size:16px}
 .slogo.ondark,.hlogo.ondark{background:#1f2937;border-radius:8px;padding:4px}
@@ -1243,7 +1247,48 @@ const STR = {
   "em_t_fuel": "Petrol pumps",
   "em_dir": "Directions",
   "em_none": "None mapped near here yet.",
-  "em_note": "In a life-threatening emergency call 1122 or 15 first. Places, phone numbers and hours come from OpenStreetMap and can be incomplete or out of date."
+  "em_note": "In a life-threatening emergency call 1122 or 15 first. Places, phone numbers and hours come from OpenStreetMap and can be incomplete or out of date.",
+  "md_nav": "Medical",
+  "md_title": "Medical care",
+  "md_sub": "Hospitals, clinics, labs, pharmacies and medical stores in {c}, nearest first.",
+  "md_near_you": "Nearest to you",
+  "md_in": "In {c}",
+  "md_type": "Type of place",
+  "md_spec": "Speciality",
+  "md_any": "Any speciality",
+  "md_k_all": "All",
+  "md_k_hospital": "Hospitals",
+  "md_k_clinic": "Clinics & doctors",
+  "md_k_lab": "Labs & diagnostics",
+  "md_k_pharmacy": "Pharmacies",
+  "md_k_supply": "Medical equipment",
+  "md_k_optician": "Opticians",
+  "md_k_online": "Online health",
+  "md_s_dental": "Dental",
+  "md_s_eye": "Eye",
+  "md_s_kids": "Children",
+  "md_s_women": "Women's & maternity",
+  "md_s_skin": "Skin & aesthetic",
+  "md_s_heart": "Heart",
+  "md_s_kidney": "Kidney & dialysis",
+  "md_s_cancer": "Cancer",
+  "md_s_physio": "Physiotherapy & rehab",
+  "md_s_mental": "Mental health",
+  "md_s_imaging": "X-ray & scans",
+  "md_s_blood": "Blood banks",
+  "md_s_homeo": "Homeopathic & herbal",
+  "md_search": "Search by name or area",
+  "md_24": "Open 24 hours",
+  "md_count": "{n} places",
+  "md_more": "Show more ({n} left)",
+  "md_none": "Nothing matches. Try another type, speciality or search.",
+  "md_soon": "The list for this city is being prepared.",
+  "md_site": "Website",
+  "md_er": "Emergency ward",
+  "md_chains": "Chains and online health services",
+  "md_pharm": "Pharmacies with deals",
+  "md_deals": "Pharmacy and health deals this week",
+  "md_note": "For an emergency call 1122 first. Places, phone numbers and hours come from OpenStreetMap and can be incomplete; call ahead before you go. Offer Bazaar does not give medical advice."
  },
  "ur": {
   "bk_title": "میرے قریب بہترین ٹوکری",
@@ -1848,7 +1893,48 @@ const STR = {
   "em_t_fuel": "پیٹرول پمپ",
   "em_dir": "راستہ",
   "em_none": "یہاں قریب ابھی کوئی درج نہیں۔",
-  "em_note": "جان لیوا ہنگامی صورت میں پہلے 1122 یا 15 پر کال کریں۔ جگہیں، فون نمبر اور اوقات اوپن اسٹریٹ میپ سے ہیں اور نامکمل یا پرانے ہو سکتے ہیں۔"
+  "em_note": "جان لیوا ہنگامی صورت میں پہلے 1122 یا 15 پر کال کریں۔ جگہیں، فون نمبر اور اوقات اوپن اسٹریٹ میپ سے ہیں اور نامکمل یا پرانے ہو سکتے ہیں۔",
+  "md_nav": "طبی",
+  "md_title": "طبی سہولیات",
+  "md_sub": "{c} میں ہسپتال، کلینک، لیبارٹریاں، فارمیسیاں اور میڈیکل اسٹورز، قریب ترین پہلے۔",
+  "md_near_you": "آپ کے قریب ترین",
+  "md_in": "{c} میں",
+  "md_type": "جگہ کی قسم",
+  "md_spec": "شعبہ",
+  "md_any": "کوئی بھی شعبہ",
+  "md_k_all": "سب",
+  "md_k_hospital": "ہسپتال",
+  "md_k_clinic": "کلینک اور ڈاکٹر",
+  "md_k_lab": "لیبارٹری اور ٹیسٹ",
+  "md_k_pharmacy": "فارمیسی",
+  "md_k_supply": "طبی سامان",
+  "md_k_optician": "عینک ساز",
+  "md_k_online": "آن لائن صحت",
+  "md_s_dental": "دانت",
+  "md_s_eye": "آنکھ",
+  "md_s_kids": "بچے",
+  "md_s_women": "خواتین اور زچگی",
+  "md_s_skin": "جلد اور ایستھیٹک",
+  "md_s_heart": "دل",
+  "md_s_kidney": "گردے اور ڈائیلاسز",
+  "md_s_cancer": "کینسر",
+  "md_s_physio": "فزیوتھراپی اور بحالی",
+  "md_s_mental": "ذہنی صحت",
+  "md_s_imaging": "ایکسرے اور اسکین",
+  "md_s_blood": "بلڈ بینک",
+  "md_s_homeo": "ہومیوپیتھک اور حکمت",
+  "md_search": "نام یا علاقے سے تلاش کریں",
+  "md_24": "24 گھنٹے کھلا",
+  "md_count": "{n} جگہیں",
+  "md_more": "مزید دکھائیں ({n} باقی)",
+  "md_none": "کچھ نہیں ملا۔ کوئی اور قسم، شعبہ یا تلاش آزمائیں۔",
+  "md_soon": "اس شہر کی فہرست تیار کی جا رہی ہے۔",
+  "md_site": "ویب سائٹ",
+  "md_er": "ایمرجنسی وارڈ",
+  "md_chains": "چینز اور آن لائن صحت کی خدمات",
+  "md_pharm": "آفرز والی فارمیسیاں",
+  "md_deals": "اس ہفتے فارمیسی اور صحت کی آفرز",
+  "md_note": "ایمرجنسی میں پہلے 1122 پر کال کریں۔ جگہیں، فون نمبر اور اوقات اوپن اسٹریٹ میپ سے ہیں اور نامکمل ہو سکتے ہیں؛ جانے سے پہلے فون کر لیں۔ آفر بازار طبی مشورہ نہیں دیتا۔"
  }
 };
 const CAT_NAMES = {
@@ -2288,7 +2374,7 @@ function ean13Svg(raw) {
 }
 
 // ---------- routing ----------
-const SHOP_ROUTES = ['home', 'emergency', 'refurb', 'cards', 'services', 'near', 'more', 'credits', 'deals', 'bulk', 'expiry', 'flyers', 'stores', 'coupons', 'events', 'list', 'wallet', 'inbox', 'trending', 'new', 'partner', 'terms', 'compare', 'report', 'fuel'];
+const SHOP_ROUTES = ['home', 'emergency', 'medical', 'refurb', 'cards', 'services', 'near', 'more', 'credits', 'deals', 'bulk', 'expiry', 'flyers', 'stores', 'coupons', 'events', 'list', 'wallet', 'inbox', 'trending', 'new', 'partner', 'terms', 'compare', 'report', 'fuel'];
 const CON_ROUTES = ['c-today', 'c-flyers', 'c-stores', 'c-reports', 'c-coupons', 'c-events', 'c-sources', 'c-subs'];
 function parseHash() {
   const h = decodeURIComponent(location.hash.slice(1));
@@ -2716,7 +2802,7 @@ function render(force) {
     $('#tools').innerHTML = '';
   } else {
     const ln = ME.list.filter((i) => !i.done).length, un = unread();
-    $('#nav').innerHTML = L('home', t('offers'), ['home', 'trending', 'new', 'emirate', 'campaign'].includes(cur)) + L('flyers', t('flyers'), cur === 'flyers' || cur === 'fly') + L('deals', t('nav_deals'), SEG_OF[cur] === 'deals' || cur === 'offer') + L('compare', t('nav_compare'), cur === 'compare') + L('services', t('services'), SEG_OF[cur] === 'services') + L('stores', t('stores'), cur === 'stores' || cur === 'store' || cur === 'near') + L('coupons', t('coupons'), cur === 'coupons' || cur === 'events') + (team() ? L('c-today', t('team'), false, 'alt') : '');
+    $('#nav').innerHTML = L('home', t('offers'), ['home', 'trending', 'new', 'emirate', 'campaign'].includes(cur)) + L('flyers', t('flyers'), cur === 'flyers' || cur === 'fly') + L('deals', t('nav_deals'), SEG_OF[cur] === 'deals' || cur === 'offer') + L('compare', t('nav_compare'), cur === 'compare') + L('services', t('services'), SEG_OF[cur] === 'services') + L('medical', '🩺 ' + t('md_nav'), cur === 'medical') + L('stores', t('stores'), cur === 'stores' || cur === 'store' || cur === 'near') + L('coupons', t('coupons'), cur === 'coupons' || cur === 'events') + (team() ? L('c-today', t('team'), false, 'alt') : '');
     $('#cityw').innerHTML = `<label class="cityp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9" r="2.5" fill="currentColor"/></svg><select id="city" aria-label="${esc(t('my_emirate'))}"><option value="">${esc(t('all_uae'))}</option>${EM.map((e) => `<option ${S.pf.em === e ? 'selected' : ''}>${esc(e)}</option>`).join('')}</select>${S.pf.em && (window.AREAS[S.pf.em] || []).length ? `<select id="area" class="areas" aria-label="${esc(t('area_pick'))}"><option value="">${esc(t('area_all', { e: S.pf.em }))}</option>${[...window.AREAS[S.pf.em]].sort((a, b) => areaLabel(a).localeCompare(areaLabel(b))).map((a) => `<option value="${esc(a[0])}" ${areaOf() === a[0] ? 'selected' : ''}>${esc(areaLabel(a))}</option>`).join('')}</select>` : ''}</label><button type="button" class="nearb${S.loc && !S.loc.area ? ' on' : ''}" id="nearbtn" aria-pressed="${!!(S.loc && !S.loc.area)}" aria-label="${esc(t(S.loc && !S.loc.area ? 'near_off' : 'near_me'))}" title="${esc(t(S.loc && !S.loc.area ? 'near_off' : 'near_me'))}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="3.5" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3" stroke="currentColor" stroke-width="2"/></svg><span>${esc(t('near_me'))}</span></button><a id="sosbtn" class="sos" href="#emergency" aria-label="${esc(t('em_title'))}">SOS</a>`;
     const gq = $('#gq'); if (gq && document.activeElement !== gq) { gq.value = S.pf.q; gq.placeholder = t('search_ph'); }
     const sug = [...new Set(liveOffers().flatMap((o) => [o.title, o.brand, storeOf(o.storeId)?.name]).filter(Boolean))].slice(0, 300);
@@ -2737,7 +2823,7 @@ function render(force) {
   $('#foottext').innerHTML = window.__STATIC ? `${esc(t('static_note', { d: window.__UPDATED ? fmtD(window.__UPDATED) : '…' }))} · <a href="#credits">${esc(t('credits'))}</a> · <a href="#terms">${esc(t('terms'))}</a> · <a href="#report">${esc(t('rp_link'))}</a><div class="fdisc">${esc(t('disc_short'))} © 2026 Offer Bazaar. ${esc(t('rights'))}</div>` : `${esc(t('footer'))} <a href="#partner">${esc(t('p_footer'))}</a>`;
   if (con && S.ready && !team()) { $('#view').innerHTML = `<div class="pagehead"><h1>The console is for the content team</h1><p class="sub">Ask the owner for Contributor or Editor access.</p><p><a class="btn" href="#home">Back to offers</a></p></div>`; return; }
   const V = {
-    home: vHome, browse: vBrowse, emergency: vEmergency, refurb: vRefurb, cards: vCards, services: vServices, svc: vSvc, near: vNear, more: vMore, credits: vCredits, terms: vTerms, report: vReport, fuel: vFuel, compare: vCompare, deals: vDeals, bulk: vBulk, expiry: vExpiry, trending: vTrending, new: vNew, flyers: vFlyers, fly: vFly, stores: vStores, store: vStore, emirate: vEmirate, category: vCategory, campaign: vCampaign, offer: vOffer,
+    home: vHome, browse: vBrowse, emergency: vEmergency, medical: vMedical, refurb: vRefurb, cards: vCards, services: vServices, svc: vSvc, near: vNear, more: vMore, credits: vCredits, terms: vTerms, report: vReport, fuel: vFuel, compare: vCompare, deals: vDeals, bulk: vBulk, expiry: vExpiry, trending: vTrending, new: vNew, flyers: vFlyers, fly: vFly, stores: vStores, store: vStore, emirate: vEmirate, category: vCategory, campaign: vCampaign, offer: vOffer,
     coupons: vCoupons, events: vEvents, list: vList, wallet: vHome, inbox: vInbox, partner: vPartner,
     'c-today': cToday, 'c-flyers': cFlyers, 'c-flyer': cFlyer, 'c-stores': cStores, 'c-store': cEditStore, 'c-reports': cReports, 'c-coupons': cCoupons, 'c-events': cEvents, 'c-sources': cSources, 'c-subs': cSubs,
   }[cur] || vHome;
@@ -2853,7 +2939,7 @@ function vMore() {
   const lo = liveOffers(), it = (h, i, k, n) => `<a href="#${h}"><i aria-hidden="true">${i}</i><div>${esc(t(k))}${n != null ? `<span>${esc(t('n_offers', { n }))}</span>` : ''}</div></a>`;
   return `<div class="pagehead"><h1>${esc(t('more'))}</h1></div><nav class="mmenu">
     ${it('refurb', '♻️', 'refurb', liveOffers().filter(isRefurb).length)}${it('cards', '💳', 'card_offers', liveCardOffers().length)}${it('services', '💇', 'services', liveServiceOffers().length)}${it('near', '📍', 'near_title')}${it('bulk', '📦', 'bulk_deals', lo.filter(isBulk).length)}${it('expiry', '⏳', 'near_expiry', lo.filter(isExpiry).length)}
-    ${it('fuel', '⛽', 'fu_title')}${it('compare', '⚖️', 'cmp_title')}${it('stores', '🏬', 'stores')}${it('coupons', '🎟️', 'coupons')}${it('deals', '🏷️', 'deals', lo.length)}${it('flyers', '📰', 'flyers')}
+    ${it('medical', '🩺', 'md_title')}${it('emergency', '🆘', 'em_title')}${it('fuel', '⛽', 'fu_title')}${it('compare', '⚖️', 'cmp_title')}${it('stores', '🏬', 'stores')}${it('coupons', '🎟️', 'coupons')}${it('deals', '🏷️', 'deals', lo.length)}${it('flyers', '📰', 'flyers')}
     ${it('inbox', '🔔', 'inbox')}${it('credits', '📷', 'credits')}${it('terms', '📜', 'terms')}${window.__STATIC ? '' : it('partner', '🤝', 'p_footer')}</nav>`;
 }
 function vTerms() {
@@ -3380,6 +3466,7 @@ async function shopClick(a, b) {
   if (a === 'nearme') { askLocation(); return true; }
   if (a === 'cbank') { S.cardBank = b.dataset.v; S.cardKind = ''; render(true); return true; }
   if (a === 'sgrp') { S.sgrp = b.dataset.v; render(true); return true; }
+  if (typeof medAct === 'function' && medAct(a, b)) return true;
   if (a === 'emtype') { S.emType = b.dataset.v; render(true); return true; }
   if (a === 'emloc') { if (!navigator.geolocation) { S.emErr = t('near_err'); render(true); return true; } navigator.geolocation.getCurrentPosition((p) => { S.loc = { lat: Math.round(p.coords.latitude * 1e4) / 1e4, lng: Math.round(p.coords.longitude * 1e4) / 1e4 }; S.emErr = ''; nearestCache.clear(); render(true); }, () => { S.emErr = t('near_err'); render(true); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }); return true; }
   if (a === 'rkind') { S.refKind = b.dataset.v; render(true); return true; }
@@ -3915,6 +4002,70 @@ function fuelClick(a, b) {
   if (a === 'fuMore') { S.fuMore = true; render(true); return true; }
   return false;
 }
+
+</script>
+<script>
+// Medical care: hospitals, every kind of clinic, labs, pharmacies and medical shops in 11 cities (OpenStreetMap, weekly),
+// national chains and online health services, and this week's pharmacy and health deals.
+// Files: medical/med-<ISO>.json rows = [name, kind, lat, lng, phone, open24h, area, website, hours, speciality, emergency]
+const MED_KINDS = [['all', '🩺'], ['hospital', '🏥'], ['clinic', '👩‍⚕️'], ['lab', '🧪'], ['pharmacy', '💊'], ['supply', '🦽'], ['optician', '👓']];
+const MED_SPECS = [['dental', '🦷'], ['eye', '👁️'], ['kids', '🧒'], ['women', '🤰'], ['skin', '✨'], ['heart', '❤️'], ['kidney', '🩸'], ['cancer', '🎗️'], ['physio', '🦵'], ['mental', '🧠'], ['imaging', '🩻'], ['blood', '🅱️'], ['homeo', '🌿']];
+const MEDC = {}, MEDCH = { rows: null };
+const MED_PAGE = 30;
+function medLoad(iso) {
+  if (!MEDC[iso]) { MEDC[iso] = 'loading'; fetch(`medical/med-${iso}.json`).then((r) => r.ok ? r.json() : { rows: [] }).catch(() => ({ rows: [] })).then((j) => { MEDC[iso] = j.rows || []; if (S.route.name === 'medical') render(true); }); }
+  if (MEDCH.rows === null) { MEDCH.rows = 'loading'; fetch('medical/chains.json').then((r) => r.ok ? r.json() : { rows: [] }).catch(() => ({ rows: [] })).then((j) => { MEDCH.rows = j.rows || []; if (S.route.name === 'medical') render(true); }); }
+}
+function vMedical() {
+  const city = emCity(), iso = EM_CITY[city][0];
+  medLoad(iso);
+  const kind = S.medKind || 'all', spec = S.medSpec || '', q = (S.medQ || '').trim().toLowerCase(), open24 = !!S.med24;
+  const all = Array.isArray(MEDC[iso]) ? MEDC[iso] : [];
+  const here = S.loc || { lat: EM_CITY[city][1], lng: EM_CITY[city][2] };
+  const count = (k) => k === 'all' ? all.length : all.filter((r) => r[1] === k).length;
+  let rows = all.filter((r) => (kind === 'all' || r[1] === kind) && (!spec || r[9] === spec) && (!open24 || r[5]) && (!q || (r[0] + ' ' + r[6]).toLowerCase().includes(q)));
+  const list = rows.map((r) => ({ r, km: kmBetween(here, { lat: r[2], lng: r[3] }) })).sort((a, b) => a.km - b.km);
+  const shown = list.slice(0, S.medMore || MED_PAGE);
+  const specsHere = MED_SPECS.filter(([k]) => all.some((r) => r[9] === k && (kind === 'all' || r[1] === kind)));
+  const tel = (n) => String(n || '').split(/[;,/]/)[0].replace(/[^\d+]/g, '');
+  const kindLabel = (r) => [t('md_k_' + r[1]), r[9] ? t('md_s_' + r[9]) : ''].filter(Boolean).join(' · ');
+  const item = ({ r, km }) => `<li class="emrow"><div class="grow"><b>${esc(r[0])}</b>${r[5] ? ` <span class="badge ok">${esc(t('fu_24h'))}</span>` : ''}${r[10] ? ` <span class="badge">${esc(t('md_er'))}</span>` : ''}
+    <div class="note">${esc([kindLabel(r), r[6], kmTxt(km)].filter(Boolean).join(' · '))}</div>${r[8] && !r[5] ? `<div class="note">${esc(t('hours'))}: ${esc(r[8])}</div>` : ''}</div>
+    ${tel(r[4]).length >= 5 ? `<a class="btn small" href="tel:${esc(tel(r[4]))}">${esc(t('call'))}</a>` : ''}${safeUrl(r[7]) ? `<a class="btn small" href="${esc(safeUrl(r[7]))}" target="_blank" rel="noopener nofollow">${esc(t('md_site'))} ↗</a>` : ''}<a class="btn small pri" href="https://www.google.com/maps/dir/?api=1&destination=${r[2]},${r[3]}" target="_blank" rel="noopener">${esc(t('em_dir'))}</a></li>`;
+  const chains = Array.isArray(MEDCH.rows) ? MEDCH.rows.filter((c) => kind === 'all' || c.kind === kind || (kind === 'clinic' && c.kind === 'online')) : [];
+  const deals = filterOffers(liveOffers(), { em: S.pf.em }).filter((o) => catKey(o.cat) === 'health').sort((a, b) => promoPct(b) - promoPct(a));
+  const pharmacies = S.stores.filter((s) => !s.hidden && (s.cat === 'health' || ['pharmacy', 'optical'].includes(s.type)) && liveOffers().some((o) => o.storeId === s.id)).slice(0, 16);
+  return `<div class="pagehead"><h1>🩺 ${esc(t('md_title'))}</h1><p class="sub">${esc(t('md_sub', { c: city }))}</p></div>
+  <section class="medsos"><a class="emcall" href="tel:1122"><b>1122</b><span>${esc(t('em_n_rescue'))}</span></a><a class="emcall" href="tel:115"><b>115</b><span>${esc(t('em_n_edhi'))}</span></a><a class="btn" href="#emergency">🆘 ${esc(t('em_title'))}</a></section>
+  <section class="panel" style="margin-top:14px">
+    <div class="sech"><h2>${esc(S.loc ? t('md_near_you') : t('md_in', { c: city }))}</h2>${S.loc ? '' : `<button class="pri" data-act="emloc">📍 ${esc(t('em_locate'))}</button>`}</div>
+    ${S.emErr ? `<p class="note" style="color:var(--redt)">${esc(S.emErr)}</p>` : ''}
+    <div class="chips" role="group" aria-label="${esc(t('md_type'))}">${MED_KINDS.map(([k, ic]) => `<button class="chip${kind === k ? ' on' : ''}" data-act="medkind" data-v="${k}" aria-pressed="${kind === k}">${ic} ${esc(t('md_k_' + k))}${all.length ? ` <small>${count(k)}</small>` : ''}</button>`).join('')}</div>
+    ${specsHere.length && ['all', 'clinic', 'hospital', 'lab'].includes(kind) ? `<div class="chips medspec" role="group" aria-label="${esc(t('md_spec'))}"><button class="chip${!spec ? ' on' : ''}" data-act="medspec" data-v="" aria-pressed="${!spec}">${esc(t('md_any'))}</button>${specsHere.map(([k, ic]) => `<button class="chip${spec === k ? ' on' : ''}" data-act="medspec" data-v="${k}" aria-pressed="${spec === k}">${ic} ${esc(t('md_s_' + k))}</button>`).join('')}</div>` : ''}
+    <div class="medbar"><input id="medq" type="search" value="${esc(S.medQ || '')}" placeholder="${esc(t('md_search'))}" aria-label="${esc(t('md_search'))}"><label class="note"><input type="checkbox" data-act="med24" ${open24 ? 'checked' : ''}> ${esc(t('md_24'))}</label></div>
+    ${MEDC[iso] === 'loading' ? `<p class="note">…</p>` : shown.length ? `<p class="note">${esc(t('md_count', { n: list.length }))}</p><ul class="list emlist">${shown.map(item).join('')}</ul>${list.length > shown.length ? `<p><button data-act="medmore">${esc(t('md_more', { n: list.length - shown.length }))}</button></p>` : ''}` : `<p class="empty">${esc(all.length ? t('md_none') : t('md_soon'))}</p>`}
+    <p class="note" style="margin-top:10px">${esc(t('md_note'))} <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></p>
+  </section>
+  ${chains.length ? `<section class="sec"><div class="sech"><h2>${esc(t('md_chains'))}</h2></div><div class="medchains">${chains.map((c) => `<a class="panel medchain" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener"><b>${esc(c.name)} ↗</b><span class="note">${esc(t('md_k_' + c.kind))} · ${esc(c.cities)}</span><span class="note">${esc(c.note)}</span></a>`).join('')}</div></section>` : ''}
+  ${pharmacies.length ? `<section class="sec"><div class="sech"><h2>${esc(t('md_pharm'))}</h2><a href="#stores">${esc(t('see_all'))} ›</a></div><div class="hrow">${pharmacies.map((s) => `<a class="lcard" href="#store-${esc(s.id)}"><span class="mono" style="--k:${CATCOLOR.health}">${mark(s)}</span><b>${esc(s.name)}</b></a>`).join('')}</div></section>` : ''}
+  ${rowSection(t('md_deals'), deals, 'category-health')}`;
+}
+function medAct(a, b) {
+  if (a === 'medkind') { S.medKind = b.dataset.v; S.medSpec = ''; S.medMore = 0; render(true); return true; }
+  if (a === 'medspec') { S.medSpec = b.dataset.v; S.medMore = 0; render(true); return true; }
+  if (a === 'med24') { S.med24 = !S.med24; S.medMore = 0; render(true); return true; }
+  if (a === 'medmore') { S.medMore = (S.medMore || MED_PAGE) + MED_PAGE * 2; render(true); return true; }
+  return false;
+}
+let medTimer = 0;
+document.addEventListener('input', (e) => {
+  if (e.target.id !== 'medq') return;
+  clearTimeout(medTimer);
+  medTimer = setTimeout(() => {
+    S.medQ = e.target.value; S.medMore = 0; render(true);
+    const el = document.getElementById('medq'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+  }, 250);
+});
 
 </script>
 <script>
