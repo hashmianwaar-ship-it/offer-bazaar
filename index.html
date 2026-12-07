@@ -606,6 +606,8 @@ img, svg, .tile, .vwsc { -webkit-user-drag: none; user-select: none; -webkit-use
   <symbol id="i-house" viewBox="0 0 64 64"><path d="M22 18h20l4 8v30a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V26z" fill="currentColor"/><path d="M26 6h10l4 12H24z" fill="#ffd200"/><circle cx="32" cy="40" r="7" fill="#fff" opacity=".85"/><circle cx="46" cy="10" r="3" fill="#fff" opacity=".7"/><circle cx="52" cy="18" r="2" fill="#fff" opacity=".6"/></symbol>
   <symbol id="i-baby" viewBox="0 0 64 64"><rect x="26" y="4" width="12" height="8" rx="3" fill="#ffd200"/><path d="M24 12h16v6l4 6v30a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6V24l4-6z" fill="currentColor"/><path d="M24 32h16M24 40h16M24 48h16" stroke="#fff" stroke-opacity=".7" stroke-width="2.5"/></symbol>
   <symbol id="i-health" viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="40" rx="8" fill="currentColor"/><path d="M28 22h8v10h10v8H36v10h-8V40H18v-8h10z" fill="#fff"/><rect x="22" y="8" width="20" height="8" rx="3" fill="#ffd200"/></symbol>
+  <symbol id="i-comp" viewBox="0 0 64 64"><rect x="10" y="10" width="44" height="30" rx="3" fill="currentColor"/><rect x="14" y="14" width="36" height="22" rx="1" fill="#000" opacity=".35"/><path d="M4 46h56l-4 8H8z" fill="currentColor" opacity=".85"/><rect x="26" y="48" width="12" height="2" rx="1" fill="#ffd200"/></symbol>
+  <symbol id="i-solar" viewBox="0 0 64 64"><circle cx="46" cy="14" r="8" fill="#ffd200"/><path d="M8 30h40l8 26H16z" fill="currentColor"/><path d="M12 38h40M14 46h40M22 30l4 26M34 30l4 26" stroke="#000" stroke-opacity=".35" stroke-width="2"/></symbol>
   <symbol id="i-mobile" viewBox="0 0 64 64"><rect x="18" y="4" width="28" height="56" rx="6" fill="currentColor"/><rect x="22" y="10" width="20" height="40" rx="2" fill="#000" opacity=".35"/><circle cx="32" cy="55" r="2.5" fill="#ffd200"/><path d="M24 40l6-8 4 4 6-8v12z" fill="#ffd200" opacity=".9"/></symbol>
   <symbol id="i-appl" viewBox="0 0 64 64"><rect x="12" y="6" width="40" height="52" rx="5" fill="currentColor"/><circle cx="32" cy="36" r="13" fill="#000" opacity=".3"/><circle cx="32" cy="36" r="8" fill="#fff" opacity=".85"/><circle cx="20" cy="14" r="2.5" fill="#ffd200"/><circle cx="28" cy="14" r="2.5" fill="#ff5a4a"/></symbol>
   <symbol id="i-sports" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="currentColor"/><path d="M32 20l10 7-4 12H26l-4-12z" fill="#ffd200"/><path d="M32 8v12M54 26l-12 1M44 52l-6-13M20 52l6-13M10 26l12 1" stroke="#fff" stroke-opacity=".6" stroke-width="2.5"/></symbol>
@@ -927,7 +929,7 @@ const STR = {
   "hl_more": "service & card offers",
   "sg_groc": "Supermarkets & hypermarkets",
   "sg_coop": "Utility stores & co-ops",
-  "sg_elec": "Electronics",
+  "sg_elec": "Electronics & appliances",
   "sg_refurb": "Refurbished electronics",
   "sg_fash": "Fashion",
   "sg_home": "Home & furniture",
@@ -1290,7 +1292,10 @@ const STR = {
   "md_deals": "Pharmacy and health deals this week",
   "md_note": "For an emergency call 1122 first. Places, phone numbers and hours come from OpenStreetMap and can be incomplete; call ahead before you go. Offer Bazaar does not give medical advice.",
   "md_today": "today",
-  "md_gcredit": "Some places, ratings and hours from Google Maps."
+  "md_gcredit": "Some places, ratings and hours from Google Maps.",
+  "sg_solar": "Solar & energy",
+  "sg_mobile": "Mobiles & tablets",
+  "sg_comp": "Computers & gaming"
  },
  "ur": {
   "bk_title": "میرے قریب بہترین ٹوکری",
@@ -1707,7 +1712,7 @@ const STR = {
   "hl_more": "سروس اور کارڈ آفرز",
   "sg_groc": "سپر مارکیٹ اور ہائپر مارکیٹ",
   "sg_coop": "یوٹیلیٹی اسٹورز اور کوآپریٹو",
-  "sg_elec": "الیکٹرانکس",
+  "sg_elec": "الیکٹرانکس اور آلات",
   "sg_refurb": "ری فربشڈ الیکٹرانکس",
   "sg_fash": "فیشن",
   "sg_home": "گھر اور فرنیچر",
@@ -1938,7 +1943,10 @@ const STR = {
   "md_deals": "اس ہفتے فارمیسی اور صحت کی آفرز",
   "md_note": "ایمرجنسی میں پہلے 1122 پر کال کریں۔ جگہیں، فون نمبر اور اوقات اوپن اسٹریٹ میپ سے ہیں اور نامکمل ہو سکتے ہیں؛ جانے سے پہلے فون کر لیں۔ آفر بازار طبی مشورہ نہیں دیتا۔",
   "md_today": "آج",
-  "md_gcredit": "کچھ جگہیں، ریٹنگ اور اوقات گوگل میپس سے۔"
+  "md_gcredit": "کچھ جگہیں، ریٹنگ اور اوقات گوگل میپس سے۔",
+  "sg_solar": "سولر اور توانائی",
+  "sg_mobile": "موبائل و ٹیبلٹ",
+  "sg_comp": "کمپیوٹر اور گیمنگ"
  }
 };
 const CAT_NAMES = {
@@ -1960,7 +1968,9 @@ const CAT_NAMES = {
   "kids": "Toys & kids",
   "sports": "Sports & outdoors",
   "pets": "Pets",
-  "stat": "Stationery & books"
+  "stat": "Stationery & books",
+  "solar": "Solar & energy",
+  "comp": "Computers & gaming"
  },
  "ur": {
   "eye": "چشمے",
@@ -1980,7 +1990,9 @@ const CAT_NAMES = {
   "sports": "کھیل",
   "pets": "پالتو جانور",
   "stat": "اسٹیشنری و کتب",
-  "fuel": "پیٹرول پمپ"
+  "fuel": "پیٹرول پمپ",
+  "solar": "سولر اور توانائی",
+  "comp": "کمپیوٹر اور گیمنگ"
  }
 };
 
@@ -2087,7 +2099,7 @@ const APP_URL = 'https://claude.ai/artifact/DtT4USc2NXCkHWfT8porRN';
 // Cities covered (offers, flyers and branches carry a list of these in their "emirates" field, kept from the UAE app).
 const EM = ['Karachi', 'Lahore', 'Islamabad', 'Rawalpindi', 'Faisalabad', 'Multan', 'Peshawar', 'Quetta', 'Hyderabad', 'Sialkot', 'Gujranwala'];
 const CATS = [
-  ['groc', '#0f8a4a'], ['fresh', '#4b8f17'], ['bev', '#0b6fb8'], ['house', '#4f5fc9'], ['beau', '#0b8a8a'], ['baby', '#c2557e'], ['health', '#c62828'], ['elec', '#23317a'],
+  ['groc', '#0f8a4a'], ['fresh', '#4b8f17'], ['bev', '#0b6fb8'], ['house', '#4f5fc9'], ['beau', '#0b8a8a'], ['baby', '#c2557e'], ['health', '#c62828'], ['elec', '#23317a'], ['comp', '#1e40af'], ['solar', '#d97706'],
   ['mobile', '#37474f'], ['appl', '#546e7a'], ['home', '#e0661b'], ['fash', '#ad1457'], ['kids', '#2a8be0'], ['sports', '#e65100'], ['pets', '#7b5e52'], ['stat', '#6a3d9a'], ['eye', '#0e7490'], ['fuel', '#b45309'],
 ];
 const CATKEYS = CATS.map((c) => c[0]);
@@ -2109,7 +2121,10 @@ const STORE_GROUPS = [ // first match wins: special kinds of store, then what th
   ['food', '🍽️', (s) => s.type === 'food'],
   ['svc', '🛎️', (s) => ['salon', 'laundry', 'carwash', 'gym', 'tailor', 'repair', 'vet', 'fun', 'play', 'travel', 'hotel'].includes(s.type)],
   ['groc', '🛒', (s) => ['groc', 'fresh', 'bev'].includes(s.cat) || (['hyper', 'super'].includes(s.type) && !['fash', 'elec', 'appl', 'home', 'beau', 'kids', 'baby', 'sports', 'stat', 'pets', 'house'].includes(s.cat))],
-  ['elec', '📱', (s) => ['elec', 'mobile', 'appl'].includes(s.cat) || s.type === 'elec'],
+  ['solar', '☀️', (s) => s.cat === 'solar'],
+  ['mobile', '📱', (s) => s.cat === 'mobile'],
+  ['comp', '💻', (s) => s.cat === 'comp'],
+  ['elec', '📺', (s) => ['elec', 'appl'].includes(s.cat) || s.type === 'elec'],
   ['fash', '👗', (s) => s.cat === 'fash' || s.type === 'fashion' || s.type === 'jewel'],
   ['beau', '💄', (s) => s.cat === 'beau'],
   ['health', '💊', (s) => s.cat === 'health' || ['pharmacy', 'optical', 'clinic', 'aesthetic'].includes(s.type)],
@@ -2719,7 +2734,7 @@ function closeViewer() { VW.el.hidden = true; document.body.style.overflow = '';
     ['chilli', /chill?i/i], ['tofu', /tofu/i],
     ['rice', /\brice\b/i], ['honey', /honey/i], ['coffee', /coffee/i], ['tea', /\btea\b|teabag/i],
   ];
-  const BY_CAT = { jewel: 'watch', hotel: 'bed', travel: 'bed', fun: 'pool', play: 'pool', optical: 'sunglasses', eye: 'sunglasses', aesthetic: 'serum', vet: 'vet', salon: 'salon', laundry: 'laundry', carwash: 'carwash', food: 'food', gym: 'gym', clinic: 'clinic', tailor: 'tailor', repair: 'repair', health: 'pills', elec: 'tv', mobile: 'phone', appl: 'microwave', home: 'sofa', fresh: 'basket', bev: 'tea', house: 'cleaner', beau: 'dryer', stat: 'pen', kids: 'pool', sports: 'pool', fash: 'sunglasses', groc: 'basket' };
+  const BY_CAT = { jewel: 'watch', hotel: 'bed', travel: 'bed', fun: 'pool', play: 'pool', optical: 'sunglasses', eye: 'sunglasses', aesthetic: 'serum', vet: 'vet', salon: 'salon', laundry: 'laundry', carwash: 'carwash', food: 'food', gym: 'gym', clinic: 'clinic', tailor: 'tailor', repair: 'repair', health: 'pills', elec: 'tv', comp: 'tv', solar: 'tv', mobile: 'phone', appl: 'microwave', home: 'sofa', fresh: 'basket', bev: 'tea', house: 'cleaner', beau: 'dryer', stat: 'pen', kids: 'pool', sports: 'pool', fash: 'sunglasses', groc: 'basket' };
   function artKind(o) { if (o.svc && BY_CAT[o.svc]) return BY_CAT[o.svc]; const t0 = String(o.title || ''); for (const [k, re] of RULES) if (re.test(t0)) return k; return BY_CAT[o.cat] || 'basket'; }
   const cache = new Map();
   function art(o) {

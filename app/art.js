@@ -275,7 +275,7 @@
     ['chilli', /chill?i/i], ['tofu', /tofu/i],
     ['rice', /\brice\b/i], ['honey', /honey/i], ['coffee', /coffee/i], ['tea', /\btea\b|teabag/i],
   ];
-  const BY_CAT = { jewel: 'watch', hotel: 'bed', travel: 'bed', fun: 'pool', play: 'pool', optical: 'sunglasses', eye: 'sunglasses', aesthetic: 'serum', vet: 'vet', salon: 'salon', laundry: 'laundry', carwash: 'carwash', food: 'food', gym: 'gym', clinic: 'clinic', tailor: 'tailor', repair: 'repair', health: 'pills', elec: 'tv', mobile: 'phone', appl: 'microwave', home: 'sofa', fresh: 'basket', bev: 'tea', house: 'cleaner', beau: 'dryer', stat: 'pen', kids: 'pool', sports: 'pool', fash: 'sunglasses', groc: 'basket' };
+  const BY_CAT = { jewel: 'watch', hotel: 'bed', travel: 'bed', fun: 'pool', play: 'pool', optical: 'sunglasses', eye: 'sunglasses', aesthetic: 'serum', vet: 'vet', salon: 'salon', laundry: 'laundry', carwash: 'carwash', food: 'food', gym: 'gym', clinic: 'clinic', tailor: 'tailor', repair: 'repair', health: 'pills', elec: 'tv', comp: 'tv', solar: 'tv', mobile: 'phone', appl: 'microwave', home: 'sofa', fresh: 'basket', bev: 'tea', house: 'cleaner', beau: 'dryer', stat: 'pen', kids: 'pool', sports: 'pool', fash: 'sunglasses', groc: 'basket' };
   function artKind(o) { if (o.svc && BY_CAT[o.svc]) return BY_CAT[o.svc]; const t0 = String(o.title || ''); for (const [k, re] of RULES) if (re.test(t0)) return k; return BY_CAT[o.cat] || 'basket'; }
   const cache = new Map();
   function art(o) {

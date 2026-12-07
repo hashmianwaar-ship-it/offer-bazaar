@@ -1,6 +1,6 @@
 // robots.txt rules, page parsers and categories for the Pakistan collectors (Carrefour Pakistan, Shopify stores such as Al-Fatah,
 // HabibMetro card offers). The UAE parsers it came with are kept for reference but no Pakistan source uses them.
-const CATKEYS = ['groc','fresh','bev','house','beau','baby','health','elec','mobile','appl','home','fash','kids','sports','pets','stat'];
+const CATKEYS = ['groc','fresh','bev','house','beau','baby','health','elec','comp','solar','mobile','appl','home','fash','kids','sports','pets','stat'];
 // ---------- robots.txt ----------
 function robotsRules(txt) {
   const rules = []; let agents = [], inRules = false;
@@ -341,8 +341,10 @@ function catFor(title, def, storeCat) {
   if (['fash', 'kids', 'sports', 'pets', 'stat', 'baby'].includes(def)) return def; // single-category shops and collections (a 'tea pink kurta' is fashion, not tea)
   const t0 = String(title).toLowerCase();
   const R = [
-    ['elec', /\b(tv|television|oled|qled|soundbar|speaker|earbud|earphone|headphone|laptop|notebook|monitor|camera|smartwatch|watch gt|game console|gaming console|playstation|xbox|printer|router|power ?bank|solar|inverter|ups|lithium|battery|batteries|charger|cable|usb|mouse|keyboard|ssd|hard drive|graphics card|cctv|led tv|projector|airpods|handsfree)\b/],
-    ['mobile', /\b(smartphone|iphone|galaxy [asz]\d|tablet|ipad|pad x|mobile phone)\b/],
+    ['solar', /\b(solar|inverters?|ups|lithium|lifepo4|tubular|deep cycle|batter(y|ies)|charge controller|mppt|pv module|net metering|on-?grid|off-?grid|hybrid inverter)\b/],
+    ['comp', /\b(laptops?|macbook|chromebook|monitor|ssd|nvme|hard drive|hdd|graphics card|gpu|rtx|motherboard|processor|ryzen|core i[3579]|ram|ddr[45]|keyboard|mouse|gaming|game console|gaming console|playstation|ps5|xbox|nintendo|printer|toner|router|wifi|desktop pc|all-in-one pc)\b/],
+    ['elec', /\b(tv|television|oled|qled|soundbar|speaker|earbud|earphone|headphone|camera|smartwatch|watch gt|power ?bank|charger|cable|usb|cctv|led tv|projector|airpods|handsfree|bluetooth)\b/],
+    ['mobile', /\b(smartphones?|iphone|galaxy [asz]\d+|galaxy (s|z|note|tab)|tablet|ipad|pad x|mobile phones?|infinix|tecno|redmi|xiaomi \d|poco|oppo|vivo|realme|honor|nokia|pixel \d|oneplus|itel|sparx|qmobile|mobile (cover|case|back cover)|screen protector)\b/],
     ['appl', /\b(washer|washing machine|fridge|refrigerator|vacuum|air fryer|microwave|kettle|blender|iron\b|oven|dishwasher|air condition|heater|purifier|coffee machine|mixer)\b/],
     ['groc', /\b(atta|chakki|ghee|banaspati|daal|dal|masoor|moong|chana|basmati|sella|rice|sugar|salt|spices?|masala|ketchup|noodles|pasta|vermicelli|sewaiyan|cooking oil|canola|sunflower oil|almonds?|badam|walnuts?|akhrot|cashews?|kaju|pistachios?|pista|dates|khajoor|khajur|peanuts?|raisins?|kishmish|dry ?fruits?|nuts|oats|seeds|honey|shehad|flour|chill?i|mirch|haldi|turmeric|cumin|zeera|pickle|achar|murabba|rewari|gajak|chikki|halwa|mithai|sweets|biscuits?|cookies|chocolates?|snacks?|chips|nimko|cereal|cornflakes|jam|vinegar|olive oil|desi ghee)\b/],
     ['house', /\b(clean|detergent|toilet|tissue|softener|bleach|wipes|laundry|dishwash|harpic|dettol|persil|ariel|fairy|garbage bag)\b/],
@@ -360,7 +362,7 @@ function catFor(title, def, storeCat) {
     return storeCat && CATKEYS.includes(storeCat) ? storeCat : storeCat === undefined ? 'home' : ''; // unrecognised: the shop's own category
   }
   if (def === 'health' || def === 'beau') { for (const [k, re] of R) if ((k === 'beau' || k === 'baby') && re.test(t0)) return k; return def; }
-  if (def === 'elec' || def === 'home') { for (const [k, re] of R) if ((k === 'elec' || k === 'mobile' || k === 'appl' || k === 'home' || k === 'fash') && re.test(t0)) return k; return def; }
+  if (['elec', 'home', 'comp', 'solar', 'mobile', 'appl'].includes(def)) { for (const [k, re] of R) if (['elec', 'comp', 'solar', 'mobile', 'appl', 'home', 'fash'].includes(k) && re.test(t0)) return k; return def; }
   for (const [k, re] of R) if (re.test(t0)) return k;
   return CATKEYS.includes(def) ? def : def === '?' ? '' : 'groc';
 }
@@ -373,7 +375,7 @@ function shopCategory(titles) {
   const best = Object.entries(n).sort((a, b) => b[1] - a[1])[0];
   return best && m >= 5 && best[1] / m >= 0.35 ? best[0] : '';
 }
-const TYPE_OF_CAT = { fash: 'fashion', elec: 'elec', appl: 'elec', home: 'home', beau: 'pharmacy', groc: 'super', kids: 'other', baby: 'other', sports: 'other', stat: 'other', pets: 'other', eye: 'optical' };
+const TYPE_OF_CAT = { fash: 'fashion', elec: 'elec', appl: 'elec', comp: 'elec', solar: 'elec', mobile: 'elec', home: 'home', beau: 'pharmacy', groc: 'super', kids: 'other', baby: 'other', sports: 'other', stat: 'other', pets: 'other', eye: 'optical' };
 const unitOf = (t0) => { const m = /(?<![\w.])(\d+\s*x\s*[\d.]+\s*(?:ml|gm|gr|g|kg|ltrs?|lt|l|litres?|litre)|[\d.]+\s*(?:ml|gm|gr|g|kg|ltrs?|lts?|litres?|litre))(?![A-Za-z])/i.exec(t0); return m && !/^[\d.]+\s*G$/.test(m[1]) ? m[1] : ''; };
 const brandOf = (t0) => { const w = String(t0).split(/\s+/); return (['Al', 'Pure', 'Maxwell', 'Altec', 'Brooke', 'Milk', 'Olive', 'Peek', 'Young\'s', 'Sooper', 'Prince', 'Mitchell\'s', 'Rafhan', 'Head', 'Head&'].includes(w[0]) && w[1] ? w[0] + ' ' + w[1] : w[0] || '').slice(0, 40); };
 function hashId(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return 'a' + (h >>> 0).toString(36); }

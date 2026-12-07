@@ -41,7 +41,7 @@ const PROTECT = new Set(['super', 'hyper', 'wholesale', 'fuel']);
 // Which moves are trusted: shops filed under a broad category can move anywhere except fresh/drinks; specialist shops
 // (pets, sports, stationery, eyewear, fashion) keep their category except these known slips.
 const GENERIC = new Set(['groc', 'home', 'house', 'appl', 'elec', 'mobile']);
-const OK_MOVE = new Set(['beau>health', 'baby>kids', 'kids>baby', 'fash>kids', 'elec>health', 'appl>elec', 'elec>appl']);
+const OK_MOVE = new Set(['beau>health', 'baby>kids', 'kids>baby', 'fash>kids', 'elec>health', 'appl>elec', 'elec>appl', 'elec>solar', 'elec>comp', 'elec>mobile', 'appl>solar']);
 const canMove = (from, to) => OK_MOVE.has(from + '>' + to) || (GENERIC.has(from) && !['fresh', 'bev'].includes(to) && !(from === 'groc' && ['house', 'home'].includes(to)));
 const srcCat = (o) => (SRC[o.flyerId] || {}).cat || 'mixed';
 const ids = new Map(); for (const [id, o] of Object.entries(O)) (ids.get(o.storeId) || ids.set(o.storeId, []).get(o.storeId)).push(id);

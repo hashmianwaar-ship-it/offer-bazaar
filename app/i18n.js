@@ -285,7 +285,7 @@ const STR = {
   "hl_more": "service & card offers",
   "sg_groc": "Supermarkets & hypermarkets",
   "sg_coop": "Utility stores & co-ops",
-  "sg_elec": "Electronics",
+  "sg_elec": "Electronics & appliances",
   "sg_refurb": "Refurbished electronics",
   "sg_fash": "Fashion",
   "sg_home": "Home & furniture",
@@ -648,7 +648,10 @@ const STR = {
   "md_deals": "Pharmacy and health deals this week",
   "md_note": "For an emergency call 1122 first. Places, phone numbers and hours come from OpenStreetMap and can be incomplete; call ahead before you go. Offer Bazaar does not give medical advice.",
   "md_today": "today",
-  "md_gcredit": "Some places, ratings and hours from Google Maps."
+  "md_gcredit": "Some places, ratings and hours from Google Maps.",
+  "sg_solar": "Solar & energy",
+  "sg_mobile": "Mobiles & tablets",
+  "sg_comp": "Computers & gaming"
  },
  "ur": {
   "bk_title": "میرے قریب بہترین ٹوکری",
@@ -1065,7 +1068,7 @@ const STR = {
   "hl_more": "سروس اور کارڈ آفرز",
   "sg_groc": "سپر مارکیٹ اور ہائپر مارکیٹ",
   "sg_coop": "یوٹیلیٹی اسٹورز اور کوآپریٹو",
-  "sg_elec": "الیکٹرانکس",
+  "sg_elec": "الیکٹرانکس اور آلات",
   "sg_refurb": "ری فربشڈ الیکٹرانکس",
   "sg_fash": "فیشن",
   "sg_home": "گھر اور فرنیچر",
@@ -1296,7 +1299,10 @@ const STR = {
   "md_deals": "اس ہفتے فارمیسی اور صحت کی آفرز",
   "md_note": "ایمرجنسی میں پہلے 1122 پر کال کریں۔ جگہیں، فون نمبر اور اوقات اوپن اسٹریٹ میپ سے ہیں اور نامکمل ہو سکتے ہیں؛ جانے سے پہلے فون کر لیں۔ آفر بازار طبی مشورہ نہیں دیتا۔",
   "md_today": "آج",
-  "md_gcredit": "کچھ جگہیں، ریٹنگ اور اوقات گوگل میپس سے۔"
+  "md_gcredit": "کچھ جگہیں، ریٹنگ اور اوقات گوگل میپس سے۔",
+  "sg_solar": "سولر اور توانائی",
+  "sg_mobile": "موبائل و ٹیبلٹ",
+  "sg_comp": "کمپیوٹر اور گیمنگ"
  }
 };
 const CAT_NAMES = {
@@ -1318,7 +1324,9 @@ const CAT_NAMES = {
   "kids": "Toys & kids",
   "sports": "Sports & outdoors",
   "pets": "Pets",
-  "stat": "Stationery & books"
+  "stat": "Stationery & books",
+  "solar": "Solar & energy",
+  "comp": "Computers & gaming"
  },
  "ur": {
   "eye": "چشمے",
@@ -1338,6 +1346,8 @@ const CAT_NAMES = {
   "sports": "کھیل",
   "pets": "پالتو جانور",
   "stat": "اسٹیشنری و کتب",
-  "fuel": "پیٹرول پمپ"
+  "fuel": "پیٹرول پمپ",
+  "solar": "سولر اور توانائی",
+  "comp": "کمپیوٹر اور گیمنگ"
  }
 };

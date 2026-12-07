@@ -15,7 +15,7 @@ for k in list(en):
 for k in list(ur):
     if isinstance(ur[k], str): ur[k] = ur[k].replace('Offer Souq', 'آفر بازار')
 missing = [k for k in en if k not in ur]
-cn = {'en': d['CAT_NAMES']['en'], 'ur': dict(d['CAT_NAMES']['ur'], fuel='پیٹرول پمپ')}
+cn = {'en': dict(d['CAT_NAMES']['en'], solar='Solar & energy', comp='Computers & gaming'), 'ur': dict(d['CAT_NAMES']['ur'], fuel='پیٹرول پمپ', solar='سولر اور توانائی', comp='کمپیوٹر اور گیمنگ')}
 out = ('// Shopper-facing text in English and Urdu. Product names stay as printed by the store.\n'
        "const LANGS = [['en', 'English'], ['ur', 'اردو']];\nconst RTL = ['ur'];\n"
        'const STR = ' + json.dumps({'en': en, 'ur': ur}, ensure_ascii=False, indent=1) + ';\n'

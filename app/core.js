@@ -3,7 +3,7 @@ const APP_URL = 'https://claude.ai/artifact/DtT4USc2NXCkHWfT8porRN';
 // Cities covered (offers, flyers and branches carry a list of these in their "emirates" field, kept from the UAE app).
 const EM = ['Karachi', 'Lahore', 'Islamabad', 'Rawalpindi', 'Faisalabad', 'Multan', 'Peshawar', 'Quetta', 'Hyderabad', 'Sialkot', 'Gujranwala'];
 const CATS = [
-  ['groc', '#0f8a4a'], ['fresh', '#4b8f17'], ['bev', '#0b6fb8'], ['house', '#4f5fc9'], ['beau', '#0b8a8a'], ['baby', '#c2557e'], ['health', '#c62828'], ['elec', '#23317a'],
+  ['groc', '#0f8a4a'], ['fresh', '#4b8f17'], ['bev', '#0b6fb8'], ['house', '#4f5fc9'], ['beau', '#0b8a8a'], ['baby', '#c2557e'], ['health', '#c62828'], ['elec', '#23317a'], ['comp', '#1e40af'], ['solar', '#d97706'],
   ['mobile', '#37474f'], ['appl', '#546e7a'], ['home', '#e0661b'], ['fash', '#ad1457'], ['kids', '#2a8be0'], ['sports', '#e65100'], ['pets', '#7b5e52'], ['stat', '#6a3d9a'], ['eye', '#0e7490'], ['fuel', '#b45309'],
 ];
 const CATKEYS = CATS.map((c) => c[0]);
@@ -25,7 +25,10 @@ const STORE_GROUPS = [ // first match wins: special kinds of store, then what th
   ['food', '🍽️', (s) => s.type === 'food'],
   ['svc', '🛎️', (s) => ['salon', 'laundry', 'carwash', 'gym', 'tailor', 'repair', 'vet', 'fun', 'play', 'travel', 'hotel'].includes(s.type)],
   ['groc', '🛒', (s) => ['groc', 'fresh', 'bev'].includes(s.cat) || (['hyper', 'super'].includes(s.type) && !['fash', 'elec', 'appl', 'home', 'beau', 'kids', 'baby', 'sports', 'stat', 'pets', 'house'].includes(s.cat))],
-  ['elec', '📱', (s) => ['elec', 'mobile', 'appl'].includes(s.cat) || s.type === 'elec'],
+  ['solar', '☀️', (s) => s.cat === 'solar'],
+  ['mobile', '📱', (s) => s.cat === 'mobile'],
+  ['comp', '💻', (s) => s.cat === 'comp'],
+  ['elec', '📺', (s) => ['elec', 'appl'].includes(s.cat) || s.type === 'elec'],
   ['fash', '👗', (s) => s.cat === 'fash' || s.type === 'fashion' || s.type === 'jewel'],
   ['beau', '💄', (s) => s.cat === 'beau'],
   ['health', '💊', (s) => s.cat === 'health' || ['pharmacy', 'optical', 'clinic', 'aesthetic'].includes(s.type)],
