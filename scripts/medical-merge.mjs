@@ -1,6 +1,6 @@
 // Joins the two medical sources into what the app reads: medical/med-<ISO>.json
 //   medical/osm-<ISO>.json  OpenStreetMap places (free, weekly, scripts/medical-pk.mjs)
-//   medical/g-<ISO>.json    Google Maps places (paid, on request or monthly, scripts/medical-gmaps.mjs)
+//   medical/g-<ISO>.json    reserved for places businesses confirm themselves (not Google Maps data: its terms forbid copying it)
 // A map place that is also on Google (same name, within 150 m) is shown once, with Google's richer phone/hours.
 import fs from 'node:fs';
 const ROOT = new URL('../', import.meta.url);

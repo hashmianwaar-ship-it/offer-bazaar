@@ -93,4 +93,6 @@ EN = {
  'sg_elec': 'Electronics & appliances',
  'all_stores': 'All stores',
  'show_more': 'Show more ({n} left)',
+ 'md_gmaps': 'Search "{q}" on Google Maps',
+ 'md_gmaps_note': 'Not finding what you need? Google Maps has more places:',
 }

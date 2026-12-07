@@ -653,7 +653,9 @@ const STR = {
   "sg_mobile": "Mobiles & tablets",
   "sg_comp": "Computers & gaming",
   "all_stores": "All stores",
-  "show_more": "Show more ({n} left)"
+  "show_more": "Show more ({n} left)",
+  "md_gmaps": "Search \"{q}\" on Google Maps",
+  "md_gmaps_note": "Not finding what you need? Google Maps has more places:"
  },
  "ur": {
   "bk_title": "میرے قریب بہترین ٹوکری",
@@ -1306,7 +1308,9 @@ const STR = {
   "sg_mobile": "موبائل و ٹیبلٹ",
   "sg_comp": "کمپیوٹر اور گیمنگ",
   "all_stores": "تمام اسٹورز",
-  "show_more": "مزید دکھائیں ({n} باقی)"
+  "show_more": "مزید دکھائیں ({n} باقی)",
+  "md_gmaps": "گوگل میپس پر \"{q}\" تلاش کریں",
+  "md_gmaps_note": "جو چاہیے نہیں ملا؟ گوگل میپس پر مزید جگہیں ہیں:"
  }
 };
 const CAT_NAMES = {
