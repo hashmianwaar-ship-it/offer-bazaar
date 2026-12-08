@@ -65,6 +65,7 @@ html[lang=ur] .big .k{letter-spacing:0}
 .row .tx span{font-size:var(--fs-md);font-weight:500}
 .row .tx small{font-size:var(--fs-sm);color:var(--mut)}
 .row .bd{font-size:var(--fs-sm);font-weight:500;color:var(--pri);white-space:nowrap}
+.wm{font-size:var(--fs-lg);font-weight:600;letter-spacing:-.01em;color:#3d4757;text-align:center;line-height:1.2;padding:0 10px;overflow-wrap:anywhere}
 .logo{width:40px;height:40px;flex-shrink:0;border-radius:12px;background:#f1f3f8;display:grid;place-items:center;overflow:hidden;font-size:var(--fs-sm);font-weight:500;color:var(--mut)}
 .logo img{max-width:80%;max-height:80%;object-fit:contain}
 .logo.dark{background:#2b3444}
@@ -325,6 +326,7 @@ const getHome = () => get(`v2/data/home-${iso()}.json`);
 const getStores = () => get('v2/data/stores.json');
 let STORES = {};
 const sName = (id) => (STORES[id] || [id])[0];
+const wordmark = (n) => { const w = String(n || '').replace(/\(.*?\)|[|@].*$/g, '').trim().split(/\s+/).filter(Boolean); let o = ''; for (const x of w) { if ((o + ' ' + x).trim().length > 14) break; o = (o + ' ' + x).trim(); } return o || w.join(' ').slice(0, 14); };
 function logo(id, cls = 'logo') {
  const s = STORES[id]; const n = s ? s[0] : id;
  if (s && s[2]) return `<span class="${cls}${s[3] ? ' dark' : ''}"><img src="logos/${esc(s[2])}" alt="" loading="lazy"></span>`;
@@ -336,7 +338,7 @@ function nearest(id) { const pts = NEAR.get(id), h = here(); if (!pts || !h) ret
 // ---------- pieces ----------
 function dealCard(d) {
  const s = STORES[d[1]] || [d[1], 'mixed'], tint = (CATS[s[1]] || CATS.mixed)[2], p = pct(d), n = nearest(d[1]), on = inList(d[0]);
- const pic = s[2] ? `<img src="logos/${esc(s[2])}" alt="" loading="lazy">` : `<span class="ini">${esc(s[0].slice(0, 2).toUpperCase())}</span>`;
+ const pic = s[2] ? `<img src="logos/${esc(s[2])}" alt="" loading="lazy">` : `<span class="wm">${esc(wordmark(s[0]))}</span>`;
  DEALS.set(d[0], d);
  return `<div class="deal"><a href="${esc(safe(d[6]) || '#/store/' + d[1])}"${safe(d[6]) ? ' target="_blank" rel="noopener nofollow"' : ''}>
 <span class="pic" style="background:${s[3] ? '#2b3444' : tint}">${pic}${p ? `<span class="off">−${p}%</span>` : ''}</span>
@@ -370,7 +372,7 @@ async function vHome() {
  near = hp ? near.sort((a, b) => a[1] - b[1]) : near.sort((a, b) => b[2] - a[2]);
  const within = hp ? near.filter((x) => x[1] <= 2).length : near.length;
  const cats = Object.entries(h.counts).sort((a, b) => b[1] - a[1]);
- const bigLogo = top && STORES[top[1]] && STORES[top[1]][2] ? `<img src="logos/${esc(STORES[top[1]][2])}" alt="" loading="lazy">` : top ? `<span style="font-size:var(--fs-xl);font-weight:500;color:#5b6a63">${esc(sName(top[1]).slice(0, 2).toUpperCase())}</span>` : '';
+ const bigLogo = top && STORES[top[1]] && STORES[top[1]][2] ? `<img src="logos/${esc(STORES[top[1]][2])}" alt="" loading="lazy">` : top ? `<span class="wm">${esc(wordmark(sName(top[1])))}</span>` : '';
  return `<h1>${esc(t('h1a'))} <b>${esc(t('h1b'))}</b></h1>
 <div class="bento">
 ${top ? `<a class="tile big" href="${esc(safe(top[6]) || '#/store/' + top[1])}" target="_blank" rel="noopener nofollow"><span style="display:flex;flex-direction:column;gap:6px;flex:1"><span class="k">${esc(t('top_deal'))}</span><span class="t">${esc(top[2])}</span><small>${esc(sName(top[1]))}${pct(top) ? ' · −' + pct(top) + '%' : ''}</small><span style="font-size:var(--fs-lg)"><b style="font-weight:600">${rs(top[3])}</b> ${top[4] ? `<s class="note">${Number(top[4]).toLocaleString('en-PK')}</s>` : ''}</span></span><span class="ph">${bigLogo}</span></a>` : ''}
