@@ -115,7 +115,7 @@ html[lang=ur] .big .k{letter-spacing:0}
 .bnav a{display:flex;flex-direction:column;align-items:center;gap:3px;color:#a8b1c0;font-size:10.5px}
 .bnav a[aria-current=page]{color:#fff}
 .bnav svg{width:19px;height:19px}
-main.wrap{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+main.wrap{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 .loc{max-width:460px;margin:0 auto;padding:4px 0 10px;display:flex;flex-direction:column;gap:10px}
 .loc h1{font-size:24px;margin:0}
 html[lang=ur] .loc{line-height:1.55}
@@ -167,6 +167,18 @@ body{overflow-x:clip}
 .top.slim .wrap{min-height:52px;flex-wrap:nowrap;padding-bottom:0}
 .top.slim ~ main.wrap{padding-bottom:12px}
 
+
+/* bottom menu: folded into a small button; tapping it slides the bar up */
+.bnav{transition:transform .25s ease,opacity .2s ease}
+.bnav:not(.open){transform:translate(-50%,calc(100% + 40px));opacity:0;visibility:hidden}
+.btab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:31;height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--dark);color:#fff;display:flex;align-items:center;gap:7px;font-size:12.5px;box-shadow:0 6px 20px rgba(27,34,48,.2);cursor:pointer;transition:bottom .25s ease}
+.btab svg{width:16px;height:16px;transition:transform .25s ease}
+.btab[aria-expanded=true]{bottom:calc(84px + env(safe-area-inset-bottom));height:30px;padding:0 12px}
+.btab[aria-expanded=true] svg{transform:rotate(180deg)}
+.btab[aria-expanded=true] .bl{display:none}
+.btab .badge{position:static}
+@media (min-width:1000px){.btab{display:none}}
+@media (prefers-reduced-motion:reduce){.bnav,.btab,.btab svg{transition:none}}
 /* category side panel: an arrow tab on the edge opens it (left in English, right in Urdu) */
 .ctab{position:fixed;inset-inline-start:0;top:50%;transform:translateY(-50%);z-index:35;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 6px;border:0;border-start-end-radius:14px;border-end-end-radius:14px;background:var(--dark);color:#fff;box-shadow:0 6px 20px rgba(27,34,48,.18);cursor:pointer;transition:inset-inline-start .25s ease}
 .ctab .lab{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11.5px;letter-spacing:.04em}
@@ -200,6 +212,7 @@ html[dir=rtl] .cside{transform:translateX(102%)}
 <button class="ctab" id="ctab" data-act="cats" aria-expanded="false" aria-controls="cside" hidden><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="lab"></span></button>
 <div class="cshade" id="cshade" data-act="cats"></div>
 <aside class="cside" id="cside" aria-labelledby="cside-h"><h2 id="cside-h"></h2><nav></nav></aside>
+<button class="btab" id="btab" data-act="bmenu" aria-expanded="false" aria-controls="bnav" hidden></button>
 <nav class="bnav" id="bnav" aria-label="Main"></nav>
 <script>
 'use strict';
@@ -211,7 +224,7 @@ const CATS = { groc: ['Grocery', 'گروسری', '#e3f1ea'], fresh: ['Fresh food
 const T = {
  en: { area: 'Your area', near_you: 'Near you', search: 'Search stores, products, brands', home: 'Home', deals: 'Deals', map: 'Nearby', more: 'More', sos: 'SOS', h1a: 'Everything nearby,', h1b: 'at a glance',
   top_deal: 'TOP DEAL NEAR YOU', petrol: 'Petrol today', diesel: 'Diesel', cards: 'Bank card offers', cards_v: '{n} offers', cards_none: 'See all', medical: 'Medical care', med_v: '{n} places', stores_near: 'Stores near you', within: '{n} within 2 km', in_city: '{n} in {c}',
-  closest: 'Closest to you', open_map: 'All stores', browse: 'Categories', all_cats: 'All categories', cats_open: 'Open categories', cats_close: 'Close categories', deals_near: 'Deals near you', see_all: 'See all', offers: '{n} offers', km: '{n} km', online: 'Online',
+  closest: 'Closest to you', open_map: 'All stores', browse: 'Categories', all_cats: 'All categories', cats_open: 'Open categories', cats_close: 'Close categories', menu: 'Menu', menu_close: 'Close menu', deals_near: 'Deals near you', see_all: 'See all', offers: '{n} offers', km: '{n} km', online: 'Online',
   loc_h1a: 'Where should we', loc_h1b: 'look for deals?', loc_p: 'We’ll show offers, stores and services closest to you first. You can change it any time.', use_gps: 'Use my current location', use_gps_s: 'Most accurate: nearest stores and deals', or_city: 'OR CHOOSE A CITY', your_area: 'Your area (optional)', area_ph: 'e.g. Gulshan-e-Iqbal, DHA, Clifton', show_in: 'Show deals in {c}', skip: 'Skip for now', locating: 'Finding you…', gps_fail: 'Couldn’t get your location. Please choose a city.',
   sort: 'Sort', s_disc: 'Biggest discount', s_low: 'Lowest price', s_high: 'Highest price', s_near: 'Nearest store', filter_ph: 'Filter these deals', n_deals: '{n} deals in {c}', load_more: 'Show more', loading: 'Loading…', none: 'Nothing found.',
   visit: 'Visit website', directions: 'Directions to nearest branch', call: 'Call', branches: 'Branches', store_deals: 'Deals', no_deals: 'No live deals right now.', ends: 'ends {d}', results: 'Results for “{q}”', stores: 'Stores', searching: 'Searching all deals…',
@@ -224,7 +237,7 @@ const T = {
   k_hospital: 'Hospitals', k_clinic: 'Clinics', k_lab: 'Labs', k_pharmacy: 'Pharmacies', k_supply: 'Medical equipment', k_optician: 'Opticians', k_all: 'All', preview: 'Preview of the new Offer Bazaar' },
  ur: { area: 'آپ کا علاقہ', near_you: 'آپ کے قریب', search: 'اسٹور، پراڈکٹ یا برانڈ تلاش کریں', home: 'ہوم', deals: 'آفرز', map: 'قریب', more: 'مزید', sos: 'SOS', h1a: 'سب کچھ آپ کے قریب،', h1b: 'ایک نظر میں',
   top_deal: 'قریب ترین بہترین آفر', petrol: 'آج پیٹرول', diesel: 'ڈیزل', cards: 'بینک کارڈ آفرز', cards_v: '{n} آفرز', cards_none: 'سب دیکھیں', medical: 'طبی سہولیات', med_v: '{n} جگہیں', stores_near: 'قریبی اسٹورز', within: '2 کلومیٹر میں {n}', in_city: '{c} میں {n}',
-  closest: 'سب سے قریب', open_map: 'تمام اسٹورز', browse: 'زمرے', all_cats: 'تمام زمرے', cats_open: 'زمرے کھولیں', cats_close: 'زمرے بند کریں', deals_near: 'قریبی آفرز', see_all: 'سب دیکھیں', offers: '{n} آفرز', km: '{n} کلومیٹر', online: 'آن لائن',
+  closest: 'سب سے قریب', open_map: 'تمام اسٹورز', browse: 'زمرے', all_cats: 'تمام زمرے', cats_open: 'زمرے کھولیں', cats_close: 'زمرے بند کریں', menu: 'مینو', menu_close: 'مینو بند کریں', deals_near: 'قریبی آفرز', see_all: 'سب دیکھیں', offers: '{n} آفرز', km: '{n} کلومیٹر', online: 'آن لائن',
   loc_h1a: 'ہم آفرز', loc_h1b: 'کہاں تلاش کریں؟', loc_p: 'ہم آپ کے قریب ترین آفرز، اسٹورز اور سہولیات پہلے دکھائیں گے۔ آپ اسے کبھی بھی بدل سکتے ہیں۔', use_gps: 'میری موجودہ لوکیشن استعمال کریں', use_gps_s: 'سب سے درست: قریب ترین اسٹورز اور آفرز', or_city: 'یا شہر منتخب کریں', your_area: 'آپ کا علاقہ (اختیاری)', area_ph: 'مثلاً گلشنِ اقبال، ڈی ایچ اے، کلفٹن', show_in: '{c} میں آفرز دکھائیں', skip: 'ابھی نہیں', locating: 'لوکیشن معلوم کی جا رہی ہے…', gps_fail: 'لوکیشن نہیں مل سکی۔ براہِ کرم شہر منتخب کریں۔',
   sort: 'ترتیب', s_disc: 'سب سے زیادہ رعایت', s_low: 'کم قیمت پہلے', s_high: 'زیادہ قیمت پہلے', s_near: 'قریب ترین اسٹور', filter_ph: 'ان آفرز میں تلاش کریں', n_deals: '{c} میں {n} آفرز', load_more: 'مزید دکھائیں', loading: 'لوڈ ہو رہا ہے…', none: 'کچھ نہیں ملا۔',
   visit: 'ویب سائٹ دیکھیں', directions: 'قریب ترین برانچ کا راستہ', call: 'کال کریں', branches: 'برانچیں', store_deals: 'آفرز', no_deals: 'اس وقت کوئی آفر نہیں۔', ends: '{d} تک', results: '“{q}” کے نتائج', stores: 'اسٹورز', searching: 'تمام آفرز میں تلاش…',
@@ -514,8 +527,14 @@ function header(r) {
 <a class="pill sos" href="#/sos">SOS</a>`;
  document.getElementById('bnav').innerHTML = [['home', '#/', 'home', 'home'], ['deals', '#/deals', 'deals', 'deals'], ['list', '#/list', 'list', 'list'], ['more', '#/more', 'more', 'more']].map(([ic, href, k, lab]) => `<a href="${href}"${cur(k)}>${svg(ic)}<span>${esc(t(lab))}${k === 'list' && LIST.length ? `<span class="badge">${LIST.length}</span>` : ''}</span></a>`).join('');
  document.getElementById('bnav').style.display = r === 'loc' ? 'none' : '';
+ const bt = document.getElementById('btab'); bt.hidden = r === 'loc';
+ bt.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span class="bl">${esc(t('menu'))}</span>${LIST.length ? `<span class="badge bl">${LIST.length}</span>` : ''}`;
+ bmenu(false);
 }
 
+// ---------- bottom menu ----------
+function bmenu(on) { const bt = document.getElementById('btab'), nv = document.getElementById('bnav'); if (!bt) return; bt.setAttribute('aria-expanded', on); nv.classList.toggle('open', on); bt.setAttribute('aria-label', t(on ? 'menu_close' : 'menu')); }
+document.addEventListener('click', (e) => { if (document.getElementById('bnav').classList.contains('open') && !e.target.closest('#bnav,#btab')) bmenu(false); }, true);
 // ---------- category side panel ----------
 function catsOpen(on) {
  const tab = document.getElementById('ctab'), side = document.getElementById('cside');
@@ -531,7 +550,7 @@ async function sidePanel(r, arg) {
  const cats = Object.entries(h.counts).filter(([k]) => CATS[k]).sort((a, b) => b[1] - a[1]);
  document.querySelector('#cside nav').innerHTML = cats.map(([k, n]) => `<a href="#/cat/${k}"${r === 'cat' && arg === k ? ' aria-current="page"' : ''}><span class="dot" style="background:${CATS[k][2]}"></span>${esc(catName(k))}<small>${n.toLocaleString('en-PK')}</small></a>`).join('');
 }
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.getElementById('cside').classList.contains('open')) { catsOpen(false); document.getElementById('ctab').focus(); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.getElementById('bnav').classList.contains('open')) { bmenu(false); document.getElementById('btab').focus(); } if (e.key === 'Escape' && document.getElementById('cside').classList.contains('open')) { catsOpen(false); document.getElementById('ctab').focus(); } });
 let renderSeq = 0;
 async function render() {
  if (location.hash && !location.hash.startsWith('#/') && location.hash !== '#app') { location.replace(CLASSIC + location.hash); return; }
@@ -554,6 +573,7 @@ addEventListener('hashchange', () => { S.n = 40; S.q = ''; window.scrollTo(0, 0)
 document.addEventListener('click', (e) => {
  const b = e.target.closest('[data-act]'); if (!b || b.tagName === 'FORM') return;
  const a = b.dataset.act;
+ if (a === 'bmenu') { bmenu(b.getAttribute('aria-expanded') !== 'true'); return; }
  if (a === 'cats') { catsOpen(document.getElementById('ctab').getAttribute('aria-expanded') !== 'true'); return; }
  if (a === 'lang') { S.lang = S.lang === 'en' ? 'ur' : 'en'; save(); render(); }
  else if (a === 'city') { e.preventDefault(); S.pick = b.dataset.v; document.querySelectorAll('.cities button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); const go = document.querySelector('[data-act=locgo]'); if (go) go.textContent = t('show_in', { c: cityName(S.pick) }); }
