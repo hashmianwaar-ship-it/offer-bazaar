@@ -37,3 +37,4 @@ print(len(out)//1024,'KB')
 # the light data file the site loads
 import subprocess as _sp
 _sp.run([sys.executable, os.path.join(ROOT, 'scripts', 'slim-data.py')], check=False)
+_sp.run([sys.executable, os.path.join(ROOT, 'scripts', 'build-v2-data.py')], check=False)

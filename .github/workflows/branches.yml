@@ -81,7 +81,8 @@ jobs:
           git config user.name "offer-bazaar-bot"
           git config user.email "actions@users.noreply.github.com"
           python3 scripts/slim-data.py || true
-          git add -A data.json site-data.json services areas.json emergency scripts logos
+          python3 scripts/build-v2-data.py || true
+          git add -A data.json site-data.json v2 services areas.json emergency scripts logos
           git diff --cached --quiet || git commit -m "Branches $(date -u +%F)"
           git pull --rebase --autostash -X theirs || git pull --rebase --autostash
           git push
