@@ -94,11 +94,22 @@ html[lang=ur] .big .k{letter-spacing:0}
 .bnav a[aria-current=page]{color:#fff}
 .bnav svg{width:19px;height:19px}
 main{padding-bottom:110px}
-.loc{max-width:460px;margin:0 auto;padding:28px 20px 40px;display:flex;flex-direction:column;gap:18px}
-.loc .gps{display:flex;align-items:center;gap:14px;padding:18px;border:0;border-radius:var(--r);background:var(--mint);text-align:start;width:100%}
-.loc .gps i{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;flex-shrink:0}
-.cities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.cities button{height:50px;border-radius:16px;border:1.5px solid transparent;background:var(--card);font-size:14px}
+.loc{max-width:460px;margin:0 auto;padding:4px 0 10px;display:flex;flex-direction:column;gap:10px}
+.loc h1{font-size:24px;margin:0}
+html[lang=ur] .loc{line-height:1.55}
+html[lang=ur] .loc h1{font-size:22px;line-height:1.5}
+html[lang=ur] .loc h1 br{display:none}
+.loc .lead{margin:0;font-size:13px;line-height:1.45}
+.loc #gpsmsg:empty{display:none}
+.loc #gpsmsg{margin:0}
+.loc .field{height:42px}
+.loc .go{width:100%;justify-content:center;height:46px}
+.loc .skipl{text-align:center;font-size:12.5px;margin-top:-2px}
+
+.loc .gps{display:flex;align-items:center;gap:12px;padding:12px 14px;border:0;border-radius:var(--r);background:var(--mint);text-align:start;width:100%}
+.loc .gps i{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;flex-shrink:0}
+.cities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cities button{height:40px;border-radius:12px;font-size:13px;border:1.5px solid transparent;background:var(--card);font-size:14px}
 .cities button.on{border-color:var(--pri);background:var(--sky);font-weight:500}
 .lbl{font-size:12px;color:var(--mut);letter-spacing:.06em}
 html[lang=ur] .lbl{letter-spacing:0}
@@ -129,6 +140,8 @@ body{overflow-x:clip}
 }
 @media (max-width:999px){.nav{display:none}.top .wrap{flex-wrap:wrap;padding-bottom:10px;gap:10px}.search.wide{order:9;flex-basis:100%}}
 @media (max-width:699px){.top .brand{display:none}}
+.top.slim .wrap{min-height:52px;flex-wrap:nowrap;padding-bottom:0}
+.top.slim ~ main{padding-bottom:12px}
 :focus-visible{outline:2px solid var(--pri);outline-offset:2px}
 </style>
 </head>
@@ -218,14 +231,14 @@ function vLocation() {
  const cur = S.loc && S.loc.city;
  return `<div class="loc">
 <h1>${esc(t('loc_h1a'))}<br><b>${esc(t('loc_h1b'))}</b></h1>
-<p class="note" style="margin-top:-10px;font-size:14px">${esc(t('loc_p'))}</p>
-<button class="gps" data-act="gps"><i>${svg('gps', '#2f6f57', 1.7).replace('<svg', '<svg width="20" height="20"')}</i><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:500">${esc(t('use_gps'))}</span><span class="note">${esc(t('use_gps_s'))}</span></span></button>
+<p class="note lead">${esc(t('loc_p'))}</p>
+<button class="gps" data-act="gps"><i>${svg('gps', '#2f6f57', 1.7).replace('<svg', '<svg width="20" height="20"')}</i><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14.5px;font-weight:500">${esc(t('use_gps'))}</span><span class="note">${esc(t('use_gps_s'))}</span></span></button>
 <p id="gpsmsg" class="note" role="status"></p>
 <span class="lbl">${esc(t('or_city'))}</span>
 <div class="cities">${CITY_LIST.map((c) => `<button data-act="city" data-v="${c}" class="${cur === c ? 'on' : ''}" aria-pressed="${cur === c}">${esc(cityName(c))}</button>`).join('')}</div>
-<label class="note" style="display:flex;flex-direction:column;gap:6px">${esc(t('your_area'))}<input class="field" id="areain" value="${esc((S.loc && S.loc.area) || '')}" placeholder="${esc(t('area_ph'))}"></label>
-<button class="btn" data-act="locgo" style="width:100%;justify-content:center;height:52px">${esc(t('show_in', { c: cityName(S.pick || cur || 'Karachi') }))}</button>
-<a href="#/" data-act="skip" class="note" style="text-align:center">${esc(t('skip'))}</a></div>`;
+<label class="note" style="display:flex;flex-direction:column;gap:4px;font-size:12px">${esc(t('your_area'))}<input class="field" id="areain" value="${esc((S.loc && S.loc.area) || '')}" placeholder="${esc(t('area_ph'))}"></label>
+<button class="btn go" data-act="locgo">${esc(t('show_in', { c: cityName(S.pick || cur || 'Karachi') }))}</button>
+<a href="#/" data-act="skip" class="note skipl">${esc(t('skip'))}</a></div>`;
 }
 async function vHome() {
  const h = await getHome(); if (!h) return `<p class="empty">${esc(t('none'))}</p>`;
@@ -326,6 +339,7 @@ function vMore() {
 
 // ---------- shell ----------
 function header(r) {
+ if (r === 'loc') { document.getElementById('top').innerHTML = `<a class="brand" href="#/" style="display:block">Offer Bazaar</a><span style="flex:1"></span><button class="pill ${S.lang === 'en' ? 'ur' : ''}" data-act="lang">${esc(t('lang'))}</button><a class="pill sos" href="#/sos">SOS</a>`; document.getElementById('bnav').style.display = 'none'; return; }
  const c = city(), area = (S.loc && S.loc.area) || (here() ? t('near_you') : '');
  const cur = (p) => (r === p ? ' aria-current="page"' : '');
  document.getElementById('top').innerHTML = `<a class="brand" href="#/">Offer Bazaar</a>
@@ -345,7 +359,8 @@ async function render() {
  document.documentElement.lang = S.lang; document.documentElement.dir = S.lang === 'ur' ? 'rtl' : 'ltr';
  header(r);
  const app = document.getElementById('app'), seq = ++renderSeq;
- if (r === 'loc') { app.innerHTML = vLocation(); return; }
+ if (r === 'loc') { app.innerHTML = vLocation(); document.getElementById('top').parentElement.classList.add('slim'); return; }
+ document.getElementById('top').parentElement.classList.remove('slim');
  app.innerHTML = `<p class="empty">${esc(r === 'search' ? t('searching') : t('loading'))}</p>`;
  if (!Object.keys(STORES).length) STORES = (await getStores()) || {};
  const views = { home: vHome, deals: vDeals, cat: () => vCat(parts[1]), store: () => vStore(parts[1]), stores: vStores, search: () => vSearch(decodeURIComponent(parts[1] || '')), medical: vMedical, sos: vSOS, cards: vCards, more: vMore };
