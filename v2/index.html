@@ -243,6 +243,25 @@ html[lang=ur] .sech{align-items:center}
 html[lang=ur] .bento .tile:not(.big){min-height:86px}
 .emg a{min-height:62px;justify-content:center}
 @media (min-width:700px){.bento{grid-auto-rows:1fr}}
+
+/* feedback form */
+.fbsec{background:var(--card);border-radius:var(--r);padding:16px;margin:0 0 var(--gap)}
+.fbsec h2{margin:0 0 4px}
+.fbsec .q{margin:14px 0 6px;font-size:var(--fs-md);font-weight:500;color:var(--ink)}
+.rate{display:flex;gap:6px;flex-wrap:wrap;border:0;margin:0;padding:0}
+.rate label{position:relative}
+.rate input{position:absolute;opacity:0;width:1px;height:1px}
+.rate span{display:grid;place-items:center;min-width:40px;height:36px;padding:0 8px;border-radius:10px;background:var(--bg);font-size:var(--fs-sm);color:var(--ink);cursor:pointer}
+.rate input:checked+span{background:var(--head);color:#fff}
+.rate input:focus-visible+span{outline:2px solid var(--pri);outline-offset:2px}
+.rate .ends{display:flex;justify-content:space-between;width:100%;font-size:var(--fs-xs);color:var(--mut);max-width:232px}
+.arow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #eef0f5;flex-wrap:wrap}
+.arow>span{font-size:var(--fs-md);flex:1;min-width:150px}
+.arow .rate span{min-width:34px;height:32px}
+.fbsec textarea,.fbsec input[type=text],.fbsec input[type=tel]{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:var(--fs-md);background:#fff;color:var(--ink);box-sizing:border-box}
+.fbsec .chk{display:flex;gap:8px;align-items:center;font-size:var(--fs-sm);color:var(--ink);margin-top:10px}
+.fbsec .two{display:grid;gap:var(--gap);grid-template-columns:1fr}
+@media (min-width:700px){.fbsec .two{grid-template-columns:1fr 1fr}}
 /* category side panel: an arrow tab on the edge opens it (left in English, right in Urdu) */
 .ctab{position:fixed;inset-inline-start:0;top:50%;transform:translateY(-50%);z-index:35;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 6px;border:0;border-start-end-radius:14px;border-end-end-radius:14px;background:var(--dark);color:#fff;box-shadow:0 6px 20px rgba(27,34,48,.18);cursor:pointer;transition:inset-inline-start .25s ease}
 .ctab .lab{writing-mode:vertical-rl;transform:rotate(180deg);font-size:var(--fs-xs);letter-spacing:.04em}
@@ -297,6 +316,18 @@ const T = {
   list: 'My list', list_h: 'My shopping list', list_empty: 'Tap the heart on any deal to add it here.', list_total: 'Total {t} for {n} items', share_wa: 'Share on WhatsApp', clear: 'Clear list', at_store: 'At {s}', saved: 'Saved', save: 'Save to list',
   compare: 'Compare prices', cmp_h: 'Compare prices', cmp_p: 'The same product at different stores, cheapest per kg, litre or piece first. Matching is automatic, so check sizes before you buy.', cmp_ph: 'Search a product, e.g. basmati rice', cmp_pick: 'Everyday items', per: 'per', cheapest: 'Cheapest', cmp_none: 'No matching deals right now.',
   flyers: 'Flyers', fly_h: 'This week’s flyers', fly_p: 'Each store’s current offers, from its own website.', fly_ph: 'Find a store', n_items: '{n} deals', up_to: 'up to −{p}%',
+  fb: 'Send feedback', fb_h: 'Tell us what you think', fb_p: 'Two minutes, all optional. Every answer helps us make Offer Bazaar better for you.',
+  fb_s1: 'Overall', fb_overall: 'How would you rate Offer Bazaar overall?', fb_rec: 'How likely are you to recommend it to family and friends?',
+  fb_s2: 'Rate each part', fb_s2p: '1 = poor, 5 = excellent. Tap “—” if you did not use it.',
+  fb_a_deals: 'Finding good deals', fb_a_acc: 'Prices and offers are correct', fb_a_stores: 'Store details and locations', fb_a_search: 'Search and suggestions',
+  fb_a_cmp: 'Compare prices', fb_a_fly: 'Weekly flyers', fb_a_list: 'My list', fb_a_med: 'Medical care and SOS', fb_a_speed: 'Loading speed',
+  fb_a_look: 'Look and design', fb_a_easy: 'Easy to use on my device', fb_a_urdu: 'Urdu language',
+  fb_s3: 'Your visit', fb_why: 'What did you come for?', fb_found: 'Did you find what you were looking for?', yes: 'Yes', partly: 'Partly', no: 'No',
+  fb_w_groc: 'Groceries', fb_w_fash: 'Clothes and fashion', fb_w_elec: 'Electronics and mobiles', fb_w_home: 'Home and kitchen', fb_w_beau: 'Beauty', fb_w_med: 'Medical care', fb_w_fuel: 'Petrol price', fb_w_card: 'Bank card offers', fb_w_other: 'Something else',
+  fb_s4: 'Problems', fb_wrong: 'Did you see a wrong price, an expired offer, a broken link or a wrong store location?', fb_wrong_ph: 'Which store or product, and what was wrong?',
+  fb_s5: 'Ideas', fb_like: 'What did you like most?', fb_improve: 'What should we add or improve?', fb_stores: 'Which stores or cities should we add?',
+  fb_s6: 'About you (optional)', fb_device: 'Device', d_phone: 'Phone', d_tablet: 'Tablet', d_pc: 'Computer', fb_name: 'Name', fb_contact: 'Phone or email', fb_ok: 'You may contact me about my feedback',
+  fb_priv: 'We only use these answers to improve the site. Leave contact details out if you prefer.', fb_send: 'Send feedback', fb_thanks: 'Thank you! Your feedback is ready to send.', fb_empty: 'Please answer at least one question.', not_used: 'Did not use', fb_soon: 'Sending feedback is being set up. Your answers have not been sent yet; please try again soon.',
   partner: 'For store owners', p_h: 'List your store on Offer Bazaar', p_p: 'Free for stores. Your offers reach shoppers near your branches, in English and Urdu.', p_why: 'Reach shoppers nearby; we show your branches on the map and your offers to people in your area.;Your logo, website and contact on your own store page.;Send us your weekly offers, or we read them from your website for you.;Ask us to correct or remove anything at any time.', p_form: 'Tell us about your store', p_name: 'Store name', p_city: 'City', p_phone: 'Phone or WhatsApp', p_web: 'Website or social page', p_msg: 'Message (optional)', p_send: 'Send', p_soon: 'The contact address for stores is being set up. Your details have not been sent; please try again soon.',
   k_hospital: 'Hospitals', k_clinic: 'Clinics', k_lab: 'Labs', k_pharmacy: 'Pharmacies', k_supply: 'Medical equipment', k_optician: 'Opticians', k_all: 'All', preview: 'Preview of the new Offer Bazaar' },
  ur: { area: 'آپ کا علاقہ', near_you: 'آپ کے قریب', search: 'اسٹور، پراڈکٹ یا برانڈ تلاش کریں', home: 'ہوم', deals: 'آفرز', map: 'قریب', more: 'مزید', sos: 'SOS', h1a: 'سب کچھ آپ کے قریب،', h1b: 'ایک نظر میں',
@@ -310,6 +341,18 @@ const T = {
   list: 'میری فہرست', list_h: 'میری خریداری کی فہرست', list_empty: 'کسی بھی آفر پر دل کا نشان دبائیں تاکہ وہ یہاں آ جائے۔', list_total: '{n} اشیاء کا کل {t}', share_wa: 'واٹس ایپ پر بھیجیں', clear: 'فہرست صاف کریں', at_store: '{s} پر', saved: 'محفوظ', save: 'فہرست میں شامل کریں',
   compare: 'قیمتوں کا موازنہ', cmp_h: 'قیمتوں کا موازنہ', cmp_p: 'ایک ہی چیز مختلف اسٹورز پر، فی کلو، لیٹر یا عدد سب سے سستی پہلے۔ ملاپ خودکار ہے، خریدنے سے پہلے سائز دیکھ لیں۔', cmp_ph: 'کوئی چیز تلاش کریں، مثلاً باسمتی چاول', cmp_pick: 'روزمرہ اشیاء', per: 'فی', cheapest: 'سب سے سستا', cmp_none: 'اس وقت کوئی ملتی آفر نہیں۔',
   flyers: 'فلائرز', fly_h: 'اس ہفتے کے فلائرز', fly_p: 'ہر اسٹور کی موجودہ آفرز، اس کی اپنی ویب سائٹ سے۔', fly_ph: 'اسٹور تلاش کریں', n_items: '{n} آفرز', up_to: '−{p}% تک',
+  fb: 'رائے دیں', fb_h: 'ہمیں اپنی رائے بتائیں', fb_p: 'صرف دو منٹ، سب سوال اختیاری ہیں۔ آپ کا ہر جواب آفر بازار کو بہتر بنانے میں مدد دیتا ہے۔',
+  fb_s1: 'مجموعی رائے', fb_overall: 'آپ آفر بازار کو مجموعی طور پر کیسا سمجھتے ہیں؟', fb_rec: 'آپ اسے اپنے گھر والوں اور دوستوں کو بتانا کتنا پسند کریں گے؟',
+  fb_s2: 'ہر حصے کی درجہ بندی', fb_s2p: '1 = کمزور، 5 = بہترین۔ اگر استعمال نہیں کیا تو “—” دبائیں۔',
+  fb_a_deals: 'اچھی آفرز ڈھونڈنا', fb_a_acc: 'قیمتیں اور آفرز درست ہیں', fb_a_stores: 'اسٹور کی تفصیل اور مقام', fb_a_search: 'تلاش اور تجاویز',
+  fb_a_cmp: 'قیمتوں کا موازنہ', fb_a_fly: 'ہفتہ وار فلائرز', fb_a_list: 'میری فہرست', fb_a_med: 'طبی سہولیات اور ایمرجنسی', fb_a_speed: 'لوڈ ہونے کی رفتار',
+  fb_a_look: 'شکل و صورت', fb_a_easy: 'میرے فون یا کمپیوٹر پر آسان استعمال', fb_a_urdu: 'اردو زبان',
+  fb_s3: 'آپ کی آمد', fb_why: 'آپ کس چیز کے لیے آئے؟', fb_found: 'کیا آپ کو مطلوبہ چیز ملی؟', yes: 'ہاں', partly: 'کچھ حد تک', no: 'نہیں',
+  fb_w_groc: 'گروسری', fb_w_fash: 'کپڑے اور فیشن', fb_w_elec: 'الیکٹرانکس اور موبائل', fb_w_home: 'گھر اور کچن', fb_w_beau: 'خوبصورتی', fb_w_med: 'طبی سہولیات', fb_w_fuel: 'پیٹرول کی قیمت', fb_w_card: 'بینک کارڈ آفرز', fb_w_other: 'کچھ اور',
+  fb_s4: 'مسائل', fb_wrong: 'کیا آپ نے کوئی غلط قیمت، ختم شدہ آفر، خراب لنک یا اسٹور کا غلط مقام دیکھا؟', fb_wrong_ph: 'کون سا اسٹور یا چیز، اور کیا غلط تھا؟',
+  fb_s5: 'تجاویز', fb_like: 'آپ کو سب سے اچھا کیا لگا؟', fb_improve: 'ہمیں کیا شامل یا بہتر کرنا چاہیے؟', fb_stores: 'کون سے اسٹور یا شہر شامل کریں؟',
+  fb_s6: 'آپ کے بارے میں (اختیاری)', fb_device: 'ڈیوائس', d_phone: 'فون', d_tablet: 'ٹیبلٹ', d_pc: 'کمپیوٹر', fb_name: 'نام', fb_contact: 'فون یا ای میل', fb_ok: 'میری رائے کے بارے میں مجھ سے رابطہ کیا جا سکتا ہے',
+  fb_priv: 'یہ جوابات صرف ویب سائٹ بہتر بنانے کے لیے استعمال ہوں گے۔ چاہیں تو رابطے کی تفصیل نہ دیں۔', fb_send: 'رائے بھیجیں', fb_thanks: 'شکریہ! آپ کی رائے بھیجنے کے لیے تیار ہے۔', fb_empty: 'کم از کم ایک سوال کا جواب دیں۔', not_used: 'استعمال نہیں کیا', fb_soon: 'رائے بھیجنے کا نظام تیار کیا جا رہا ہے۔ آپ کے جوابات ابھی نہیں بھیجے گئے، براہ کرم کچھ دیر بعد کوشش کریں۔',
   partner: 'اسٹور مالکان کے لیے', p_h: 'اپنا اسٹور آفر بازار پر لائیں', p_p: 'اسٹورز کے لیے مفت۔ آپ کی آفرز آپ کی برانچوں کے قریب خریداروں تک، انگریزی اور اردو میں۔', p_why: 'قریبی خریداروں تک پہنچیں؛ ہم آپ کی برانچیں نقشے پر اور آپ کی آفرز آپ کے علاقے کے لوگوں کو دکھاتے ہیں۔;آپ کا لوگو، ویب سائٹ اور رابطہ آپ کے اپنے اسٹور صفحے پر۔;اپنی ہفتہ وار آفرز ہمیں بھیجیں، یا ہم انہیں آپ کی ویب سائٹ سے پڑھ لیں گے۔;کسی بھی وقت کچھ درست کرنے یا ہٹانے کا کہیں۔', p_form: 'اپنے اسٹور کے بارے میں بتائیں', p_name: 'اسٹور کا نام', p_city: 'شہر', p_phone: 'فون یا واٹس ایپ', p_web: 'ویب سائٹ یا سوشل پیج', p_msg: 'پیغام (اختیاری)', p_send: 'بھیجیں', p_soon: 'اسٹورز کے لیے رابطے کا پتہ تیار کیا جا رہا ہے۔ آپ کی معلومات نہیں بھیجی گئیں؛ براہِ کرم جلد دوبارہ کوشش کریں۔',
   k_hospital: 'ہسپتال', k_clinic: 'کلینک', k_lab: 'لیبارٹریاں', k_pharmacy: 'فارمیسیاں', k_supply: 'طبی سامان', k_optician: 'عینک ساز', k_all: 'سب', preview: 'نئی آفر بازار کا پیش منظر' } };
 const EMN = [['1122', 'Rescue & ambulance', 'ریسکیو اور ایمبولینس'], ['15', 'Police', 'پولیس'], ['16', 'Fire brigade', 'فائر بریگیڈ'], ['115', 'Edhi ambulance', 'ایدھی ایمبولینس'], ['130', 'Motorway police', 'موٹروے پولیس']];
@@ -409,7 +452,8 @@ ${top ? `<a class="tile big" href="${esc(safe(top[6]) || '#/store/' + top[1])}" 
 <div class="sech"><h2>${esc(t('deals_near'))}</h2><a href="#/deals">${esc(t('see_all'))}</a></div>
 <div class="grid">${h.top.slice(0, 10).map(dealCard).join('')}</div>
 ${fl.length ? `<div class="sech"><h2>${esc(t('fly_h'))}</h2><a href="#/flyers">${esc(t('see_all'))}</a></div><div class="fly">${fl.slice(0, 8).map(flyCard).join('')}</div>` : ''}
-<div class="sech"><h2>${esc(t('compare'))}</h2><a href="#/compare">${esc(t('see_all'))}</a></div><div class="chips">${STAPLES.slice(0, 8).map((x) => `<a class="chip" href="#/compare/${x[0]}">${esc(S.lang === 'ur' ? x[2] : x[1])}</a>`).join('')}</div>`;
+<div class="sech"><h2>${esc(t('compare'))}</h2><a href="#/compare">${esc(t('see_all'))}</a></div><div class="chips">${STAPLES.slice(0, 8).map((x) => `<a class="chip" href="#/compare/${x[0]}">${esc(S.lang === 'ur' ? x[2] : x[1])}</a>`).join('')}</div>
+<div class="panel" style="margin-top:var(--sec);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><span><b style="font-weight:600">${esc(t('fb_h'))}</b><br><span class="note">${esc(t('fb_p'))}</span></span><a class="btn" href="#/feedback">${esc(t('fb'))}</a></div>`;
 }
 async function vDeals() { const h = await getHome(); if (h) NEAR = new Map(h.near); return `<h1><b>${esc(t('deals_near'))}</b></h1><div class="grid">${(h ? h.top : []).map(dealCard).join('')}</div>`; }
 async function vCat(cat) {
@@ -484,6 +528,7 @@ function vMore() {
 <a class="row" href="#/cards"><span class="tx"><span>${esc(t('cards_h'))}</span></span></a>
 <a class="row" href="#/medical"><span class="tx"><span>${esc(t('med_h'))}</span></span></a>
 <a class="row" href="#/sos"><span class="tx"><span>${esc(t('sos_h'))}</span></span></a>
+<a class="row" href="#/feedback"><span class="tx"><span>${esc(t('fb'))}</span></span></a>
 <a class="row" href="#/partner"><span class="tx"><span>${esc(t('partner'))}</span></span></a>
 <a class="row" href="${CLASSIC}"><span class="tx"><span>${esc(t('classic'))}</span></span></a>
 <a class="row" href="${CLASSIC}#terms"><span class="tx"><span>${esc(t('terms'))}</span></span></a></div>
@@ -564,6 +609,51 @@ async function vFlyer(sid, fid) {
  const rows = ((d && d.deals) || []).filter((x) => x[9] === decodeURIComponent(fid || ''));
  return `<div class="shead">${logo(sid)}<div><h1 style="margin:0">${esc(sName(sid))}</h1><a class="note" href="#/store/${esc(sid)}">${esc(t('stores'))} ›</a></div></div>
 <p class="note">${esc(t('n_items', { n: rows.length }))}</p><div class="grid">${rows.slice(0, S.n).map(dealCard).join('')}</div>${rows.length > S.n ? `<div class="more"><button class="btn soft" data-act="more">${esc(t('load_more'))}</button></div>` : ''}`;
+}
+
+
+// ---------- feedback form ----------
+const FB_ASPECTS = ['deals', 'acc', 'stores', 'search', 'cmp', 'fly', 'list', 'med', 'speed', 'look', 'easy', 'urdu'];
+const FB_WHY = ['groc', 'fash', 'elec', 'home', 'beau', 'med', 'fuel', 'card', 'other'];
+const rateRow = (name, n, withNone, label) => `<fieldset class="rate" aria-label="${esc(label)}">${Array.from({ length: n }, (_, i) => `<label><input type="radio" name="${name}" value="${i + 1}"><span>${i + 1}</span></label>`).join('')}${withNone ? `<label><input type="radio" name="${name}" value="-"><span title="${esc(t('not_used'))}" aria-label="${esc(t('not_used'))}">—</span></label>` : ''}</fieldset>`;
+function vFeedback() {
+ const dev = innerWidth < 700 ? 'phone' : innerWidth < 1000 ? 'tablet' : 'pc';
+ const radios = (name, opts) => `<fieldset class="rate" aria-label="${esc(name)}">${opts.map(([v, l]) => `<label><input type="radio" name="${name}" value="${v}"${name === 'dev' && v === dev ? ' checked' : ''}><span>${esc(l)}</span></label>`).join('')}</fieldset>`;
+ return `<h1><b>${esc(t('fb_h'))}</b></h1><p class="note" style="margin-top:-8px">${esc(t('fb_p'))}</p>
+<form id="fbform" data-act="feedback" novalidate>
+<section class="fbsec"><h2>${esc(t('fb_s1'))}</h2>
+<p class="q">${esc(t('fb_overall'))}</p>${rateRow('overall', 5, false, t('fb_overall'))}
+<p class="q">${esc(t('fb_rec'))}</p>${rateRow('rec', 5, false, t('fb_rec'))}</section>
+<section class="fbsec"><h2>${esc(t('fb_s2'))}</h2><p class="note">${esc(t('fb_s2p'))}</p>
+${FB_ASPECTS.map((k) => `<div class="arow"><span>${esc(t('fb_a_' + k))}</span>${rateRow('a_' + k, 5, true, t('fb_a_' + k))}</div>`).join('')}</section>
+<section class="fbsec"><h2>${esc(t('fb_s3'))}</h2>
+<p class="q">${esc(t('fb_why'))}</p><div class="chips">${FB_WHY.map((k) => `<label class="chip"><input type="checkbox" name="why" value="${k}" style="margin:0"> ${esc(t('fb_w_' + k))}</label>`).join('')}</div>
+<p class="q">${esc(t('fb_found'))}</p>${radios('found', [['yes', t('yes')], ['partly', t('partly')], ['no', t('no')]])}</section>
+<section class="fbsec"><h2>${esc(t('fb_s4'))}</h2>
+<p class="q">${esc(t('fb_wrong'))}</p><textarea name="wrong" rows="3" maxlength="800" placeholder="${esc(t('fb_wrong_ph'))}"></textarea></section>
+<section class="fbsec"><h2>${esc(t('fb_s5'))}</h2>
+<p class="q">${esc(t('fb_like'))}</p><textarea name="like" rows="2" maxlength="600"></textarea>
+<p class="q">${esc(t('fb_improve'))}</p><textarea name="improve" rows="3" maxlength="800"></textarea>
+<p class="q">${esc(t('fb_stores'))}</p><textarea name="add" rows="2" maxlength="400"></textarea></section>
+<section class="fbsec"><h2>${esc(t('fb_s6'))}</h2>
+<p class="q">${esc(t('fb_device'))}</p>${radios('dev', [['phone', t('d_phone')], ['tablet', t('d_tablet')], ['pc', t('d_pc')]])}
+<div class="two" style="margin-top:12px"><label class="note">${esc(t('fb_name'))}<input type="text" name="name" maxlength="80" autocomplete="name"></label><label class="note">${esc(t('fb_contact'))}<input type="text" name="contact" maxlength="100" autocomplete="email"></label></div>
+<label class="chk"><input type="checkbox" name="ok"> ${esc(t('fb_ok'))}</label>
+<p class="note" style="margin-top:10px">${esc(t('fb_priv'))}</p></section>
+<p id="fbmsg" class="note" role="status" style="min-height:1.4em"></p>
+<button class="btn" type="submit">${esc(t('fb_send'))}</button></form>`;
+}
+function fbText(f) {
+ const fd = new FormData(f), v = (k) => (fd.get(k) || '').toString().trim(), L = (k) => T.en[k] || k, lines = [];
+ if (v('overall')) lines.push(`Overall: ${v('overall')}/5`); if (v('rec')) lines.push(`Recommend: ${v('rec')}/5`);
+ const asp = FB_ASPECTS.filter((k) => v('a_' + k)).map((k) => `- ${L('fb_a_' + k)}: ${v('a_' + k) === '-' ? 'not used' : v('a_' + k) + '/5'}`); if (asp.length) lines.push('Parts:', ...asp);
+ const why = fd.getAll('why'); if (why.length) lines.push('Came for: ' + why.map((k) => L('fb_w_' + k)).join(', '));
+ if (v('found')) lines.push('Found it: ' + v('found'));
+ for (const [k, lab] of [['wrong', 'Problem seen'], ['like', 'Liked'], ['improve', 'Improve'], ['add', 'Add stores/cities']]) if (v(k)) lines.push(`${lab}: ${v(k)}`);
+ if (!lines.length) return '';
+ lines.push('', `Device: ${v('dev')} · City: ${city()}${S.loc && S.loc.area ? ' (' + S.loc.area + ')' : ''} · Language: ${S.lang}`);
+ if (v('name') || v('contact')) lines.push(`From: ${[v('name'), v('contact')].filter(Boolean).join(' · ')}${fd.get('ok') ? ' (may contact)' : ' (do not contact)'}`);
+ return 'Offer Bazaar feedback\n\n' + lines.join('\n');
 }
 
 // ---------- for store owners ----------
@@ -707,7 +797,7 @@ async function render() {
  document.getElementById('top').parentElement.classList.remove('slim');
  app.innerHTML = `<p class="empty">${esc(r === 'search' ? t('searching') : t('loading'))}</p>`;
  if (!Object.keys(STORES).length) STORES = (await getStores()) || {};
- const views = { home: vHome, deals: vDeals, cat: () => vCat(parts[1]), store: () => vStore(parts[1]), stores: vStores, search: () => vSearch(decodeURIComponent(parts[1] || '')), medical: vMedical, sos: vSOS, cards: vCards, more: vMore, list: vList, compare: () => vCompare(parts[1]), flyers: vFlyers, flyer: () => vFlyer(parts[1], parts[2]), partner: vPartner };
+ const views = { home: vHome, deals: vDeals, cat: () => vCat(parts[1]), store: () => vStore(parts[1]), stores: vStores, search: () => vSearch(decodeURIComponent(parts[1] || '')), medical: vMedical, sos: vSOS, cards: vCards, more: vMore, list: vList, compare: () => vCompare(parts[1]), flyers: vFlyers, flyer: () => vFlyer(parts[1], parts[2]), partner: vPartner, feedback: vFeedback };
  const html = await (views[r] || vHome)();
  if (seq !== renderSeq) return;
  app.innerHTML = html;
@@ -736,6 +826,12 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('submit', (e) => {
  const cq = e.target.closest('[data-act=cmpq]'); if (cq) { e.preventDefault(); const q = cq.q.value.trim(); if (q) location.hash = '#/compare/' + encodeURIComponent(q); return; }
+ const ff = e.target.closest('[data-act=feedback]'); if (ff) { e.preventDefault(); const body = fbText(ff), msg = document.getElementById('fbmsg');
+  if (!body) { msg.textContent = t('fb_empty'); return; }
+  if (CONTACT_EMAIL) { location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Offer Bazaar feedback')}&body=${encodeURIComponent(body)}`; msg.textContent = t('fb_thanks'); }
+  else if (CONTACT_WA) { window.open(`https://wa.me/${CONTACT_WA}?text=${encodeURIComponent(body)}`, '_blank', 'noopener'); msg.textContent = t('fb_thanks'); }
+  else msg.textContent = t('fb_soon');
+  return; }
  const pf = e.target.closest('[data-act=partner]'); if (pf) { e.preventDefault(); const v = (k) => (pf[k] ? pf[k].value.trim() : ''); const body = `Store: ${v('n')}\nCity: ${v('c')}\nPhone: ${v('p')}\nWebsite: ${v('w')}\n\n${v('m')}`;
   if (CONTACT_EMAIL) location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('List my store: ' + v('n'))}&body=${encodeURIComponent(body)}`;
   else if (CONTACT_WA) window.open(`https://wa.me/${CONTACT_WA}?text=${encodeURIComponent(body)}`, '_blank', 'noopener');
