@@ -721,10 +721,6 @@
   "file": "logos/web-baltistanorganicdryfruits-com.png",
   "from": "https://baltistanorganicdryfruits.com/cdn/shop/files/BODF_NEW_LOGO_NO_BG_1.png?v=1782118189&amp;width=140"
  },
- "web-bigdryfruits-in": {
-  "file": "logos/web-bigdryfruits-in.png",
-  "from": "https://bigdryfruits.in/cdn/shop/files/SRP_Logo.png?v=1776752470\\u0026width=1602"
- },
  "web-grocerystores-pk": {
   "file": "logos/web-grocerystores-pk.png",
   "from": "https://grocerystores.pk/app-icon-v2-512.png"
@@ -744,10 +740,6 @@
  "web-sialo-pk": {
   "file": "logos/web-sialo-pk.png",
   "from": "https://www.sialo.pk/primary-black-logo.png"
- },
- "web-sg-trip-com": {
-  "file": "logos/web-sg-trip-com.png",
-  "from": "https://dimg04.tripcdn.com/images/05E5012000rqtcwsyC749.png"
  },
  "web-tufailmeat-com": {
   "file": "logos/web-tufailmeat-com.png",
@@ -865,10 +857,6 @@
  "web-kkmart-pk": {
   "file": "logos/web-kkmart-pk.png",
   "from": "https://www.kkmart.pk/cdn/shop/files/Black_Logo_1.png?v=1712517129\\u0026width=2700"
- },
- "web-telex-pk": {
-  "file": "logos/web-telex-pk.png",
-  "from": "https://www.telex.pk/cdn/shop/files/Tele_X_Logo_White.jpg?v=1795881956\\u0026width=600"
  },
  "web-sanapakistan-com": {
   "file": "logos/web-sanapakistan-com.png",
@@ -3225,18 +3213,6 @@
   "file": "logos/web-apnahyderabad-pk.png",
   "from": "https://apnahyderabad.pk/assets/images/apnahyderabad-logo.png"
  },
- "web-kitchen-hub-in": {
-  "file": "logos/web-kitchen-hub-in.png",
-  "from": "http://www.kitchen-hub.in/assets/img/logo/kitchen-hub-logo.png"
- },
- "web-stores-hamleys-in": {
-  "file": "logos/web-stores-hamleys-in.png",
-  "from": "https://stores.hamleys.in/files/outlet/logo/267534/resized-112-112.jpg"
- },
- "web-lbb-in": {
-  "file": "logos/web-lbb-in.png",
-  "from": "https://lbb.in/static/app-icons/192x192.png"
- },
  "web-wahabmobiles-com": {
   "file": "logos/web-wahabmobiles-com.png",
   "from": "https://wahabmobiles.com/assets/wahab-mobiles-logo.png"
@@ -4952,10 +4928,6 @@
   "file": "logos/web-quettastore-live.png",
   "from": "site icon"
  },
- "web-hyderabad-lulumall-in": {
-  "file": "logos/web-hyderabad-lulumall-in.png",
-  "from": "https://www.hyderabad.lulumall.in/wp-content/uploads/2023/07/cropped-lulu-hyderabad-01-192x192.png"
- },
  "web-bazaar-pk-com": {
   "file": "logos/web-bazaar-pk-com.png",
   "from": "site icon"
@@ -5185,10 +5157,6 @@
  "web-abmeat-com": {
   "file": "logos/web-abmeat-com.png",
   "from": "https://cdn.uengage.io/brand_logo/logo-6436-1631617342.jpeg"
- },
- "web-zimme-in": {
-  "file": "logos/web-zimme-in.png",
-  "from": "https://zimme.in/uploads/2026/10/zimme-new-logo-1.png"
  },
  "web-oneplace-pk": {
   "file": "logos/web-oneplace-pk.png",
@@ -5569,10 +5537,6 @@
   "file": "logos/web-hashimmobile-shop.png",
   "from": "https://hashimmobile.shop/__l5e/assets-v1/1c6cdf9d-c0cd-4463-a2b7-5f9ca5e9e3f0/hashim-mobile-logo.png"
  },
- "web-yellowverandah-in": {
-  "file": "logos/web-yellowverandah-in.png",
-  "from": "https://yellowverandah.in/cdn/shop/files/new-logo.png?v=1677130687\\u0026width=600"
- },
  "web-whiteteak-com": {
   "file": "logos/web-whiteteak-com.png",
   "from": "https://whiteteak.com/media/logo/websites/1/wt_aplogo_3.jpg"
@@ -5589,10 +5553,6 @@
   "file": "logos/web-bazaar-gcart-pk.png",
   "from": "https://bazaar.gcart.pk/wp-content/uploads/2022/07/gcart-logo-white-274x121-1-148x58.png",
   "light": true
- },
- "web-urbanwood-in": {
-  "file": "logos/web-urbanwood-in.png",
-  "from": "https://www.urbanwood.in/catalog/view/javascript/assets/image/urbanwoodlogo.png"
  },
  "web-kentfurniture-pk": {
   "file": "logos/web-kentfurniture-pk.png",
@@ -5693,5 +5653,50 @@
  "shop-compeluxe-com": {
   "file": "logos/shop-compeluxe-com.svg",
   "from": "https://compeluxe.com/wp-content/themes/ecomus/images/logo.svg"
+ },
+ "b-telemart-pk": {
+  "file": "logos/web-telex-pk.png",
+  "from": "https://www.telex.pk/cdn/shop/files/Tele_X_Logo_White.jpg?v=1795881956\\u0026width=600"
+ },
+ "carrefour-pk": {
+  "file": "logos/carrefour-pk.svg",
+  "from": "https://cdnprod.mafretailproxy.com/mafrp-web/assets/en/images/default/logo.svg"
+ },
+ "b-saya-pk": {
+  "file": "logos/b-saya-pk.png",
+  "from": "https://saya.pk/cdn/shop/files/SAYA-LOGO-SHOPIFY-STORE-BLACK.png?v=1721719055"
+ },
+ "b-odeez-pk": {
+  "file": "logos/b-odeez-pk.png",
+  "from": "https://odeez.pk/cdn/shop/files/Odeez_logo_-_HD_2.png?v=1719156710"
+ },
+ "web-bellabags-pk": {
+  "file": "logos/web-bellabags-pk.png",
+  "from": "https://bellabags.pk/cdn/shop/files/Black_White_Modern_Letter_B_Logo.png?v=1753354741"
+ },
+ "web-funoonstationers-pk": {
+  "file": "logos/web-funoonstationers-pk.png",
+  "from": "https://funoonstationers.pk/cdn/shop/files/Logo_cb230b43-3241-4d2d-b186-9d32675dd0a8.png?v=1768160451"
+ },
+ "web-mamaorganic-pk": {
+  "file": "logos/web-mamaorganic-pk.png",
+  "from": "https://mamaorganic.pk/cdn/shop/files/Mamaorganic_Logo_a6943631-b769-4abd-a26d-909ffcc8c69c.png?v=1728569474"
+ },
+ "local-gourmet": {
+  "file": "logos/local-gourmet.png",
+  "from": "https://gourmetpakistan.com/gourmet/compressed/logo/logo.webp"
+ },
+ "web-supermeal-pk": {
+  "file": "logos/web-supermeal-pk.png",
+  "from": "https://www.supermeal.pk/resources/lefttoright/images/supermeal-web-share-icon.jpg"
+ },
+ "web-kingtoystore-pk": {
+  "file": "logos/web-kingtoystore-pk.png",
+  "from": "https://kingtoystore.pk/wp-content/uploads/2025/06/KTS_logo.jpg"
+ },
+ "web-yoys-pk": {
+  "file": "logos/web-yoys-pk.png",
+  "from": "https://www.yoys.pk/static/dist/img/logo/yoys_logo_white.png",
+  "light": true
  }
 }
