@@ -174,6 +174,12 @@ body{overflow-x:clip}
 @media (pointer:coarse){input,select,textarea,.field{font-size:16px!important}}
 .ctab[hidden],.btab[hidden]{display:none!important}
 /* area suggestions */
+.aclist.acfloat{position:fixed;inset-inline:auto;z-index:60;min-width:240px}
+.aclist li .ico{width:26px;height:26px;border-radius:8px;flex:none;display:grid;place-items:center;background:var(--bg);font-size:10px;overflow:hidden}
+.aclist li .ico img{max-width:80%;max-height:80%}
+.aclist li .lab{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aclist li{align-items:center}
+
 .acwrap{position:relative}
 .aclist{position:absolute;inset-inline:0;top:calc(100% + 4px);z-index:40;margin:0;padding:6px;list-style:none;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(27,34,48,.16);max-height:260px;overflow-y:auto}
 .aclist[hidden]{display:none}
@@ -383,7 +389,7 @@ async function vCat(cat) {
  if (S.sort === 'low') list.sort((a, b) => a[3] - b[3]); else if (S.sort === 'high') list.sort((a, b) => b[3] - a[3]);
  else if (S.sort === 'near' && here()) list.sort((a, b) => ((nearest(a[1]) || { d: 1e9 }).d - (nearest(b[1]) || { d: 1e9 }).d));
  return `<h1><b>${esc(catName(cat))}</b></h1>
-<div class="tools"><input id="flt" type="search" value="${esc(S.q)}" placeholder="${esc(t('filter_ph'))}" aria-label="${esc(t('filter_ph'))}"><select id="srt" aria-label="${esc(t('sort'))}">${[['disc', 's_disc'], ['low', 's_low'], ['high', 's_high'], ...(here() ? [['near', 's_near']] : [])].map(([v, k]) => `<option value="${v}"${S.sort === v ? ' selected' : ''}>${esc(t(k))}</option>`).join('')}</select></div>
+<div class="tools"><input id="flt" data-ac="deals" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acfloat" type="search" value="${esc(S.q)}" placeholder="${esc(t('filter_ph'))}" aria-label="${esc(t('filter_ph'))}"><select id="srt" aria-label="${esc(t('sort'))}">${[['disc', 's_disc'], ['low', 's_low'], ['high', 's_high'], ...(here() ? [['near', 's_near']] : [])].map(([v, k]) => `<option value="${v}"${S.sort === v ? ' selected' : ''}>${esc(t(k))}</option>`).join('')}</select></div>
 <p class="note">${esc(t('n_deals', { n: list.length.toLocaleString('en-PK'), c: cityName(city()) }))}</p>
 ${list.length ? `<div class="grid">${list.slice(0, S.n).map(dealCard).join('')}</div>${list.length > S.n ? `<div class="more"><button class="btn soft" data-act="more">${esc(t('load_more'))}</button></div>` : ''}` : `<p class="empty">${esc(t('none'))}</p>`}`;
 }
@@ -497,7 +503,7 @@ async function allDeals(only) { const h = await getHome(); if (h) NEAR = new Map
 async function vCompare(arg) {
  const key = decodeURIComponent(arg || ''), st = STAPLES.find((x) => x[0] === key);
  const head = `<h1><b>${esc(t('cmp_h'))}</b></h1><p class="note" style="margin-top:-8px">${esc(t('cmp_p'))}</p>
-<form class="search" data-act="cmpq" style="margin:14px 0">${svg('search').replace('<svg', '<svg width="15" height="15"')}<input name="q" type="search" value="${esc(st ? '' : key)}" placeholder="${esc(t('cmp_ph'))}" aria-label="${esc(t('cmp_ph'))}"></form>
+<form class="search" data-act="cmpq" style="margin:14px 0">${svg('search').replace('<svg', '<svg width="15" height="15"')}<input name="q" data-ac="compare" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acfloat" type="search" value="${esc(st ? '' : key)}" placeholder="${esc(t('cmp_ph'))}" aria-label="${esc(t('cmp_ph'))}"></form>
 <p class="lbl">${esc(t('cmp_pick'))}</p><div class="chips" style="margin:8px 0 6px">${STAPLES.map((x) => `<a class="chip${x[0] === key ? ' on' : ''}" href="#/compare/${x[0]}">${esc(S.lang === 'ur' ? x[2] : x[1])}</a>`).join('')}</div>`;
  if (!key) return head;
  const all = await allDeals(st && st[5]), q = key.toLowerCase();
@@ -519,7 +525,7 @@ async function vFlyers() {
  const q = S.q.trim().toLowerCase(); let list = (rows || []).filter((f) => STORES[f[1]]);
  if (q) list = list.filter((f) => (f[2] + ' ' + sName(f[1])).toLowerCase().includes(q));
  return `<h1><b>${esc(t('fly_h'))}</b></h1><p class="note" style="margin-top:-8px">${esc(t('fly_p'))}</p>
-<div class="tools" style="margin-top:12px"><input id="flt" type="search" value="${esc(S.q)}" placeholder="${esc(t('fly_ph'))}" aria-label="${esc(t('fly_ph'))}"></div>
+<div class="tools" style="margin-top:12px"><input id="flt" data-ac="flyers" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acfloat" type="search" value="${esc(S.q)}" placeholder="${esc(t('fly_ph'))}" aria-label="${esc(t('fly_ph'))}"></div>
 <div class="fly">${list.slice(0, S.n).map(flyCard).join('')}</div>${list.length > S.n ? `<div class="more"><button class="btn soft" data-act="more">${esc(t('load_more'))}</button></div>` : ''}`;
 }
 const flyCard = (f) => `<a class="fcard" href="#/flyer/${esc(f[1])}/${encodeURIComponent(f[0])}">${logo(f[1])}<span class="tx"><span>${esc(f[2])}</span><small>${esc(t('n_items', { n: f[3] }))}${f[5] ? ' · ' + esc(t('up_to', { p: f[5] })) : ''}</small></span></a>`;
@@ -551,7 +557,7 @@ function header(r) {
  const cur = (p) => (r === p ? ' aria-current="page"' : '');
  document.getElementById('top').innerHTML = `<a class="brand" href="#/">Offer Bazaar</a>
 <a class="area" href="#/loc"><small>${esc(t('area'))}</small><b>${esc((area ? area + ', ' : '') + cityName(c))} ▾</b></a>
-<form class="search wide" role="search" data-act="search">${svg('search').replace('<svg', '<svg width="15" height="15"')}<input name="q" type="search" placeholder="${esc(t('search'))}" aria-label="${esc(t('search'))}" value="${esc(r === 'search' ? decodeURIComponent(location.hash.split('/')[2] || '') : '')}"></form>
+<form class="search wide" role="search" data-act="search">${svg('search').replace('<svg', '<svg width="15" height="15"')}<input name="q" data-ac="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acfloat" type="search" placeholder="${esc(t('search'))}" aria-label="${esc(t('search'))}" value="${esc(r === 'search' ? decodeURIComponent(location.hash.split('/')[2] || '') : '')}"></form>
 <nav class="nav"><a href="#/"${cur('home')}>${esc(t('home'))}</a><a href="#/deals"${cur('deals')}>${esc(t('deals'))}</a><a href="#/flyers"${cur('flyers')}>${esc(t('flyers'))}</a><a href="#/compare"${cur('compare')}>${esc(t('compare'))}</a><a href="#/medical"${cur('medical')}>${esc(t('medical'))}</a><a href="#/list"${cur('list')}>${esc(t('list'))}${LIST.length ? `<span class="badge">${LIST.length}</span>` : ''}</a><a href="#/more"${cur('more')}>${esc(t('more'))}</a></nav>
 <span style="flex:1" class="only-narrow"></span>
 <button class="pill ${S.lang === 'en' ? 'ur' : ''}" data-act="lang">${esc(t('lang'))}</button>
@@ -563,6 +569,57 @@ function header(r) {
  bmenu(false);
 }
 
+
+
+// ---------- suggestions for every search box (inputs marked data-ac) ----------
+const acBox = document.createElement('ul'); acBox.className = 'aclist acfloat'; acBox.id = 'acfloat'; acBox.setAttribute('role', 'listbox'); acBox.hidden = true; document.body.appendChild(acBox);
+let AF = { inp: null, kind: '', rows: [], idx: -1, seq: 0, t: 0, mute: false };
+const getTerms = () => get(`data/terms-${iso()}.json`);
+function acMatch(list, q, key, n) { const a = [], b = []; for (const it of list) { const v = key(it).toLowerCase(); if (v.startsWith(q)) { a.push(it); if (a.length >= n) break; } else if (b.length < n && (v.includes(' ' + q) || v.includes('-' + q) || v.includes('(' + q))) b.push(it); } return a.concat(b).slice(0, n); }
+async function acSuggest(kind, q) {
+ const terms = async (n) => acMatch((await getTerms()) || [], q, (x) => x[0], n).map(([w]) => ({ label: w, value: w }));
+ const local = (id) => (NEAR && NEAR.has && NEAR.has(id) ? 0 : 1);
+ const stores = (n, asValue) => { const seen = new Set(); return acMatch(Object.entries(STORES).sort((a, b) => local(a[0]) - local(b[0])), q, ([, v]) => v[0], n * 3).filter(([id, v]) => { const k = v[0].toLowerCase(); if (seen.has(k) || (!k.startsWith(q) && local(id))) return false; seen.add(k); return true; }).slice(0, n).map(([id, v]) => ({ label: v[0], sub: catName(v[1]), logo: id, ...(asValue ? { value: v[0] } : { href: '#/store/' + id }) })); };
+ const cats = (n) => acMatch(Object.keys(CATS).filter((k) => k !== 'mixed'), q, (k) => CATS[k][0] + ' | ' + CATS[k][1], n).map((k) => ({ label: catName(k), sub: t('all_cats'), href: '#/cat/' + k, dot: CATS[k][2] }));
+ if (kind === 'search') { const a = stores(3), b = cats(2); return a.concat(b, await terms(8 - a.length - b.length)); }
+ if (kind === 'deals') { const b = stores(2, true); return (await terms(8 - b.length)).concat(b); }
+ if (kind === 'compare') { const a = acMatch(STAPLES, q, (x) => x[1] + ' | ' + x[2], 4).map((x) => ({ label: S.lang === 'ur' ? x[2] : x[1], sub: t('compare'), href: '#/compare/' + x[0] })); return a.concat(await terms(8 - a.length)); }
+ if (kind === 'flyers') { const rows = (await get(`data/flyers-${iso()}.json`)) || [], seen = new Set(), names = []; for (const f of rows) for (const n of [sName(f[1]), f[2]]) if (n && !seen.has(n)) { seen.add(n); names.push(n); } return acMatch(names, q, (x) => x, 8).map((n) => ({ label: n, value: n })); }
+ return [];
+}
+function acPlace() { if (!AF.inp || acBox.hidden) return; const r = (AF.inp.closest('form.search') || AF.inp).getBoundingClientRect(); acBox.style.right = 'auto'; acBox.style.top = r.bottom + 4 + 'px'; acBox.style.left = Math.max(8, Math.min(r.left, innerWidth - Math.max(r.width, 240) - 8)) + 'px'; acBox.style.width = Math.max(r.width, 240) + 'px'; }
+function acHide() { acBox.hidden = true; AF.idx = -1; if (AF.inp) { AF.inp.setAttribute('aria-expanded', 'false'); AF.inp.removeAttribute('aria-activedescendant'); } }
+async function acRun(inp) {
+ const q = inp.value.trim().toLowerCase(), seq = ++AF.seq; AF.inp = inp; AF.kind = inp.dataset.ac;
+ if (q.length < 2) return acHide();
+ if (!Object.keys(STORES).length) STORES = (await getStores()) || {};
+ const rows = await acSuggest(AF.kind, q); if (seq !== AF.seq) return;
+ AF.rows = rows; AF.idx = -1; if (!rows.length) return acHide();
+ const hl = (n) => { const i = n.toLowerCase().indexOf(q); return i < 0 ? esc(n) : esc(n.slice(0, i)) + '<mark>' + esc(n.slice(i, i + q.length)) + '</mark>' + esc(n.slice(i + q.length)); };
+ acBox.innerHTML = rows.map((r, i) => `<li role="option" id="af${i}" data-i="${i}" aria-selected="false">${r.logo ? logo(r.logo, 'ico') : r.dot ? `<span class="ico" style="background:${r.dot}"></span>` : `<span class="ico">${svg('search').replace('<svg', '<svg width="13" height="13"')}</span>`}<span class="lab">${hl(r.label)}</span>${r.sub ? `<small>${esc(r.sub)}</small>` : ''}</li>`).join('');
+ acBox.hidden = false; inp.setAttribute('aria-expanded', 'true'); acPlace();
+}
+function acChoose(i) {
+ const r = AF.rows[i], inp = AF.inp; acHide(); if (!r || !inp) return;
+ if (r.href) { inp.value = ''; inp.blur(); location.hash = r.href; return; }
+ inp.value = r.value;
+ if (inp.form) { inp.blur(); inp.form.requestSubmit(); return; }
+ AF.mute = true; inp.dispatchEvent(new Event('input', { bubbles: true })); AF.mute = false;
+}
+document.addEventListener('input', (e) => { const inp = e.target; if (!inp.dataset || !inp.dataset.ac || AF.mute) return; clearTimeout(AF.t); AF.t = setTimeout(() => acRun(inp), 120); });
+document.addEventListener('keydown', (e) => {
+ const inp = e.target; if (!inp.dataset || !inp.dataset.ac || acBox.hidden) return; const n = AF.rows.length;
+ if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); AF.idx = (AF.idx + (e.key === 'ArrowDown' ? 1 : -1) + n) % n; acBox.querySelectorAll('li').forEach((li, i) => li.setAttribute('aria-selected', i === AF.idx)); inp.setAttribute('aria-activedescendant', 'af' + AF.idx); }
+ else if (e.key === 'Enter') { if (AF.idx >= 0) { e.preventDefault(); acChoose(AF.idx); } else acHide(); }
+ else if (e.key === 'Escape') acHide();
+});
+acBox.addEventListener('mousedown', (e) => { e.preventDefault(); const li = e.target.closest('li[data-i]'); if (li) acChoose(+li.dataset.i); });
+document.addEventListener('mousedown', (e) => { if (!acBox.hidden && !e.target.closest('#acfloat,[data-ac]')) acHide(); });
+document.addEventListener('focusout', (e) => { if (e.target.dataset && e.target.dataset.ac) setTimeout(() => { const a = document.activeElement; if (!(a && a.dataset && a.dataset.ac)) acHide(); }, 150); });
+addEventListener('scroll', acPlace, { passive: true }); addEventListener('resize', acPlace);
+addEventListener('hashchange', acHide);
+// a live filter re-draws the page; keep the list under the new copy of the box
+function acReanchor() { if (acBox.hidden) return; const n = document.querySelector(`[data-ac="${AF.kind}"]`); if (n && document.activeElement === n) { AF.inp = n; n.setAttribute('aria-expanded', 'true'); acPlace(); } else acHide(); }
 
 // ---------- area suggestions on the location screen ----------
 let AREA_PICK = null, acIdx = -1, acRows = [];
@@ -624,7 +681,7 @@ async function render() {
  const html = await (views[r] || vHome)();
  if (seq !== renderSeq) return;
  app.innerHTML = html;
- const f = document.getElementById('flt'); if (f && S.focusFlt) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); }
+ const f = document.getElementById('flt'); if (f && S.focusFlt) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); acReanchor(); }
 }
 addEventListener('hashchange', () => { S.n = 40; S.q = ''; window.scrollTo(0, 0); render(); });
 document.addEventListener('click', (e) => {

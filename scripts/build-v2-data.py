@@ -103,6 +103,15 @@ for c in CITIES:
         if pct(o) < 10 or pct(o) > 85 or per.get(o['storeId'], 0) >= 3: continue
         per[o['storeId']] = per.get(o['storeId'], 0) + 1; top.append(deal(k, o, end, cities))
         if len(top) >= 60: break
+    # search suggestions: common words and two-word phrases in this city's deal titles
+    import re as _re2
+    STOP = set('the and for with from pack pcs piece pieces new free off sale size inch inches gram grams ltr litre liter set box per one two buy get best quality original only all men women kids baby'.split())
+    cnt = {}
+    for _, o, _, _ in here:
+        w = [x for x in _re2.findall(r"[a-z][a-z'&-]+[a-z]", (o.get('title') or '').lower()) if len(x) >= 3 and x not in STOP and not _re2.fullmatch(r"(ml|kg|gm|gms|ltr|mah|pcs)", x)]
+        for t in set(w + [w[j] + ' ' + w[j + 1] for j in range(len(w) - 1)]): cnt[t] = cnt.get(t, 0) + 1
+    terms = sorted(((t, n) for t, n in cnt.items() if n >= (2 if ' ' in t else 3)), key=lambda x: -x[1])[:2500]
+    dump(os.path.join(OUT, f'terms-{iso}.json'), [[t, n] for t, n in terms])
     med = load(f'medical/med-{iso}.json', {'rows': []})
     dump(os.path.join(OUT, f'home-{iso}.json'), {'city': c, 'at': today, 'total': len(here), 'counts': counts, 'top': top, 'near': near,
          'fuel': fuel, 'cards': len(cards[c]), 'med': len(med.get('rows') or [])})
