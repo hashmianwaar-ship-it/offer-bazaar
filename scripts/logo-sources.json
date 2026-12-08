@@ -3,7 +3,13 @@
  "logos": {
   "alfatah": "https://alfatah.pk/cdn/shop/t/39/assets/logo.png",
   "naheed": "https://media.naheed.pk/logo/stores/1/websitelogo_comp.png",
-  "carrefour-pk": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Carrefour_logo.svg/320px-Carrefour_logo.svg.png"
+  "carrefour-pk": "https://cdnprod.mafretailproxy.com/mafrp-web/assets/en/images/default/logo.svg",
+  "b-telemart-pk": "https://www.telex.pk/cdn/shop/files/telex-logo-white.png?v=1788424998",
+  "web-mamaorganic-pk": "https://mamaorganic.pk/cdn/shop/files/Mamaorganic_Logo_a6943631-b769-4abd-a26d-909ffcc8c69c.png?v=1728569474",
+  "web-funoonstationers-pk": "https://funoonstationers.pk/cdn/shop/files/Logo_cb230b43-3241-4d2d-b186-9d32675dd0a8.png?v=1768160451",
+  "web-bellabags-pk": "https://bellabags.pk/cdn/shop/files/Black_White_Modern_Letter_B_Logo.png?v=1753354741",
+  "b-odeez-pk": "https://odeez.pk/cdn/shop/files/Odeez_logo_-_HD_2.png?v=1719156710",
+  "b-saya-pk": "https://saya.pk/cdn/shop/files/SAYA-LOGO-SHOPIFY-STORE-BLACK.png?v=1721719055"
  },
  "skip": [],
  "reject": {

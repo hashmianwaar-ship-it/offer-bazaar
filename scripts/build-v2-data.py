@@ -31,7 +31,44 @@ for k, o in D['offers'].items():
     em = [c for c in (o.get('emirates') or []) if c in CIDX]
     cities = 0 if (not em or len(set(em)) >= len(CITIES)) else sorted(CIDX[c] for c in set(em))
     live.append((k, o, end, cities))
-deal = lambda k, o, end, cities: [k, o['storeId'], o['title'], o.get('now'), o.get('was') if (o.get('was') or 0) > (o.get('now') or 0) else None, o.get('unit') or '', o.get('url') or '', end, cities]
+
+# ---- product names: one tidy format everywhere (Title Case, sizes as "500 ml", "1 kg", "2 L") ----
+import html as _html, re as _rt
+ACR = set('LED LCD OLED AMOLED IPS USB HD UHD FHD QHD AC DC TV PC UHT RAM SSD HDD BT UV SPF OTG HDMI LPG UPS CCTV DSLR ABS PVC XS XL XXL XXXL BBQ DIY VIP GPS NFC SIM ATM EMI PTA ID RGB CPU GPU MAH IPL HEPA BBA ISO EU UK USA UAE PK II III IV DVD CD MP3 MP4 WIFI 4G 5G LTE PU PVC NM'.split())
+SMALL = set('a an and of the for with in on to by or at as from per'.split())
+def _word(w, first):
+    if not w: return w
+    core = _rt.sub(r'[^A-Za-z0-9]', '', w)
+    if core.upper() in ACR and core.isalpha(): return w.upper()
+    if _rt.search(r'\d', w): return w.upper()              # model numbers, 24X7, 45W
+    if core.isalpha() and len(core) <= 4 and not _rt.search(r'[aeiouyAEIOUY]', core): return w.upper()   # FF, DTS, PC
+    lw = w.lower()
+    if not first and lw in SMALL: return lw
+    return _rt.sub(r"[A-Za-z]+('[a-z]+)?", lambda m: m.group(0)[0].upper() + m.group(0)[1:].lower(), lw)
+def tidy_title(t):
+    t = _html.unescape(str(t or ''))
+    t = _rt.sub(r'[\U0001F000-\U0001FFFF☀-➿️]', '', t)          # emoji
+    t = _rt.sub(r'^\s*[A-Z]\s*\|\s*', '', t)                                    # "C | " store prefixes
+    t = _rt.sub(r'\s+', ' ', t).strip(' -–|,.;:')
+    letters = [c for c in t if c.isalpha() and c.isascii()]
+    if letters and (sum(c.isupper() for c in letters) / len(letters) > .75 or sum(c.islower() for c in letters) == len(letters)):
+        parts = t.split(' '); t = ' '.join(_word(w, i == 0) for i, w in enumerate(parts))
+    else: t = ' '.join(_word(w, i == 0) if _rt.fullmatch(r"[a-z]+('[a-z]+)?[,.:;!?)]?|\([a-z]+", w) else w for i, w in enumerate(t.split(' ')))
+    # sizes
+    t = _rt.sub(r'(\d)\s*(ml|mls|millilitres?)\b', r'\1 ml', t, flags=_rt.I)
+    t = _rt.sub(r'(\d)\s*(ltrs?|litres?|liters?|lt|l)\b', r'\1 L', t, flags=_rt.I)
+    t = _rt.sub(r'(\d)\s*(kgs?|kilograms?)\b', r'\1 kg', t, flags=_rt.I)
+    t = _rt.sub(r'(\d)\s*(gms?|grams?|gr|g)\b', r'\1 g', t, flags=_rt.I)
+    t = _rt.sub(r'(\d)\s*(pcs|pieces?|pc)\b', r'\1 pcs', t, flags=_rt.I)
+    t = _rt.sub(r'\b(pack of)\b', 'Pack of', t, flags=_rt.I)
+    # long shop codes at the end, e.g. "(AWMTSDRB001)", "- WWTS-01"
+    t2 = _rt.sub(r'\s*[-–(]*\s*\(?\b(?=[A-Z0-9/-]*\d)(?=[A-Z0-9/-]*[A-Z])[A-Z0-9/-]{6,}\)?\s*$', '', t).strip(' -–(,.')
+    if len(t2.split()) >= 2: t = t2
+    t = _rt.sub(r'([!?.])\s+[A-Za-z]$', r'\1', t)
+    t = _rt.sub(r'\s+([,.)])', r'\1', t)
+    if t and t.split(' ')[0].islower(): t = t[0].upper() + t[1:]
+    return t or str(t)
+deal = lambda k, o, end, cities: [k, o['storeId'], tidy_title(o['title']), o.get('now'), o.get('was') if (o.get('was') or 0) > (o.get('now') or 0) else None, o.get('unit') or '', o.get('url') or '', end, cities]
 pct = lambda o: round(100 * (o['was'] - o['now']) / o['was']) if (o.get('was') or 0) > (o.get('now') or 0) > 0 else 0
 inCity = lambda cities, i: cities == 0 or i in cities
 
@@ -67,7 +104,7 @@ cards = {c: [] for c in CITIES}
 for k, o in (C.get('offers') or {}).items():
     if o.get('end') and o['end'] < today: continue
     st = (C.get('stores') or {}).get(o.get('storeId')) or S.get(o.get('storeId')) or {}
-    row = [o.get('bank') or '', o.get('card') or '', o.get('title') or '', st.get('name') or '', o.get('svc') or o.get('cat') or '', o.get('end') or '', o.get('url') or '']
+    row = [o.get('bank') or '', o.get('card') or '', tidy_title(o.get('title')) or '', st.get('name') or '', o.get('svc') or o.get('cat') or '', o.get('end') or '', o.get('url') or '']
     for c in (o.get('emirates') or CITIES):
         if c in cards: cards[c].append(row)
 for c, rows in cards.items(): dump(os.path.join(OUT, f'cards-{ISO[c]}.json'), rows)
@@ -78,7 +115,7 @@ for c in CITIES:
     for k, o, end, cities in live:
         if not inCity(cities, i) or o['storeId'] not in stores: continue
         fid = o.get('flyerId') or ''; f = FL.get(fid) or {}
-        x = fl.setdefault(fid, [fid, o['storeId'], f.get('title') or stores[o['storeId']][0], 0, end, 0])
+        x = fl.setdefault(fid, [fid, o['storeId'], tidy_title(f.get('title')) or stores[o['storeId']][0], 0, end, 0])
         x[3] += 1; x[4] = max(x[4], end or ''); x[5] = max(x[5], pct(o))
     rows = sorted(fl.values(), key=lambda r: (-r[3]))
     dump(os.path.join(OUT, f'flyers-{ISO[c]}.json'), rows)
