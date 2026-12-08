@@ -110,3 +110,22 @@ total = sum(os.path.getsize(p) for p in glob.glob(os.path.join(OUT, '**', '*.jso
 home = os.path.getsize(os.path.join(OUT, 'home-PK-KHI.json'))
 print(f'v2 data: {len(stores)} stores, {len(live)} live deals, {len(bycat)} categories, {len(os.listdir(os.path.join(OUT, "s")))} store files; '
       f'Karachi home file {home / 1024:.0f} KB, stores list {os.path.getsize(os.path.join(OUT, "stores.json")) / 1024:.0f} KB, all files {total / 1e6:.1f} MB')
+
+# area names per city for the location screen's suggestions (OpenStreetMap, from areas.json)
+try:
+    import re as _re
+    _ar = json.load(open(os.path.join(ROOT, 'areas.json'))).get('ems', {})
+    for c, rows in _ar.items():
+        if c not in ISO: continue
+        seen, out = set(), []
+        for r in rows:
+            n = _re.sub(r'\s+', ' ', str(r[0])).strip(' :,-')
+            if len(n) < 3 or not _re.search(r'[A-Za-z]{2}', n) or _re.fullmatch(r'[\d\s,/-]+', n): continue
+            k = n.lower()
+            if k in seen: continue
+            seen.add(k); out.append([n, r[1] or '', round(r[2], 4), round(r[3], 4)])
+        out.sort(key=lambda x: x[0].lower())
+        dump(os.path.join(OUT, f'areas-{ISO[c]}.json'), out)
+    print('areas:', {c: len(v) for c, v in _ar.items()})
+except Exception as _e:
+    print('areas skipped:', _e)

@@ -169,6 +169,18 @@ body{overflow-x:clip}
 
 
 
+
+/* phones zoom in when a text box is under 16px, so keep inputs at 16px on touch screens */
+@media (pointer:coarse){input,select,textarea,.field{font-size:16px!important}}
+.ctab[hidden],.btab[hidden]{display:none!important}
+/* area suggestions */
+.acwrap{position:relative}
+.aclist{position:absolute;inset-inline:0;top:calc(100% + 4px);z-index:40;margin:0;padding:6px;list-style:none;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(27,34,48,.16);max-height:260px;overflow-y:auto}
+.aclist[hidden]{display:none}
+.aclist li{padding:9px 10px;border-radius:10px;font-size:13.5px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;color:var(--ink)}
+.aclist li small{color:var(--mut);font-size:12px}
+.aclist li[aria-selected=true],.aclist li:hover{background:var(--bg)}
+.aclist mark{background:none;color:var(--pri);font-weight:600}
 /* SOS: compact emergency numbers and folding sections */
 .emg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 18px}
 .emg a{display:flex;flex-direction:column;gap:1px;padding:9px 10px;border-radius:12px;background:var(--card);color:var(--ink);line-height:1.25}
@@ -241,7 +253,7 @@ const CATS = { groc: ['Grocery', 'گروسری', '#e3f1ea'], fresh: ['Fresh food
 const T = {
  en: { area: 'Your area', near_you: 'Near you', search: 'Search stores, products, brands', home: 'Home', deals: 'Deals', map: 'Nearby', more: 'More', sos: 'SOS', h1a: 'Everything nearby,', h1b: 'at a glance',
   top_deal: 'TOP DEAL NEAR YOU', petrol: 'Petrol today', diesel: 'Diesel', cards: 'Bank card offers', cards_v: '{n} offers', cards_none: 'See all', medical: 'Medical care', med_v: '{n} places', stores_near: 'Stores near you', within: '{n} within 2 km', in_city: '{n} in {c}',
-  closest: 'Closest to you', open_map: 'All stores', browse: 'Categories', all_cats: 'All categories', cats_open: 'Open categories', cats_close: 'Close categories', menu: 'Menu', menu_close: 'Close menu', sos_near: 'Nearest help', open_all: 'Open all', close_all: 'Close all', deals_near: 'Deals near you', see_all: 'See all', offers: '{n} offers', km: '{n} km', online: 'Online',
+  closest: 'Closest to you', open_map: 'All stores', browse: 'Categories', all_cats: 'All categories', cats_open: 'Open categories', cats_close: 'Close categories', menu: 'Menu', menu_close: 'Close menu', ac_none: 'No match. You can still type your area.', sos_near: 'Nearest help', open_all: 'Open all', close_all: 'Close all', deals_near: 'Deals near you', see_all: 'See all', offers: '{n} offers', km: '{n} km', online: 'Online',
   loc_h1a: 'Where should we', loc_h1b: 'look for deals?', loc_p: 'We’ll show offers, stores and services closest to you first. You can change it any time.', use_gps: 'Use my current location', use_gps_s: 'Most accurate: nearest stores and deals', or_city: 'OR CHOOSE A CITY', your_area: 'Your area (optional)', area_ph: 'e.g. Gulshan-e-Iqbal, DHA, Clifton', show_in: 'Show deals in {c}', skip: 'Skip for now', locating: 'Finding you…', gps_fail: 'Couldn’t get your location. Please choose a city.',
   sort: 'Sort', s_disc: 'Biggest discount', s_low: 'Lowest price', s_high: 'Highest price', s_near: 'Nearest store', filter_ph: 'Filter these deals', n_deals: '{n} deals in {c}', load_more: 'Show more', loading: 'Loading…', none: 'Nothing found.',
   visit: 'Visit website', directions: 'Directions to nearest branch', call: 'Call', branches: 'Branches', store_deals: 'Deals', no_deals: 'No live deals right now.', ends: 'ends {d}', results: 'Results for “{q}”', stores: 'Stores', searching: 'Searching all deals…',
@@ -254,7 +266,7 @@ const T = {
   k_hospital: 'Hospitals', k_clinic: 'Clinics', k_lab: 'Labs', k_pharmacy: 'Pharmacies', k_supply: 'Medical equipment', k_optician: 'Opticians', k_all: 'All', preview: 'Preview of the new Offer Bazaar' },
  ur: { area: 'آپ کا علاقہ', near_you: 'آپ کے قریب', search: 'اسٹور، پراڈکٹ یا برانڈ تلاش کریں', home: 'ہوم', deals: 'آفرز', map: 'قریب', more: 'مزید', sos: 'SOS', h1a: 'سب کچھ آپ کے قریب،', h1b: 'ایک نظر میں',
   top_deal: 'قریب ترین بہترین آفر', petrol: 'آج پیٹرول', diesel: 'ڈیزل', cards: 'بینک کارڈ آفرز', cards_v: '{n} آفرز', cards_none: 'سب دیکھیں', medical: 'طبی سہولیات', med_v: '{n} جگہیں', stores_near: 'قریبی اسٹورز', within: '2 کلومیٹر میں {n}', in_city: '{c} میں {n}',
-  closest: 'سب سے قریب', open_map: 'تمام اسٹورز', browse: 'زمرے', all_cats: 'تمام زمرے', cats_open: 'زمرے کھولیں', cats_close: 'زمرے بند کریں', menu: 'مینو', menu_close: 'مینو بند کریں', sos_near: 'قریب ترین مدد', open_all: 'سب کھولیں', close_all: 'سب بند کریں', deals_near: 'قریبی آفرز', see_all: 'سب دیکھیں', offers: '{n} آفرز', km: '{n} کلومیٹر', online: 'آن لائن',
+  closest: 'سب سے قریب', open_map: 'تمام اسٹورز', browse: 'زمرے', all_cats: 'تمام زمرے', cats_open: 'زمرے کھولیں', cats_close: 'زمرے بند کریں', menu: 'مینو', menu_close: 'مینو بند کریں', ac_none: 'کوئی مطابقت نہیں۔ آپ اپنا علاقہ لکھ سکتے ہیں۔', sos_near: 'قریب ترین مدد', open_all: 'سب کھولیں', close_all: 'سب بند کریں', deals_near: 'قریبی آفرز', see_all: 'سب دیکھیں', offers: '{n} آفرز', km: '{n} کلومیٹر', online: 'آن لائن',
   loc_h1a: 'ہم آفرز', loc_h1b: 'کہاں تلاش کریں؟', loc_p: 'ہم آپ کے قریب ترین آفرز، اسٹورز اور سہولیات پہلے دکھائیں گے۔ آپ اسے کبھی بھی بدل سکتے ہیں۔', use_gps: 'میری موجودہ لوکیشن استعمال کریں', use_gps_s: 'سب سے درست: قریب ترین اسٹورز اور آفرز', or_city: 'یا شہر منتخب کریں', your_area: 'آپ کا علاقہ (اختیاری)', area_ph: 'مثلاً گلشنِ اقبال، ڈی ایچ اے، کلفٹن', show_in: '{c} میں آفرز دکھائیں', skip: 'ابھی نہیں', locating: 'لوکیشن معلوم کی جا رہی ہے…', gps_fail: 'لوکیشن نہیں مل سکی۔ براہِ کرم شہر منتخب کریں۔',
   sort: 'ترتیب', s_disc: 'سب سے زیادہ رعایت', s_low: 'کم قیمت پہلے', s_high: 'زیادہ قیمت پہلے', s_near: 'قریب ترین اسٹور', filter_ph: 'ان آفرز میں تلاش کریں', n_deals: '{c} میں {n} آفرز', load_more: 'مزید دکھائیں', loading: 'لوڈ ہو رہا ہے…', none: 'کچھ نہیں ملا۔',
   visit: 'ویب سائٹ دیکھیں', directions: 'قریب ترین برانچ کا راستہ', call: 'کال کریں', branches: 'برانچیں', store_deals: 'آفرز', no_deals: 'اس وقت کوئی آفر نہیں۔', ends: '{d} تک', results: '“{q}” کے نتائج', stores: 'اسٹورز', searching: 'تمام آفرز میں تلاش…',
@@ -334,7 +346,8 @@ function vLocation() {
 <p id="gpsmsg" class="note" role="status"></p>
 <span class="lbl">${esc(t('or_city'))}</span>
 <div class="cities">${CITY_LIST.map((c) => `<button data-act="city" data-v="${c}" class="${cur === c ? 'on' : ''}" aria-pressed="${cur === c}">${esc(cityName(c))}</button>`).join('')}</div>
-<label class="note" style="display:flex;flex-direction:column;gap:4px;font-size:12px">${esc(t('your_area'))}<input class="field" id="areain" value="${esc((S.loc && S.loc.area) || '')}" placeholder="${esc(t('area_ph'))}"></label>
+<label class="note" for="areain" style="font-size:12px;margin-bottom:-6px">${esc(t('your_area'))}</label>
+<div class="acwrap"><input class="field" id="areain" value="${esc((S.loc && S.loc.area) || '')}" placeholder="${esc(t('area_ph'))}" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="aclist"><ul class="aclist" id="aclist" role="listbox" hidden></ul></div>
 <button class="btn go" data-act="locgo">${esc(t('show_in', { c: cityName(S.pick || cur || 'Karachi') }))}</button>
 <a href="#/" data-act="skip" class="note skipl">${esc(t('skip'))}</a></div>`;
 }
@@ -550,6 +563,32 @@ function header(r) {
  bmenu(false);
 }
 
+
+// ---------- area suggestions on the location screen ----------
+let AREA_PICK = null, acIdx = -1, acRows = [];
+const pickCity = () => S.pick || (S.loc && S.loc.city) || 'Karachi';
+async function acShow(q) {
+ const ul = document.getElementById('aclist'), inp = document.getElementById('areain'); if (!ul) return;
+ q = q.trim().toLowerCase(); acIdx = -1;
+ if (q.length < 2) { ul.hidden = true; inp.setAttribute('aria-expanded', 'false'); return; }
+ const all = (await get(`data/areas-${CITIES[pickCity()][0]}.json`)) || [];
+ const starts = [], has = [];
+ for (const r of all) { const n = r[0].toLowerCase(), u = r[1]; if (n.startsWith(q) || (u && u.startsWith(q))) starts.push(r); else if (n.includes(' ' + q) || n.includes(q) || (u && u.includes(q))) has.push(r); if (starts.length >= 8) break; }
+ acRows = starts.concat(has).slice(0, 8);
+ const hl = (n) => { const i = n.toLowerCase().indexOf(q); return i < 0 ? esc(n) : esc(n.slice(0, i)) + '<mark>' + esc(n.slice(i, i + q.length)) + '</mark>' + esc(n.slice(i + q.length)); };
+ ul.innerHTML = acRows.length ? acRows.map((r, i) => `<li role="option" id="ac${i}" data-i="${i}" aria-selected="false"><span>${hl(r[0])}</span>${r[1] ? `<small>${esc(r[1])}</small>` : ''}</li>`).join('') : `<li aria-disabled="true"><small>${esc(t('ac_none'))}</small></li>`;
+ ul.hidden = false; inp.setAttribute('aria-expanded', 'true');
+}
+function acPick(i) { const r = acRows[i]; if (!r) return; const inp = document.getElementById('areain'); inp.value = S.lang === 'ur' && r[1] ? r[1] : r[0]; AREA_PICK = { name: inp.value, lat: r[2], lng: r[3], city: pickCity() }; document.getElementById('aclist').hidden = true; inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant'); }
+document.addEventListener('input', (e) => { if (e.target.id === 'areain') { AREA_PICK = null; acShow(e.target.value); } });
+document.addEventListener('keydown', (e) => {
+ if (e.target.id !== 'areain') return; const ul = document.getElementById('aclist'); if (ul.hidden) return;
+ const lis = ul.querySelectorAll('li[role=option]');
+ if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); acIdx = (acIdx + (e.key === 'ArrowDown' ? 1 : -1) + lis.length) % lis.length; lis.forEach((li, i) => li.setAttribute('aria-selected', i === acIdx)); e.target.setAttribute('aria-activedescendant', 'ac' + acIdx); lis[acIdx] && lis[acIdx].scrollIntoView({ block: 'nearest' }); }
+ else if (e.key === 'Enter' && acIdx >= 0) { e.preventDefault(); acPick(acIdx); }
+ else if (e.key === 'Escape') { ul.hidden = true; e.target.setAttribute('aria-expanded', 'false'); }
+});
+document.addEventListener('mousedown', (e) => { const li = e.target.closest('#aclist li[data-i]'); if (li) { e.preventDefault(); acPick(+li.dataset.i); } else if (!e.target.closest('.acwrap')) { const ul = document.getElementById('aclist'); if (ul) ul.hidden = true; } });
 // ---------- bottom menu ----------
 function bmenu(on) { const bt = document.getElementById('btab'), nv = document.getElementById('bnav'); if (!bt) return; bt.setAttribute('aria-expanded', on); nv.classList.toggle('open', on); bt.setAttribute('aria-label', t(on ? 'menu_close' : 'menu')); }
 document.addEventListener('click', (e) => { if (document.getElementById('bnav').classList.contains('open') && !e.target.closest('#bnav,#btab')) bmenu(false); }, true);
@@ -595,8 +634,8 @@ document.addEventListener('click', (e) => {
  if (a === 'bmenu') { bmenu(b.getAttribute('aria-expanded') !== 'true'); return; }
  if (a === 'cats') { catsOpen(document.getElementById('ctab').getAttribute('aria-expanded') !== 'true'); return; }
  if (a === 'lang') { S.lang = S.lang === 'en' ? 'ur' : 'en'; save(); render(); }
- else if (a === 'city') { e.preventDefault(); S.pick = b.dataset.v; document.querySelectorAll('.cities button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); const go = document.querySelector('[data-act=locgo]'); if (go) go.textContent = t('show_in', { c: cityName(S.pick) }); }
- else if (a === 'locgo') { const c = S.pick || (S.loc && S.loc.city) || 'Karachi'; const same = S.loc && S.loc.city === c; S.loc = { city: c, area: (document.getElementById('areain') || {}).value || '', lat: same ? S.loc.lat : null, lng: same ? S.loc.lng : null }; S.pick = null; save(); location.hash = '#/'; }
+ else if (a === 'city') { e.preventDefault(); S.pick = b.dataset.v; AREA_PICK = null; const ai = document.getElementById('areain'); if (ai && (!S.loc || S.loc.city !== S.pick)) ai.value = ''; const al = document.getElementById('aclist'); if (al) al.hidden = true; document.querySelectorAll('.cities button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); const go = document.querySelector('[data-act=locgo]'); if (go) go.textContent = t('show_in', { c: cityName(S.pick) }); }
+ else if (a === 'locgo') { const c = S.pick || (S.loc && S.loc.city) || 'Karachi'; const same = S.loc && S.loc.city === c; const av = ((document.getElementById('areain') || {}).value || '').trim(); const ap = AREA_PICK && AREA_PICK.city === c && AREA_PICK.name === av ? AREA_PICK : null; S.loc = { city: c, area: av, lat: ap ? ap.lat : same && (!av || av === S.loc.area) ? S.loc.lat : null, lng: ap ? ap.lng : same && (!av || av === S.loc.area) ? S.loc.lng : null }; S.pick = null; save(); location.hash = '#/'; }
  else if (a === 'skip') { if (!S.loc) { S.loc = { city: 'Karachi', area: '', lat: null, lng: null }; save(); } }
  else if (a === 'gps') {
   const msg = document.getElementById('gpsmsg'); msg.textContent = t('locating');
