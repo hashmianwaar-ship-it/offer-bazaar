@@ -8,10 +8,10 @@
 <title>Offer Bazaar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Noto+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Noto+Sans+Arabic:wght@300;400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600&family=Noto+Nastaliq+Urdu:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* Offer Bazaar v2 · Bento. Light pastel tiles, Geist for English, Noto Sans Arabic for Urdu. One file: markup, style, script. */
-:root{--bg:#f6f7fb;--card:#fff;--ink:#1b2230;--mut:#5d6878;--line:#e6e9f0;--pri:#2c5a86;--dark:#1b2230;--mint:#e3f1ea;--mintk:#2f6f57;--sky:#e4ecf8;--peach:#fbeadf;--peachk:#9e4a38;--lilac:#ece8f6;--lilack:#5e4e8c;--sun:#fff4cf;--tag:#f5c46b;--sos:#c0392b;--r:22px}
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1b2230;--mut:#5d6878;--line:#e6e9f0;--pri:#2c5a86;--head:#1f4b5c;--hfont:'Bricolage Grotesque',Geist,system-ui,sans-serif;--dark:#1b2230;--mint:#e3f1ea;--mintk:#2f6f57;--sky:#e4ecf8;--peach:#fbeadf;--peachk:#9e4a38;--lilac:#ece8f6;--lilack:#5e4e8c;--sun:#fff4cf;--tag:#f5c46b;--sos:#c0392b;--r:22px}
 *{box-sizing:border-box;min-width:0}
 :root{--gap:12px;--sec:24px;--fs-xs:11px;--fs-sm:12.5px;--fs-md:14px;--fs-lg:16px;--fs-xl:20px;--fs-h3:24px;--fs-h2:18px;--fs-h1:27px}
 html[lang=ur]{--fs-xs:12px;--fs-sm:13.5px;--fs-md:15px;--fs-lg:17px}
@@ -219,6 +219,30 @@ body{overflow-x:clip}
 .btab .badge{position:static}
 @media (min-width:1000px){.btab{display:none}}
 @media (prefers-reduced-motion:reduce){.bnav,.btab,.btab svg{transition:none}}
+
+/* headlines: their own typeface and colour, so they stand apart from body text */
+h1,h2,.cside h2,.fold summary,.wm{font-family:var(--hfont);color:var(--head)}
+h1{font-weight:400;letter-spacing:-.025em}
+h1 b{font-weight:600}
+h2{font-weight:600;letter-spacing:-.01em}
+html[lang=ur]{--hfont:'Noto Nastaliq Urdu','Noto Sans Arabic',serif}
+html[lang=ur] h1,html[lang=ur] h2,html[lang=ur] .cside h2,html[lang=ur] .fold summary{letter-spacing:0;line-height:2;font-weight:500}
+html[lang=ur] h1 b{font-weight:600}
+html[lang=ur] .sech{align-items:center}
+/* boxes of the same kind are the same size */
+.deal .st{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deal .nm{min-height:2.6em}
+.deal>a{height:100%}
+.deal .bd{flex:1}
+.deal .pr{margin-top:auto;padding-top:2px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.deal .pr b,.deal .pr s{unicode-bidi:isolate;white-space:nowrap}
+.deal .pr s{margin-inline-start:0}
+.fcard{min-height:76px}
+.fcard .tx span{min-height:2.6em}
+.bento .tile:not(.big){min-height:76px}
+html[lang=ur] .bento .tile:not(.big){min-height:86px}
+.emg a{min-height:62px;justify-content:center}
+@media (min-width:700px){.bento{grid-auto-rows:1fr}}
 /* category side panel: an arrow tab on the edge opens it (left in English, right in Urdu) */
 .ctab{position:fixed;inset-inline-start:0;top:50%;transform:translateY(-50%);z-index:35;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 6px;border:0;border-start-end-radius:14px;border-end-end-radius:14px;background:var(--dark);color:#fff;box-shadow:0 6px 20px rgba(27,34,48,.18);cursor:pointer;transition:inset-inline-start .25s ease}
 .ctab .lab{writing-mode:vertical-rl;transform:rotate(180deg);font-size:var(--fs-xs);letter-spacing:.04em}

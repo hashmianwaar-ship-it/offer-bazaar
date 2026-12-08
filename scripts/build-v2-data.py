@@ -67,6 +67,7 @@ def tidy_title(t):
     t = _rt.sub(r'([!?.])\s+[A-Za-z]$', r'\1', t)
     t = _rt.sub(r'\s+([,.)])', r'\1', t)
     if t and t.split(' ')[0].islower(): t = t[0].upper() + t[1:]
+    t = _rt.sub(r'(\d) (ml|L|kg|g|pcs)\b', '\\1\u00a0\\2', t)   # keep "1 kg" on one line
     return t or str(t)
 deal = lambda k, o, end, cities: [k, o['storeId'], tidy_title(o['title']), o.get('now'), o.get('was') if (o.get('was') or 0) > (o.get('now') or 0) else None, o.get('unit') or '', o.get('url') or '', end, cities]
 pct = lambda o: round(100 * (o['was'] - o['now']) / o['was']) if (o.get('was') or 0) > (o.get('now') or 0) > 0 else 0
