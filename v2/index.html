@@ -168,6 +168,23 @@ body{overflow-x:clip}
 .top.slim ~ main.wrap{padding-bottom:12px}
 
 
+
+/* SOS: compact emergency numbers and folding sections */
+.emg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 18px}
+.emg a{display:flex;flex-direction:column;gap:1px;padding:9px 10px;border-radius:12px;background:var(--card);color:var(--ink);line-height:1.25}
+.emg a.hot{background:#fdecec}
+.emg b{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.emg small{font-size:11px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (min-width:700px){.emg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1000px){.emg{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.fold{background:var(--card);border-radius:var(--r);margin:0 0 8px}
+.fold summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;font-size:14px;font-weight:500}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary small{color:var(--mut);font-weight:400;font-size:12px}
+.fold summary svg{margin-inline-start:auto;width:16px;height:16px;transition:transform .2s}
+.fold[open] summary svg{transform:rotate(180deg)}
+.fold .body{padding:0 16px 8px}
+.foldall{background:none;border:0;color:var(--pri);font-size:12.5px;cursor:pointer;padding:0}
 /* bottom menu: folded into a small button; tapping it slides the bar up */
 .bnav{transition:transform .25s ease,opacity .2s ease}
 .bnav:not(.open){transform:translate(-50%,calc(100% + 40px));opacity:0;visibility:hidden}
@@ -224,7 +241,7 @@ const CATS = { groc: ['Grocery', 'گروسری', '#e3f1ea'], fresh: ['Fresh food
 const T = {
  en: { area: 'Your area', near_you: 'Near you', search: 'Search stores, products, brands', home: 'Home', deals: 'Deals', map: 'Nearby', more: 'More', sos: 'SOS', h1a: 'Everything nearby,', h1b: 'at a glance',
   top_deal: 'TOP DEAL NEAR YOU', petrol: 'Petrol today', diesel: 'Diesel', cards: 'Bank card offers', cards_v: '{n} offers', cards_none: 'See all', medical: 'Medical care', med_v: '{n} places', stores_near: 'Stores near you', within: '{n} within 2 km', in_city: '{n} in {c}',
-  closest: 'Closest to you', open_map: 'All stores', browse: 'Categories', all_cats: 'All categories', cats_open: 'Open categories', cats_close: 'Close categories', menu: 'Menu', menu_close: 'Close menu', deals_near: 'Deals near you', see_all: 'See all', offers: '{n} offers', km: '{n} km', online: 'Online',
+  closest: 'Closest to you', open_map: 'All stores', browse: 'Categories', all_cats: 'All categories', cats_open: 'Open categories', cats_close: 'Close categories', menu: 'Menu', menu_close: 'Close menu', sos_near: 'Nearest help', open_all: 'Open all', close_all: 'Close all', deals_near: 'Deals near you', see_all: 'See all', offers: '{n} offers', km: '{n} km', online: 'Online',
   loc_h1a: 'Where should we', loc_h1b: 'look for deals?', loc_p: 'We’ll show offers, stores and services closest to you first. You can change it any time.', use_gps: 'Use my current location', use_gps_s: 'Most accurate: nearest stores and deals', or_city: 'OR CHOOSE A CITY', your_area: 'Your area (optional)', area_ph: 'e.g. Gulshan-e-Iqbal, DHA, Clifton', show_in: 'Show deals in {c}', skip: 'Skip for now', locating: 'Finding you…', gps_fail: 'Couldn’t get your location. Please choose a city.',
   sort: 'Sort', s_disc: 'Biggest discount', s_low: 'Lowest price', s_high: 'Highest price', s_near: 'Nearest store', filter_ph: 'Filter these deals', n_deals: '{n} deals in {c}', load_more: 'Show more', loading: 'Loading…', none: 'Nothing found.',
   visit: 'Visit website', directions: 'Directions to nearest branch', call: 'Call', branches: 'Branches', store_deals: 'Deals', no_deals: 'No live deals right now.', ends: 'ends {d}', results: 'Results for “{q}”', stores: 'Stores', searching: 'Searching all deals…',
@@ -237,7 +254,7 @@ const T = {
   k_hospital: 'Hospitals', k_clinic: 'Clinics', k_lab: 'Labs', k_pharmacy: 'Pharmacies', k_supply: 'Medical equipment', k_optician: 'Opticians', k_all: 'All', preview: 'Preview of the new Offer Bazaar' },
  ur: { area: 'آپ کا علاقہ', near_you: 'آپ کے قریب', search: 'اسٹور، پراڈکٹ یا برانڈ تلاش کریں', home: 'ہوم', deals: 'آفرز', map: 'قریب', more: 'مزید', sos: 'SOS', h1a: 'سب کچھ آپ کے قریب،', h1b: 'ایک نظر میں',
   top_deal: 'قریب ترین بہترین آفر', petrol: 'آج پیٹرول', diesel: 'ڈیزل', cards: 'بینک کارڈ آفرز', cards_v: '{n} آفرز', cards_none: 'سب دیکھیں', medical: 'طبی سہولیات', med_v: '{n} جگہیں', stores_near: 'قریبی اسٹورز', within: '2 کلومیٹر میں {n}', in_city: '{c} میں {n}',
-  closest: 'سب سے قریب', open_map: 'تمام اسٹورز', browse: 'زمرے', all_cats: 'تمام زمرے', cats_open: 'زمرے کھولیں', cats_close: 'زمرے بند کریں', menu: 'مینو', menu_close: 'مینو بند کریں', deals_near: 'قریبی آفرز', see_all: 'سب دیکھیں', offers: '{n} آفرز', km: '{n} کلومیٹر', online: 'آن لائن',
+  closest: 'سب سے قریب', open_map: 'تمام اسٹورز', browse: 'زمرے', all_cats: 'تمام زمرے', cats_open: 'زمرے کھولیں', cats_close: 'زمرے بند کریں', menu: 'مینو', menu_close: 'مینو بند کریں', sos_near: 'قریب ترین مدد', open_all: 'سب کھولیں', close_all: 'سب بند کریں', deals_near: 'قریبی آفرز', see_all: 'سب دیکھیں', offers: '{n} آفرز', km: '{n} کلومیٹر', online: 'آن لائن',
   loc_h1a: 'ہم آفرز', loc_h1b: 'کہاں تلاش کریں؟', loc_p: 'ہم آپ کے قریب ترین آفرز، اسٹورز اور سہولیات پہلے دکھائیں گے۔ آپ اسے کبھی بھی بدل سکتے ہیں۔', use_gps: 'میری موجودہ لوکیشن استعمال کریں', use_gps_s: 'سب سے درست: قریب ترین اسٹورز اور آفرز', or_city: 'یا شہر منتخب کریں', your_area: 'آپ کا علاقہ (اختیاری)', area_ph: 'مثلاً گلشنِ اقبال، ڈی ایچ اے، کلفٹن', show_in: '{c} میں آفرز دکھائیں', skip: 'ابھی نہیں', locating: 'لوکیشن معلوم کی جا رہی ہے…', gps_fail: 'لوکیشن نہیں مل سکی۔ براہِ کرم شہر منتخب کریں۔',
   sort: 'ترتیب', s_disc: 'سب سے زیادہ رعایت', s_low: 'کم قیمت پہلے', s_high: 'زیادہ قیمت پہلے', s_near: 'قریب ترین اسٹور', filter_ph: 'ان آفرز میں تلاش کریں', n_deals: '{c} میں {n} آفرز', load_more: 'مزید دکھائیں', loading: 'لوڈ ہو رہا ہے…', none: 'کچھ نہیں ملا۔',
   visit: 'ویب سائٹ دیکھیں', directions: 'قریب ترین برانچ کا راستہ', call: 'کال کریں', branches: 'برانچیں', store_deals: 'آفرز', no_deals: 'اس وقت کوئی آفر نہیں۔', ends: '{d} تک', results: '“{q}” کے نتائج', stores: 'اسٹورز', searching: 'تمام آفرز میں تلاش…',
@@ -400,8 +417,9 @@ async function vSOS() {
  const e = await get(`../emergency/em-${iso()}.json`); const rows = (e && e.rows) || [], hp = here() || [CITIES[city()][1], CITIES[city()][2]];
  const by = {}; for (const r of rows) (by[r[1]] ||= []).push([r, km(hp, [r[2], r[3]])]);
  return `<h1><b>${esc(t('sos_h'))}</b></h1><p class="note" style="margin-top:-8px">${esc(t('sos_p'))}</p>
-<div class="bento" style="margin:14px 0">${EMN.map(([n, en, ur]) => `<a class="tile" href="tel:${n}" style="min-height:96px;background:${n === '1122' ? '#fdecec' : 'var(--card)'}"><div class="v" style="font-size:24px">${n}</div><small>${esc(S.lang === 'ur' ? ur : en)}</small></a>`).join('')}</div>
-${Object.keys(EMT).filter((k) => by[k]).map((k) => `<div class="sech"><h2>${esc(EMT[k][S.lang === 'ur' ? 1 : 0])}</h2></div><div class="panel">${by[k].sort((a, b) => a[1] - b[1]).slice(0, 4).map(([r, d]) => `<a class="row" href="https://www.google.com/maps/dir/?api=1&destination=${r[2]},${r[3]}" target="_blank" rel="noopener"><span class="tx"><span>${esc(r[0])}</span><small>${esc([r[6], kmTxt(d)].filter(Boolean).join(' · '))}</small></span><span class="bd">↗</span></a>`).join('')}</div>`).join('')}`;
+<div class="emg">${EMN.map(([n, en, ur]) => `<a href="tel:${n}"${n === '1122' ? ' class="hot"' : ''}><b>${n}</b><small>${esc(S.lang === 'ur' ? ur : en)}</small></a>`).join('')}</div>
+<div class="sech"><h2>${esc(t('sos_near'))}</h2><button class="foldall" data-act="foldall">${esc(t('open_all'))}</button></div>
+${Object.keys(EMT).filter((k) => by[k]).map((k, i) => `<details class="fold"${i === 0 ? ' open' : ''}><summary>${esc(EMT[k][S.lang === 'ur' ? 1 : 0])} <small>${Math.min(by[k].length, 4)}</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body">${by[k].sort((a, b) => a[1] - b[1]).slice(0, 4).map(([r, d]) => `<a class="row" href="https://www.google.com/maps/dir/?api=1&destination=${r[2]},${r[3]}" target="_blank" rel="noopener"><span class="tx"><span>${esc(r[0])}</span><small>${esc([r[6], kmTxt(d)].filter(Boolean).join(' · '))}</small></span><span class="bd">↗</span></a>`).join('')}</div></details>`).join('')}`;
 }
 async function vCards() {
  const rows = (await get(`data/cards-${iso()}.json`)) || [];
@@ -573,6 +591,7 @@ addEventListener('hashchange', () => { S.n = 40; S.q = ''; window.scrollTo(0, 0)
 document.addEventListener('click', (e) => {
  const b = e.target.closest('[data-act]'); if (!b || b.tagName === 'FORM') return;
  const a = b.dataset.act;
+ if (a === 'foldall') { const ds = [...document.querySelectorAll('details.fold')], open = !ds.every((d) => d.open); ds.forEach((d) => (d.open = open)); b.textContent = t(open ? 'close_all' : 'open_all'); return; }
  if (a === 'bmenu') { bmenu(b.getAttribute('aria-expanded') !== 'true'); return; }
  if (a === 'cats') { catsOpen(document.getElementById('ctab').getAttribute('aria-expanded') !== 'true'); return; }
  if (a === 'lang') { S.lang = S.lang === 'en' ? 'ur' : 'en'; save(); render(); }
