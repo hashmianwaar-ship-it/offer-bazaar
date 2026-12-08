@@ -54,7 +54,7 @@ for cat, rows in bycat.items():
 
 # per store
 bystore = {}
-for k, o, end, cities in live: bystore.setdefault(o['storeId'], []).append(deal(k, o, end, cities))
+for k, o, end, cities in live: bystore.setdefault(o['storeId'], []).append(deal(k, o, end, cities) + [o.get('flyerId') or ''])  # store files also carry the flyer id
 for sid, s in S.items():
     if sid not in stores: continue
     br = [[b.get('name') or '', b.get('emirate') or '', round(b['lat'], 5), round(b['lng'], 5), b.get('address') or '', b.get('phone') or '', b.get('hours') or ''] for b in (s.get('branches') or []) if b.get('lat') is not None]
@@ -71,6 +71,17 @@ for k, o in (C.get('offers') or {}).items():
     for c in (o.get('emirates') or CITIES):
         if c in cards: cards[c].append(row)
 for c, rows in cards.items(): dump(os.path.join(OUT, f'cards-{ISO[c]}.json'), rows)
+
+# flyers per city: each store's current offer set (one per source), with its deal count and best discount
+for c in CITIES:
+    i = CIDX[c]; fl = {}
+    for k, o, end, cities in live:
+        if not inCity(cities, i) or o['storeId'] not in stores: continue
+        fid = o.get('flyerId') or ''; f = FL.get(fid) or {}
+        x = fl.setdefault(fid, [fid, o['storeId'], f.get('title') or stores[o['storeId']][0], 0, end, 0])
+        x[3] += 1; x[4] = max(x[4], end or ''); x[5] = max(x[5], pct(o))
+    rows = sorted(fl.values(), key=lambda r: (-r[3]))
+    dump(os.path.join(OUT, f'flyers-{ISO[c]}.json'), rows)
 
 # per city home
 fuel = {'petrol': (F.get('prices') or {}).get('petrol'), 'hsd': (F.get('prices') or {}).get('hsd'), 'date': F.get('date')}

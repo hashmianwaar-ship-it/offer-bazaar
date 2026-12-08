@@ -3,7 +3,7 @@ import sys
 import os
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC=os.path.join(ROOT,'app')+'/'
-OUT=sys.argv[1] if len(sys.argv)>1 else os.path.join(ROOT,'index.html')
+OUT=sys.argv[1] if len(sys.argv)>1 else os.path.join(ROOT,'classic.html')  # the classic site; index.html is now the new design (see the end)
 html=open(SRC+'index.html').read()
 snap='null'
 shim='''
@@ -38,3 +38,20 @@ print(len(out)//1024,'KB')
 import subprocess as _sp
 _sp.run([sys.executable, os.path.join(ROOT, 'scripts', 'slim-data.py')], check=False)
 _sp.run([sys.executable, os.path.join(ROOT, 'scripts', 'build-v2-data.py')], check=False)
+
+# the main page: the new design (v2/index.html) served from the site root
+def make_root():
+    v = open(os.path.join(ROOT, 'v2', 'index.html')).read()
+    a = "const CLASSIC = '../classic.html';"
+    assert a in v
+    v = v.replace(a, "const CLASSIC = 'classic.html';")
+    assert v.count('get(`data/') >= 5
+    v = v.replace('get(`data/', 'get(`v2/data/')
+    v = v.replace("get('data/", "get('v2/data/")
+    for d in ('logos/', 'medical/', 'emergency/'):
+        v = v.replace('../' + d, d)
+    assert '../' not in v.split('<script>', 1)[1], 'unexpected ../ path left in the new design'
+    open(os.path.join(ROOT, 'index.html'), 'w').write(v)
+    print('index.html (new design)', len(v)//1024, 'KB')
+if len(sys.argv) <= 1:
+    make_root()
