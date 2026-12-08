@@ -13,7 +13,7 @@
 /* Offer Bazaar v2 · Bento. Light pastel tiles, Geist for English, Noto Sans Arabic for Urdu. One file: markup, style, script. */
 :root{--bg:#f6f7fb;--card:#fff;--ink:#1b2230;--mut:#5d6878;--line:#e6e9f0;--pri:#2c5a86;--dark:#1b2230;--mint:#e3f1ea;--mintk:#2f6f57;--sky:#e4ecf8;--peach:#fbeadf;--peachk:#9e4a38;--lilac:#ece8f6;--lilack:#5e4e8c;--sun:#fff4cf;--tag:#f5c46b;--sos:#c0392b;--r:22px}
 *{box-sizing:border-box;min-width:0}
-:root{--fs-xs:11px;--fs-sm:12.5px;--fs-md:14px;--fs-lg:16px;--fs-xl:20px;--fs-h3:24px;--fs-h2:18px;--fs-h1:27px}
+:root{--gap:12px;--sec:24px;--fs-xs:11px;--fs-sm:12.5px;--fs-md:14px;--fs-lg:16px;--fs-xl:20px;--fs-h3:24px;--fs-h2:18px;--fs-h1:27px}
 html[lang=ur]{--fs-xs:12px;--fs-sm:13.5px;--fs-md:15px;--fs-lg:17px}
 html{-webkit-text-size-adjust:100%;scroll-padding-bottom:100px;scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs-md)/1.45 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -38,13 +38,13 @@ img{display:block;max-width:100%}
 .sos{background:var(--sos);color:#fff;font-weight:600;font-size:var(--fs-sm)}
 .ur{font-family:'Noto Sans Arabic',sans-serif}
 .iconbtn{width:40px;height:40px;border-radius:50%;border:0;background:var(--card);display:grid;place-items:center}
-h1{font-size:var(--fs-h1);font-weight:300;line-height:1.15;letter-spacing:-.03em;margin:8px 0 18px}
+h1{font-size:var(--fs-h1);font-weight:300;line-height:1.15;letter-spacing:-.03em;margin:8px 0 var(--gap)}
 h1 b,h2 b{font-weight:500}
 html[lang=ur] h1{letter-spacing:0;line-height:1.6;font-size:calc(var(--fs-h1) - 2px)}
 h2{font-size:var(--fs-h2);font-weight:500;margin:0}
-.sech{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 12px}
+.sech{display:flex;justify-content:space-between;align-items:baseline;margin:var(--sec) 0 var(--gap)}
 .sech a{font-size:var(--fs-md)}
-.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
 .tile{border-radius:16px;padding:11px 13px;min-height:0;display:flex;flex-direction:row;align-items:center;gap:10px;color:var(--ink);background:var(--card)}
 .tile small{font-size:var(--fs-xs);color:var(--mut)}
 .tile .v{font-size:var(--fs-lg);font-weight:500;letter-spacing:-.01em;line-height:1.25}
@@ -73,7 +73,7 @@ html[lang=ur] .big .k{letter-spacing:0}
 .chip small{color:var(--mut);font-size:var(--fs-xs)}
 .chip.on{background:var(--dark);color:#fff}
 .chip.on small{color:#c3cad6}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
 .deal{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;color:var(--ink)}
 .deal .pic{aspect-ratio:4/3;display:grid;place-items:center;position:relative}
 .deal .pic img{max-width:56%;max-height:46%;object-fit:contain}
@@ -92,7 +92,7 @@ html[lang=ur] .big .k{letter-spacing:0}
 .heart.on{color:#c0392b}
 .heart.on svg{fill:#c0392b}
 .badge{background:var(--sos);color:#fff;border-radius:999px;font-size:var(--fs-xs);padding:0 5px;margin-inline-start:2px}
-.fly{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fly{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
 .fcard{background:var(--card);border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;color:var(--ink)}
 .fcard .tx{flex:1;display:flex;flex-direction:column;line-height:1.3}
 .fcard .tx span{font-size:var(--fs-md);font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -104,11 +104,11 @@ html[lang=ur] .big .k{letter-spacing:0}
 .form{display:grid;gap:12px}
 .form label{display:flex;flex-direction:column;gap:5px;font-size:var(--fs-sm);color:var(--mut)}
 .form input,.form select,.form textarea{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;font-size:var(--fs-md);font-weight:300;color:var(--ink)}
-.more{display:flex;justify-content:center;margin:20px 0}
+.more{display:flex;justify-content:center;margin:var(--sec) 0}
 .btn{height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--dark);color:#fff;font-weight:500;display:inline-flex;align-items:center;gap:8px}
 .btn.soft{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .panel{background:var(--card);border-radius:var(--r);padding:18px}
-.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.tools{display:flex;gap:var(--gap);flex-wrap:wrap;align-items:center;margin:0 0 var(--gap)}
 .tools select,.tools input{height:40px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;font-size:var(--fs-md)}
 .tools input{flex:1;min-width:180px}
 .note{font-size:var(--fs-sm);color:var(--mut)}
@@ -138,7 +138,7 @@ html[lang=ur] .loc h1 br{display:none}
 .lbl{font-size:var(--fs-sm);color:var(--mut);letter-spacing:.06em}
 html[lang=ur] .lbl{letter-spacing:0}
 .field{height:48px;border:0;border-radius:14px;background:var(--card);padding:0 14px;font-weight:300;width:100%}
-.shead{display:flex;gap:16px;align-items:center;margin:10px 0 16px}
+.shead{display:flex;gap:var(--gap);align-items:center;margin:8px 0 var(--gap)}
 .shead .logo{width:64px;height:64px;border-radius:18px;background:var(--card)}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .skip{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.skip:focus{width:auto;height:auto;clip:auto;top:10px;inset-inline-start:10px;z-index:99;background:#fff;padding:8px}
@@ -147,7 +147,7 @@ body{overflow-x:clip}
 @media (min-width:700px){
  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
  .fly{grid-template-columns:repeat(3,minmax(0,1fr))}
- .bento{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+ .bento{grid-template-columns:repeat(4,minmax(0,1fr))}
  .big{grid-row:span 2;flex-direction:column;align-items:stretch;justify-content:space-between}
  .big .ph{width:100%;height:auto;flex:1;min-height:64px;max-height:110px}
  :root{--fs-h1:30px}
@@ -155,7 +155,9 @@ body{overflow-x:clip}
 @media (min-width:1000px){
  .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
  .fly{grid-template-columns:repeat(4,minmax(0,1fr))}
- .bento{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+ .bento{grid-template-columns:repeat(6,minmax(0,1fr))}
+ :root{--gap:16px;--sec:32px}
+ main.wrap{max-width:1320px;padding-left:40px;padding-right:40px}
  .big{grid-column:1/3;grid-row:1/3}
  .list{display:block;grid-column:5/7;grid-row:1/3}
  .only-wide{display:flex}
@@ -190,14 +192,14 @@ body{overflow-x:clip}
 .aclist li[aria-selected=true],.aclist li:hover{background:var(--bg)}
 .aclist mark{background:none;color:var(--pri);font-weight:600}
 /* SOS: compact emergency numbers and folding sections */
-.emg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 18px}
+.emg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin:var(--gap) 0 0}
 .emg a{display:flex;flex-direction:column;gap:1px;padding:9px 10px;border-radius:12px;background:var(--card);color:var(--ink);line-height:1.25}
 .emg a.hot{background:#fdecec}
 .emg b{font-size:var(--fs-lg);font-weight:600;letter-spacing:-.01em}
 .emg small{font-size:var(--fs-xs);color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media (min-width:700px){.emg{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:1000px){.emg{grid-template-columns:repeat(6,minmax(0,1fr))}}
-.fold{background:var(--card);border-radius:var(--r);margin:0 0 8px}
+.fold{background:var(--card);border-radius:var(--r);margin:0 0 var(--gap)}
 .fold summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;font-size:var(--fs-md);font-weight:500}
 .fold summary::-webkit-details-marker{display:none}
 .fold summary small{color:var(--mut);font-weight:400;font-size:var(--fs-sm)}
@@ -429,7 +431,7 @@ async function vMedical() {
  const g = here() ? `https://www.google.com/maps/search/${encodeURIComponent(gq)}/@${hp[0]},${hp[1]},14z` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(gq + ' ' + city())}`;
  const tel = (n) => String(n || '').split(/[;,/]/)[0].replace(/[^\d+]/g, '');
  return `<h1><b>${esc(t('med_h'))}</b></h1><p class="note" style="margin-top:-8px">${esc(t('med_p'))}</p>
-<div class="chips" style="margin:12px 0">${kinds.map((k) => `<button class="chip${S.medKind === k ? ' on' : ''}" data-act="medk" data-v="${k}">${esc(t('k_' + k))}</button>`).join('')}</div>
+<div class="chips" style="margin:var(--gap) 0">${kinds.map((k) => `<button class="chip${S.medKind === k ? ' on' : ''}" data-act="medk" data-v="${k}">${esc(t('k_' + k))}</button>`).join('')}</div>
 <p><a class="btn soft" href="${esc(g)}" target="_blank" rel="noopener">${esc(t('gmaps'))} ↗</a></p>
 <div class="panel">${list.map(([r, k]) => `<div class="row"><span class="tx"><span>${esc(r[0])}</span><small>${esc([t('k_' + r[1]), r[6], kmTxt(k)].filter(Boolean).join(' · '))}</small></span>${tel(r[4]).length > 4 ? `<a class="bd" href="tel:${esc(tel(r[4]))}">${esc(t('call'))}</a>` : ''}<a class="bd" href="https://www.google.com/maps/dir/?api=1&destination=${r[2]},${r[3]}" target="_blank" rel="noopener">↗</a></div>`).join('') || `<p class="empty">${esc(t('none'))}</p>`}</div>
 <p class="note">© OpenStreetMap contributors</p>`;
@@ -459,7 +461,7 @@ function vMore() {
 <a class="row" href="#/partner"><span class="tx"><span>${esc(t('partner'))}</span></span></a>
 <a class="row" href="${CLASSIC}"><span class="tx"><span>${esc(t('classic'))}</span></span></a>
 <a class="row" href="${CLASSIC}#terms"><span class="tx"><span>${esc(t('terms'))}</span></span></a></div>
-<p class="note" style="margin-top:14px">${esc(t('about'))}</p>`;
+<p class="note" style="margin-top:var(--gap)">${esc(t('about'))}</p>`;
 }
 
 
@@ -470,7 +472,7 @@ function vList() {
  const total = LIST.reduce((a, d) => a + (d[3] || 0), 0);
  const text = Object.entries(by).map(([sid, xs]) => `${sName(sid)}:\n` + xs.map((d) => `- ${d[2]} ${rs(d[3])}`).join('\n')).join('\n\n') + `\n\n${t('list_total', { t: rs(total), n: LIST.length })}\nOffer Bazaar`;
  return `<h1><b>${esc(t('list_h'))}</b></h1><p class="note" style="margin-top:-8px">${esc(t('list_total', { t: rs(total), n: LIST.length }))}</p>
-<div class="acts" style="margin:12px 0"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${esc(t('share_wa'))}</a><button class="btn soft" data-act="clear">${esc(t('clear'))}</button></div>
+<div class="acts" style="margin:var(--gap) 0"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${esc(t('share_wa'))}</a><button class="btn soft" data-act="clear">${esc(t('clear'))}</button></div>
 ${Object.entries(by).map(([sid, xs]) => `<div class="sech"><h2>${esc(t('at_store', { s: sName(sid) }))}</h2><span class="note">${rs(xs.reduce((a, d) => a + (d[3] || 0), 0))}</span></div><div class="grid">${xs.map(dealCard).join('')}</div>`).join('')}`;
 }
 
@@ -505,8 +507,8 @@ async function allDeals(only) { const h = await getHome(); if (h) NEAR = new Map
 async function vCompare(arg) {
  const key = decodeURIComponent(arg || ''), st = STAPLES.find((x) => x[0] === key);
  const head = `<h1><b>${esc(t('cmp_h'))}</b></h1><p class="note" style="margin-top:-8px">${esc(t('cmp_p'))}</p>
-<form class="search" data-act="cmpq" style="margin:14px 0">${svg('search').replace('<svg', '<svg width="15" height="15"')}<input name="q" data-ac="compare" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acfloat" type="search" value="${esc(st ? '' : key)}" placeholder="${esc(t('cmp_ph'))}" aria-label="${esc(t('cmp_ph'))}"></form>
-<p class="lbl">${esc(t('cmp_pick'))}</p><div class="chips" style="margin:8px 0 6px">${STAPLES.map((x) => `<a class="chip${x[0] === key ? ' on' : ''}" href="#/compare/${x[0]}">${esc(S.lang === 'ur' ? x[2] : x[1])}</a>`).join('')}</div>`;
+<form class="search" data-act="cmpq" style="margin:var(--gap) 0">${svg('search').replace('<svg', '<svg width="15" height="15"')}<input name="q" data-ac="compare" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acfloat" type="search" value="${esc(st ? '' : key)}" placeholder="${esc(t('cmp_ph'))}" aria-label="${esc(t('cmp_ph'))}"></form>
+<p class="lbl">${esc(t('cmp_pick'))}</p><div class="chips" style="margin:8px 0 0">${STAPLES.map((x) => `<a class="chip${x[0] === key ? ' on' : ''}" href="#/compare/${x[0]}">${esc(S.lang === 'ur' ? x[2] : x[1])}</a>`).join('')}</div>`;
  if (!key) return head;
  const all = await allDeals(st && st[5]), q = key.toLowerCase();
  const hits = all.filter((d) => { const tl = d[2].toLowerCase(); return st ? st[3].test(tl) && !st[4].test(tl) && (['detergent', 'diapers', 'tissues'].includes(st[0]) || !NOTFOOD.test(tl)) : q.split(/\s+/).every((w) => tl.includes(w)); })
@@ -527,7 +529,7 @@ async function vFlyers() {
  const q = S.q.trim().toLowerCase(); let list = (rows || []).filter((f) => STORES[f[1]]);
  if (q) list = list.filter((f) => (f[2] + ' ' + sName(f[1])).toLowerCase().includes(q));
  return `<h1><b>${esc(t('fly_h'))}</b></h1><p class="note" style="margin-top:-8px">${esc(t('fly_p'))}</p>
-<div class="tools" style="margin-top:12px"><input id="flt" data-ac="flyers" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acfloat" type="search" value="${esc(S.q)}" placeholder="${esc(t('fly_ph'))}" aria-label="${esc(t('fly_ph'))}"></div>
+<div class="tools" style="margin-top:var(--gap)"><input id="flt" data-ac="flyers" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acfloat" type="search" value="${esc(S.q)}" placeholder="${esc(t('fly_ph'))}" aria-label="${esc(t('fly_ph'))}"></div>
 <div class="fly">${list.slice(0, S.n).map(flyCard).join('')}</div>${list.length > S.n ? `<div class="more"><button class="btn soft" data-act="more">${esc(t('load_more'))}</button></div>` : ''}`;
 }
 const flyCard = (f) => `<a class="fcard" href="#/flyer/${esc(f[1])}/${encodeURIComponent(f[0])}">${logo(f[1])}<span class="tx"><span>${esc(f[2])}</span><small>${esc(t('n_items', { n: f[3] }))}${f[5] ? ' · ' + esc(t('up_to', { p: f[5] })) : ''}</small></span></a>`;
@@ -541,8 +543,8 @@ async function vFlyer(sid, fid) {
 // ---------- for store owners ----------
 function vPartner() {
  return `<h1><b>${esc(t('p_h'))}</b></h1><p class="note" style="margin-top:-8px;font-size:var(--fs-md)">${esc(t('p_p'))}</p>
-<div class="bento" style="margin:16px 0">${t('p_why').split(';').map((x, i) => `<div class="tile" style="min-height:0;background:${['var(--mint)', 'var(--sky)', 'var(--peach)', 'var(--lilac)'][i % 4]}"><span style="font-size:var(--fs-md)">${esc(x)}</span></div>`).join('')}</div>
-<div class="panel"><h2 style="margin-bottom:12px">${esc(t('p_form'))}</h2><form class="form" data-act="partner">
+<div class="bento" style="margin:var(--gap) 0">${t('p_why').split(';').map((x, i) => `<div class="tile" style="min-height:0;background:${['var(--mint)', 'var(--sky)', 'var(--peach)', 'var(--lilac)'][i % 4]}"><span style="font-size:var(--fs-md)">${esc(x)}</span></div>`).join('')}</div>
+<div class="panel"><h2 style="margin-bottom:var(--gap)">${esc(t('p_form'))}</h2><form class="form" data-act="partner">
 <label>${esc(t('p_name'))}<input name="n" required maxlength="80"></label>
 <label>${esc(t('p_city'))}<select name="c">${CITY_LIST.map((c) => `<option${c === city() ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
 <label>${esc(t('p_phone'))}<input name="p" type="tel" required maxlength="30"></label>
