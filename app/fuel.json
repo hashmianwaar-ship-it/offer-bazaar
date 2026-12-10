@@ -1,17 +1,17 @@
 {
- "date": "2026-12-09",
+ "date": "2026-12-10",
  "prices": {
   "petrol": 315,
-  "hsd": 337
+  "hsd": 335
  },
  "prev": {
   "petrol": 315,
-  "hsd": 341
+  "hsd": 337
  },
  "sources": [
   {
-   "name": "OGRA press release for 2026-12-09",
-   "url": "https://www.ogra.org.pk/download/19023?lang=en"
+   "name": "OGRA press release for 2026-12-10",
+   "url": "https://www.ogra.org.pk/download/19055?lang=en"
   },
   {
    "name": "All OGRA press releases",
