@@ -5698,5 +5698,33 @@
   "file": "logos/web-yoys-pk.png",
   "from": "https://www.yoys.pk/static/dist/img/logo/yoys_logo_white.png",
   "light": true
+ },
+ "shop-urbantrendsdecor-com": {
+  "file": "logos/shop-urbantrendsdecor-com.png",
+  "from": "https://urbantrendsdecor.com/wp-content/uploads/2026/11/Urban-Trends-Logo-Black.png"
+ },
+ "web-allianz-efu-sehat-com-pk": {
+  "file": "logos/web-allianz-efu-sehat-com-pk.png",
+  "from": "https://allianz-efu.sehat.com.pk/images/Allianz-EFU-Logo.jpg"
+ },
+ "web-mspkstore-dukan-pk": {
+  "file": "logos/web-mspkstore-dukan-pk.png",
+  "from": "site icon"
+ },
+ "web-peekaboo-guru": {
+  "file": "logos/web-peekaboo-guru.png",
+  "from": "site icon"
+ },
+ "b-equatorstores-com": {
+  "file": "logos/b-equatorstores-com.png",
+  "from": "https://equatorstores.com/images/equator-wordmark-2026.png"
+ },
+ "web-wheree-com": {
+  "file": "logos/web-wheree-com.png",
+  "from": "https://static.where-e.com/images/Wheree500x500.jpg"
+ },
+ "shop-sintone-pk": {
+  "file": "logos/shop-sintone-pk.png",
+  "from": "https://sintone.pk/wp-content/uploads/2026/05/cropped-3D-Logo-Edited-1-e1780174513826.png"
  }
 }
