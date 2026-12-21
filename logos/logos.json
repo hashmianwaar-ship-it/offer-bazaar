@@ -5726,5 +5726,33 @@
  "shop-sintone-pk": {
   "file": "logos/shop-sintone-pk.png",
   "from": "https://sintone.pk/wp-content/uploads/2026/05/cropped-3D-Logo-Edited-1-e1780174513826.png"
+ },
+ "local-fresh-basket": {
+  "file": "logos/local-fresh-basket.png",
+  "from": "https://cdn.shopify.com/s/files/1/0742/6591/9805/files/Fb-Logo-250x150.png?v=1685652033"
+ },
+ "web-grocerywave-pk": {
+  "file": "logos/web-grocerywave-pk.png",
+  "from": "https://grocerywave.pk/cdn/shop/files/GroceryWave_basket_and_wave_logo_2172x.png?v=1797538365"
+ },
+ "web-mapquest-com": {
+  "file": "logos/web-mapquest-com.svg",
+  "from": "https://static.mqcdn.com/yogi-cdn/yogi/graphics/mq-logo-full.svg"
+ },
+ "web-smartgrocery-pk": {
+  "file": "logos/web-smartgrocery-pk.png",
+  "from": "https://smartgrocery.pk/assets/logo.png"
+ },
+ "web-deliveryhobe-com": {
+  "file": "logos/web-deliveryhobe-com.png",
+  "from": "https://www.deliveryhobe.com/icon.png?icon.0g84s~jrj7lmm.png"
+ },
+ "local-madina-medical": {
+  "file": "logos/local-madina-medical.png",
+  "from": "https://madinamedical.netlify.app/assets/madina-medical-logo.webp"
+ },
+ "shop-assports-com": {
+  "file": "logos/shop-assports-com.png",
+  "from": "https://assports.com/cdn/shop/files/K3_Logo_-_2026_Final.jpg?v=1773522251&width=150"
  }
 }
